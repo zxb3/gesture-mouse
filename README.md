@@ -1,6 +1,10 @@
-# 基于目标检测的手势鼠标操控
+# 指间控 Gesture Mouse
 
 《深度学习实践》进阶题项目。服务器 GPU 训练 YOLO11n，Windows 使用摄像头或 Android 手机视频流识别手势，实现光标移动、单击和页面滚动。
+
+代码仓库：https://github.com/zxb3/gesture-mouse
+
+直接下载：[Windows 摄像头客户端](downloads/gesture_mouse_client.zip?raw=true) · [项目报告](docs/gesture_mouse_report.pdf)。仓库已包含训练权重 `best.pt`，克隆后无需重新训练即可安装客户端运行。
 
 ## 已完成的实验
 
@@ -13,7 +17,7 @@
 
 测速硬件为 Ultra 7 265K，使用 CPU、4 个 PyTorch 线程、相同 200 张图片，预热模型及文件缓存。FPS 包含图片解码和模型预测，不含摄像头、显示与鼠标调用。Windows 与服务器的 12 项自动检查均通过，训练后的权重已通过真实模型的视频读取集成检查。
 
-完整数据与原始记录见 `artifacts/experiments.json`。PDF 报告位于 `output/pdf/gesture_mouse_report.pdf`。本人实机成功率、演示视频，以及远程 Git 仓库链接仍需补齐。
+完整数据与原始记录见 `artifacts/experiments.json`，报告见 `docs/gesture_mouse_report.pdf`。本人实机成功率与演示视频仍需补齐。
 
 ## 手势与启动
 

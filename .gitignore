@@ -4,6 +4,9 @@ __pycache__/
 data/
 runs/
 *.pt
+!best.pt
+!best_320.pt
+!best_416.pt
 *.onnx
 Ultralytics/
 diagnostics*.json
