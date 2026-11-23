@@ -1,8 +1,13 @@
 """Time-based palm motion and individual finger buttons; no OS dependencies."""
 from dataclasses import dataclass
 from math import exp, isfinite, trunc
+from statistics import median
 
 from control import MouseAction, ROI_MARGIN
+
+
+DEFAULT_BEND_ANGLE = 130
+DEFAULT_RELEASE_ANGLE = 140
 
 
 @dataclass(frozen=True)
@@ -23,13 +28,16 @@ class FingerPose:
 class FingerMouse:
     """One button at a time; loss always releases, recovery requires neutral."""
 
-    def __init__(self, bend_angle=110, release_angle=145, press_seconds=0.07,
+    def __init__(self, bend_angle=DEFAULT_BEND_ANGLE, release_angle=DEFAULT_RELEASE_ANGLE, press_seconds=0.07,
                  release_seconds=0.05, neutral_seconds=0.20, mode_seconds=0.18,
-                 smoothing_seconds=0.075, scroll_step=0.055):
+                 smoothing_seconds=0.075, scroll_step=0.055, button_source="angles",
+                 difference_press=20., difference_release=8.):
         if not (0 < bend_angle < release_angle < 180 and
                 min(press_seconds, release_seconds, neutral_seconds, mode_seconds,
                     smoothing_seconds, scroll_step) > 0):
             raise ValueError("Invalid finger controller thresholds")
+        if button_source not in {"angles", "difference"} or not 0 <= difference_release < difference_press <= 180:
+            raise ValueError("Require button source angles/difference and 0 <= difference_release < difference_press <= 180")
         self.bend_angle = bend_angle
         self.release_angle = release_angle
         self.press_seconds = press_seconds
@@ -38,6 +46,9 @@ class FingerMouse:
         self.mode_seconds = mode_seconds
         self.smoothing_seconds = smoothing_seconds
         self.scroll_step = scroll_step
+        self.button_source = button_source
+        self.difference_press = difference_press
+        self.difference_release = difference_release
         self._position = None
         self.reset()
 
@@ -50,6 +61,9 @@ class FingerMouse:
         self._candidate = None
         self._candidate_since = None
         self._neutral_since = None
+        self._neutral_samples = []
+        self._neutral_angles = None
+        self._current_angles = None
         self._mode_candidate = None
         self._mode_since = None
         self._last_time = None
@@ -68,7 +82,41 @@ class FingerMouse:
             return "Switching mode"
         if self.mode == "scroll":
             return "Scroll (open thumb to return)"
-        return f"{self._pressed.title()} held" if self._pressed else "Move / bend index or middle"
+        status = f"{self._pressed.title()} held" if self._pressed else "Move / bend index or middle"
+        signal = self.button_signal
+        if self.button_source == "difference" and signal is not None:
+            status += f" | Delta {signal['corrected_difference_degrees']:+.0f} deg"
+        return status
+
+    @property
+    def button_signal(self):
+        if self._neutral_angles is None or self._current_angles is None:
+            return None
+        index, middle = self._current_angles
+        neutral_index, neutral_middle = self._neutral_angles
+        return {"source": self.button_source,
+                "raw_difference_degrees": middle - index,
+                "neutral_difference_degrees": neutral_middle - neutral_index,
+                "corrected_difference_degrees": (middle - index) - (neutral_middle - neutral_index),
+                "index_bend_delta_degrees": neutral_index - index,
+                "middle_bend_delta_degrees": neutral_middle - middle}
+
+    def _difference_button(self, thumb_open):
+        signal = self.button_signal
+        delta = signal["corrected_difference_degrees"]
+        index_delta = signal["index_bend_delta_degrees"]
+        middle_delta = signal["middle_bend_delta_degrees"]
+        if self._pressed == "left":
+            return "left" if delta > self.difference_release and index_delta > 5 else None
+        if self._pressed == "right":
+            return "right" if delta < -self.difference_release and middle_delta > 5 else None
+        if thumb_open:
+            # Extension of the other finger alone must never act as a press.
+            if delta >= self.difference_press and index_delta >= 10:
+                return "left"
+            if delta <= -self.difference_press and middle_delta >= 10:
+                return "right"
+        return None
 
     def release(self):
         actions = [MouseAction("button_up", button=self._pressed)] if self._pressed else []
@@ -102,18 +150,23 @@ class FingerMouse:
         self._last_time = now
         if pose is None or not pose.valid():
             return self.release()
+        self._current_angles = (pose.index_angle, pose.middle_angle)
         straight = pose.index_angle >= self.release_angle and pose.middle_angle >= self.release_angle
         thumb_open = pose.thumb_spread >= 0.75
         thumb_closed = pose.thumb_spread <= 0.45
         if not self.armed:
             if not (straight and thumb_open):
                 self._neutral_since = None
+                self._neutral_samples = []
                 return []
+            self._neutral_samples.append(self._current_angles)
             if self._neutral_since is None:
                 self._neutral_since = now
             if now - self._neutral_since + 1e-9 < self.neutral_seconds:
                 return []
             self.armed = True
+            self._neutral_angles = tuple(median(values) for values in zip(*self._neutral_samples))
+            self._neutral_samples = []
             self._reanchor(pose.center)
             return [MouseAction("move", position=self._position)]
 
@@ -151,7 +204,9 @@ class FingerMouse:
         middle_bent = pose.middle_angle <= self.bend_angle
         if index_bent and middle_bent:
             return self.release()
-        if self._pressed:
+        if self.button_source == "difference":
+            desired = self._difference_button(thumb_open)
+        elif self._pressed:
             angle = pose.index_angle if self._pressed == "left" else pose.middle_angle
             other_bent = middle_bent if self._pressed == "left" else index_bent
             if other_bent:

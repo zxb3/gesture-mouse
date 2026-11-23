@@ -9,7 +9,7 @@ from time import perf_counter
 import cv2
 
 from control import CLASSES, Detection, GestureMouse, HandTracker, MouseAction, REQUIRED_GESTURES, ROI_MARGIN
-from finger_control import FingerMouse
+from finger_control import DEFAULT_BEND_ANGLE, DEFAULT_RELEASE_ANGLE, FingerMouse
 from hand_landmarks import HandLandmarks
 
 
@@ -120,7 +120,11 @@ def run(model, args):
     tracker = HandTracker()
     finger_mode = args.control == "fingers"
     controller = (FingerMouse(bend_angle=args.bend_angle, release_angle=args.release_angle,
-                              press_seconds=args.press_ms / 1000) if finger_mode else GestureMouse())
+                              press_seconds=args.press_ms / 1000,
+                              button_source=getattr(args, "button_source", "angles"),
+                              difference_press=getattr(args, "difference_press", 20.),
+                              difference_release=getattr(args, "difference_release", 8.))
+                  if finger_mode else GestureMouse())
     landmarker = None
     held = set()
     enabled = False
@@ -136,7 +140,7 @@ def run(model, args):
     event_stream = None
     if getattr(args, "events", None):
         args.events.parent.mkdir(parents=True, exist_ok=True)
-        event_stream = args.events.open("w", encoding="utf-8")
+        event_stream = args.events.open("w", encoding="utf-8", buffering=1)
     def release_held(reason):
         released = release_buttons(mouse, held)
         if released:
@@ -183,6 +187,7 @@ def run(model, args):
                 action = controller.update(selected if can_act else None)
                 frame_actions = [action] if action else []
             prediction_ms.append((perf_counter() - inference_started) * 1000)
+            frame_executed = []
             for action in frame_actions:
                 actions[action.kind] += 1
                 failed = False
@@ -194,6 +199,7 @@ def run(model, args):
                         if action.kind == "button_up":
                             held.discard(action.button)
                         executed[action.kind] += 1
+                        frame_executed.append(action)
                     except mouse.FailSafeException:
                         enabled = False
                         failed = True
@@ -214,8 +220,19 @@ def run(model, args):
                     "gesture": selected.gesture if selected else None,
                     "confidence": selected.confidence if selected else None,
                     "pose": asdict(pose) if pose else None,
+                    "button_thresholds": {"bend_angle": args.bend_angle,
+                                          "release_angle": args.release_angle,
+                                          "press_ms": args.press_ms,
+                                          "source": controller.button_source,
+                                          "difference_press": controller.difference_press,
+                                          "difference_release": controller.difference_release} if finger_mode else None,
+                    "button_signal": controller.button_signal if finger_mode else None,
+                    "landmarks": landmarker.diagnostics if landmarker is not None else None,
+                    "mirrored": not args.video and not args.no_mirror,
+                    "detection_box": list(selected.box) if selected else None,
                     "state": controller.status if finger_mode else None,
                     "mouse_enabled": enabled, "suggested_actions": [asdict(a) for a in frame_actions],
+                    "executed_actions": [asdict(a) for a in frame_executed],
                 }) + "\n")
 
             if args.headless:
@@ -275,6 +292,7 @@ def run(model, args):
                                  "first_frame": prediction_ms[0]} if prediction_ms else {},
                "device": args.device, "imgsz": args.imgsz,
                "control": args.control, "landmark_model": str(args.landmark_model) if finger_mode else None,
+               "button_source": controller.button_source if finger_mode else None,
                "prediction_scope": "YOLO + hand landmarks + controller" if finger_mode else "YOLO + controller",
                "weights": str(args.weights.resolve()),
                "detections": counts, "suggested_actions": actions,
@@ -302,9 +320,12 @@ def main():
                         help="Finger buttons (default) or original static-gesture baseline")
     parser.add_argument("--landmark-model", type=Path,
                         default=Path(__file__).resolve().parent / "models/hand_landmarker.task")
-    parser.add_argument("--bend-angle", type=float, default=110)
-    parser.add_argument("--release-angle", type=float, default=145)
+    parser.add_argument("--bend-angle", type=float, default=DEFAULT_BEND_ANGLE)
+    parser.add_argument("--release-angle", type=float, default=DEFAULT_RELEASE_ANGLE)
     parser.add_argument("--press-ms", type=float, default=70)
+    parser.add_argument("--button-source", choices=("difference", "angles"), default="difference")
+    parser.add_argument("--difference-press", type=float, default=20.)
+    parser.add_argument("--difference-release", type=float, default=8.)
     parser.add_argument("--mouse", action="store_true", help="Allow Space to enable live system mouse control")
     parser.add_argument("--headless", action="store_true", help="Read a video without opening a window")
     parser.add_argument("--metrics", type=Path, help="Write measured local pipeline speed and counts to JSON")
@@ -317,6 +338,8 @@ def main():
         parser.error("Require 0 < --conf <= --click-conf <= 1")
     if not 0 < args.bend_angle < args.release_angle < 180 or not 0 < args.press_ms <= 250:
         parser.error("Require 0 < --bend-angle < --release-angle < 180 and 0 < --press-ms <= 250")
+    if not 0 <= args.difference_release < args.difference_press <= 180:
+        parser.error("Require 0 <= --difference-release < --difference-press <= 180")
     if args.control == "fingers" and not args.landmark_model.is_file():
         parser.error(f"Missing landmarks model: {args.landmark_model}. Extract the complete client ZIP.")
     if args.video and args.mouse:

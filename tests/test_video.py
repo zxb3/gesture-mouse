@@ -14,6 +14,7 @@ import numpy as np
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from control import Detection
 from finger_control import FingerPose
+from hand_landmarks import landmark_record
 import demo
 import camera_preview
 
@@ -73,9 +74,13 @@ class VideoTests(unittest.TestCase):
             poses = [FingerPose((.5, .5), 175, 175, 1)] * 3
             poses += [FingerPose((.5, .5), 85, 175, 1)] * 3
             poses += [FingerPose((.5, .5), 175, 175, 1)] * 2
+            diagnostics = landmark_record([(.25, .5, .01)] * 21,
+                                          [(.01, .02, .03)] * 21, 160, 120,
+                                          [{"label": "Right", "score": .9}])
             with patch.object(demo, "predict", return_value=[]), patch.object(demo, "HandLandmarks") as engine, \
                     redirect_stdout(StringIO()):
                 engine.return_value.detect.side_effect = poses
+                engine.return_value.diagnostics = diagnostics
                 demo.run(None, args)
                 engine.return_value.close.assert_called_once()
             result = json.loads(args.metrics.read_text())
@@ -86,6 +91,10 @@ class VideoTests(unittest.TestCase):
             self.assertAlmostEqual(rows[-1]["source_seconds"], .7)
             downs = [a for row in rows for a in row["suggested_actions"] if a["kind"] == "button_down"]
             self.assertEqual(downs[0]["button"], "left")
+            self.assertEqual(rows[-1]["landmarks"], diagnostics)
+            self.assertEqual(rows[-1]["landmarks"]["points"][5]["pixel"], {"x": 40., "y": 60.})
+            self.assertFalse(rows[-1]["mirrored"])
+            self.assertTrue(all(row["executed_actions"] == [] for row in rows))
 
     def test_exit_releases_a_held_os_button(self):
         # All desktop calls are mocked. No physical input is sent by this test.
@@ -107,6 +116,7 @@ class VideoTests(unittest.TestCase):
                     patch.object(cv2, "getWindowProperty", return_value=1), \
                     patch.object(cv2, "destroyAllWindows"), redirect_stdout(StringIO()):
                 engine.return_value.detect.side_effect = poses
+                engine.return_value.diagnostics = None
                 demo.run(None, args)
             mouse.mouseDown.assert_called_once_with(button="left", _pause=False)
             mouse.mouseUp.assert_called_once_with(button="left", _pause=False)
@@ -116,6 +126,30 @@ class VideoTests(unittest.TestCase):
             self.assertEqual(result["executed_actions"]["button_up"], 1)
             rows = [json.loads(row) for row in args.events.read_text().splitlines()]
             self.assertEqual(rows[-1]["reason"], "shutdown")
+            downs = [a for row in rows for a in row["executed_actions"] if a["kind"] == "button_down"]
+            self.assertEqual([a["button"] for a in downs], ["left"])
+
+    def test_difference_replay_logs_calibration_and_coupled_finger_click(self):
+        with TemporaryDirectory() as directory:
+            root = Path(directory)
+            video = root / "fixture.avi"
+            self.make_video(video)
+            args = self.finger_args(root, video)
+            args.button_source = "difference"
+            neutral = FingerPose((.5, .5), 175, 150, 1)
+            poses = [neutral] * 3 + [FingerPose((.5, .5), 128, 138, 1)] * 3 + [neutral] * 2
+            with patch.object(demo, "predict", return_value=[]), patch.object(demo, "HandLandmarks") as engine, \
+                    redirect_stdout(StringIO()):
+                engine.return_value.detect.side_effect = poses
+                engine.return_value.diagnostics = None
+                demo.run(None, args)
+            rows = [json.loads(s) for s in args.events.read_text().splitlines()]
+            self.assertEqual(rows[4]["button_signal"]["neutral_difference_degrees"], -25)
+            self.assertEqual(rows[4]["button_signal"]["corrected_difference_degrees"], 35)
+            self.assertEqual(rows[4]["button_thresholds"]["source"], "difference")
+            edges = [(a["kind"], a["button"]) for r in rows for a in r["suggested_actions"]
+                     if a["kind"].startswith("button_")]
+            self.assertEqual(edges, [("button_down", "left"), ("button_up", "left")])
 
     def test_preview_records_video_and_events_without_executing_mouse_actions(self):
         with TemporaryDirectory() as directory:

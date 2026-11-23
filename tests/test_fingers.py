@@ -57,6 +57,22 @@ class FingerTests(unittest.TestCase):
         self.assertEqual(self.edges(actions), [("button_down", "left")])
         self.assertEqual(self.edges(self.feed(NEUTRAL, .15)), [("button_up", "left")])
 
+    def test_moderate_bend_with_other_finger_slightly_bent_can_click(self):
+        for fps in (15, 30, 60):
+            for button in ("left", "right"):
+                with self.subTest(fps=fps, button=button):
+                    self.setUp()
+                    neutral = replace(NEUTRAL, index_angle=150, middle_angle=142)
+                    self.feed(neutral, .3, fps)
+                    self.assertTrue(self.controller.armed)
+                    pressed = replace(neutral, **{"index_angle" if button == "left" else "middle_angle": 125})
+                    actions = self.feed(pressed, .2, fps)
+                    # Angle jitter inside 130..140 must retain the held button.
+                    actions += self.feed(replace(pressed, **{
+                        "index_angle" if button == "left" else "middle_angle": 135}), .2, fps)
+                    actions += self.feed(neutral, .2, fps)
+                    self.assertEqual(self.edges(actions), [("button_down", button), ("button_up", button)])
+
     def test_loss_releases_and_requires_neutral_before_another_press(self):
         for pose in (LEFT, RIGHT):
             with self.subTest(pose=pose):

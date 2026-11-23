@@ -5,6 +5,32 @@ from pathlib import Path
 from finger_control import FingerPose
 
 
+LANDMARK_NAMES = (
+    "WRIST", "THUMB_CMC", "THUMB_MCP", "THUMB_IP", "THUMB_TIP",
+    "INDEX_FINGER_MCP", "INDEX_FINGER_PIP", "INDEX_FINGER_DIP", "INDEX_FINGER_TIP",
+    "MIDDLE_FINGER_MCP", "MIDDLE_FINGER_PIP", "MIDDLE_FINGER_DIP", "MIDDLE_FINGER_TIP",
+    "RING_FINGER_MCP", "RING_FINGER_PIP", "RING_FINGER_DIP", "RING_FINGER_TIP",
+    "PINKY_MCP", "PINKY_PIP", "PINKY_DIP", "PINKY_TIP",
+)
+
+
+def landmark_record(points, world, width, height, handedness):
+    """Snapshot the selected hand in the exact frame used for angle estimation."""
+    return {
+        "frame_size": {"width": width, "height": height},
+        "handedness": handedness,
+        "angle_source": "world",
+        "angle_landmarks": {"index_angle": [5, 6, 7], "middle_angle": [9, 10, 11]},
+        "points": [
+            {"id": index, "name": name,
+             "normalized": dict(zip(("x", "y", "z"), point)),
+             "pixel": {"x": point[0] * width, "y": point[1] * height},
+             "world": dict(zip(("x", "y", "z"), position))}
+            for index, (name, point, position) in enumerate(zip(LANDMARK_NAMES, points, world))
+        ],
+    }
+
+
 def joint_angle(a, b, c):
     u = tuple(x - y for x, y in zip(a, b))
     v = tuple(x - y for x, y in zip(c, b))
@@ -44,10 +70,12 @@ class HandLandmarks:
         self.task = mp.tasks.vision.HandLandmarker.create_from_options(options)
         self.timestamp = -1
         self.points = []
+        self.diagnostics = None
 
     def detect(self, frame, detection, seconds):
         import cv2
         self.points = []
+        self.diagnostics = None
         if detection is None:
             return None
         self.timestamp = max(self.timestamp + 1, round(seconds * 1000))
@@ -66,10 +94,15 @@ class HandLandmarks:
                 continue
             x, y = pose.center
             if pose.valid() and x1 - .04 <= x <= x2 + .04 and y1 - .04 <= y <= y2 + .04:
-                candidates.append((dist(pose.center, detection.center), pose, points))
+                candidates.append((dist(pose.center, detection.center), pose, points, world, index))
         if not candidates:
             return None
-        _, pose, self.points = min(candidates, key=lambda item: item[0])
+        _, pose, self.points, world, index = min(candidates, key=lambda item: item[0])
+        self.diagnostics = landmark_record(
+            self.points, world, w, h,
+            [{"label": category.category_name, "score": category.score}
+             for category in result.handedness[index]],
+        )
         return pose
 
     def close(self):
