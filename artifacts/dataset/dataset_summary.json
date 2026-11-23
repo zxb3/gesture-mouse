@@ -1,0 +1,73 @@
+{
+  "seed": 42,
+  "limits": {
+    "train": 600,
+    "val": 120,
+    "test": 120
+  },
+  "splits": {
+    "train": {
+      "images": {
+        "one": 600,
+        "ok": 600,
+        "peace": 600,
+        "palm": 600,
+        "no_gesture": 600
+      },
+      "boxes": {
+        "one": 600,
+        "no_gesture": 1272,
+        "ok": 600,
+        "peace": 600,
+        "palm": 600
+      },
+      "subjects": 1661
+    },
+    "val": {
+      "images": {
+        "one": 120,
+        "ok": 120,
+        "peace": 120,
+        "palm": 120,
+        "no_gesture": 120
+      },
+      "boxes": {
+        "one": 120,
+        "no_gesture": 253,
+        "ok": 120,
+        "peace": 120,
+        "palm": 120
+      },
+      "subjects": 296
+    },
+    "test": {
+      "images": {
+        "one": 120,
+        "ok": 120,
+        "peace": 120,
+        "palm": 120,
+        "no_gesture": 120
+      },
+      "boxes": {
+        "one": 120,
+        "no_gesture": 254,
+        "ok": 120,
+        "peace": 120,
+        "palm": 120
+      },
+      "subjects": 275
+    }
+  },
+  "subject_disjoint": true,
+  "class_mapping": {
+    "one": "one",
+    "ok": "ok",
+    "peace": "peace",
+    "palm": "palm",
+    "other": "no_gesture"
+  },
+  "sources": [],
+  "archives": [
+    "/home/scc/pb24000230/dl/final_lab/gesture_mouse/data/downloads/hagrid-sample-30k-384p.zip"
+  ]
+}

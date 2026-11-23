@@ -17,9 +17,9 @@ def make_figures(evidence, destination):
                          "axes.spines.top": False, "axes.spines.right": False})
     colors = ("#245a81", "#c66a31")
     fig, ax = plt.subplots(figsize=(10, 2.3))
-    ax.set(xlim=(0, 10), ylim=(0, 2.3))
+    ax.set(xlim=(-.15, 10.15), ylim=(0, 2.3))
     ax.axis("off")
-    labels = ["Camera\nRGB frames", "YOLO11n\n5 gesture classes", "Hand tracker\nTemporal confirmation",
+    labels = ["Camera\nRGB frames", "YOLO11n\n5 gesture classes", "Hand tracker\nTemporal\nconfirmation",
               "Control state\nSmooth / arm / pause", "Desktop\nMove / click / scroll"]
     for i, label in enumerate(labels):
         x = i * 2.02
@@ -141,7 +141,7 @@ def build(evidence, root, output, author="", student_id="", git_url=""):
         p(f"姓名：{escape(author)}　学号：{escape(student_id)}")
     p(f"实验日期：{date.today().isoformat()}　模型：Ultralytics YOLO11n")
     p("本项目将摄像头中的手势检测结果转换为光标移动、左键单击和页面滚动。系统由检测模型、单手跟踪、时序确认状态机和桌面控制模块构成；通过其他手势拒绝类别、点击预备状态和暂停手势，减少连续视频中的重复动作。")
-    p(f"在固定的人物隔离划分上，分别训练 416 与 320 两种输入尺寸。依据验证集 mAP50–95 选择 {selected['imgsz']} 作为部署配置，其测试集 mAP50 为 {pct(test['map50'])}，mAP50–95 为 {pct(test['map50_95'])}。测试集为 600 张来自未参与训练的人物的图像。")
+    p(f"在固定的人物隔离划分上，分别训练 416 与 320 两种输入尺寸。依据验证集 mAP50-95 选择 {selected['imgsz']} 作为部署配置，其测试集 mAP50 为 {pct(test['map50'])}，mAP50-95 为 {pct(test['map50_95'])}。测试集含 600 张未见人物图像。")
     table([["交付部分", "内容与验证状态"],
            ["数据与训练", "4200 张图像；两组独立训练；人物隔离检查通过"],
            ["检测评估", "验证集选型；固定测试集指标、分类别结果和可视化"],
@@ -187,32 +187,32 @@ def build(evidence, root, output, author="", student_id="", git_url=""):
            ["权重衰减 / 随机种子", f"{args['weight_decay']} / {args['seed']}"],
            ["调度 / 混合精度", f"余弦学习率 / AMP={args['amp']}"],
            ["增强", "HSV、随机平移缩放、水平翻转、Mosaic；末 10 轮关闭 Mosaic"]], [145, page_w - 145])
-    p("优化重点是输入分辨率对检测质量与部署速度的影响。两组实验共享数据与预训练权重，保持 seed、优化器、学习率、batch、增强与训练上限一致，只改变输入尺寸。根据验证集 mAP50–95 选择部署方案，随后固定该选择，再分别报告测试结果。")
+    p("优化重点是输入分辨率对检测质量与部署速度的影响。两组实验共享数据与预训练权重，保持 seed、优化器、学习率、batch、增强与训练上限一致，只改变输入尺寸。根据验证集 mAP50-95 选择部署方案，随后固定该选择，再分别报告测试结果。")
     picture(figures / "learning.png", "图 3　逐轮验证集指标，来自原始 results.csv", max_height=205)
     p("best.pt 由训练过程中的验证指标保存；last.pt 用于中断恢复。没有将测试集用于阈值搜索或重新选择部署模型。当前对比只支持对这两个已测配置作判断，不能证明其他模型或超参数的优劣。")
 
     page()
     heading("四 测试结果与对比分析")
-    rows = [["输入", "Precision", "Recall", "mAP50", "mAP50–95"]]
+    rows = [["输入", "Precision", "Recall", "mAP50", "mAP50-95"]]
     for run in evidence["runs"]:
         rows.append([str(run["imgsz"])] + [pct(run["test"][key]) for key in ("precision", "recall", "map50", "map50_95")])
     table(rows, [55, 110, 110, 110, page_w - 385])
-    p("Precision 与 Recall 反映检测查准率与查全率；mAP50 使用 IoU=0.50，mAP50–95 对 IoU=0.50 至 0.95 的多个阈值求平均。采用 Ultralytics 标准检测评估，P/R 来自其置信度曲线选取的工作点，不直接等于部署时 conf=0.60 的 P/R。")
-    picture(figures / "classes.png", "图 4　各类别测试 AP50–95", max_height=190)
-    rows = [["部署模型类别", "Precision", "Recall", "AP50", "AP50–95"]]
+    p("Precision 与 Recall 反映检测查准率与查全率；mAP50 使用 IoU=0.50，mAP50-95 对 IoU=0.50 至 0.95 的多个阈值求平均。采用 Ultralytics 标准检测评估，P/R 来自其置信度曲线选取的工作点，不直接等于部署时 conf=0.60 的 P/R。")
+    picture(figures / "classes.png", "图 4　各类别测试 AP50-95", max_height=190)
+    rows = [["部署模型类别", "Precision", "Recall", "AP50", "AP50-95"]]
     for name, values in test["per_class"].items():
         rows.append([name] + [pct(values[k]) for k in ("precision", "recall", "map50", "map50_95")])
     table(rows, [100, 100, 100, 100, page_w - 400])
     a, b = evidence["runs"]
     delta = (a["test"]["map50_95"] - b["test"]["map50_95"]) * 100
-    p(f"416 相对 320 的测试 mAP50–95 差值为 {delta:+.2f} 个百分点。部署选择依据验证集完成，选择为 {selected['imgsz']}；测试结果用于报告泛化表现。该实验仅采用一个人物划分与一个随机种子，未估计置信区间，不能将较小差异解释为稳定的统计优势。")
+    p(f"416 相对 320 的测试 mAP50-95 差值为 {delta:+.2f} 个百分点。部署选择依据验证集完成，选择为 {selected['imgsz']}；测试结果用于报告泛化表现。该实验仅采用一个人物划分与一个随机种子，未估计置信区间，不能将较小差异解释为稳定的统计优势。")
 
     page()
     heading("五 本地推理速度与可视化")
     benchmarks = [run["windows_benchmark"] for run in evidence["runs"]]
     if all(benchmarks):
         config = benchmarks[0]
-        p(f"在同一 Windows 主机上，使用 {config['device']}、{config['threads']} 个 PyTorch 线程，按相同文件顺序处理 {config['measured_frames']} 张测试图像，batch=1。每组先预热 {config['warmup_frames']} 张，预热不计入统计；预测耗时包含模型预处理、推理与后处理，吞吐率还包含图片解码。")
+        p(f"在同一 Windows 主机上，处理器为 {escape(config['processor'])}。使用 {config['device']}、{config['threads']} 个 PyTorch 线程，按相同文件顺序处理 {config['measured_frames']} 张测试图像，batch=1。每组先读入所有待测文件以统一文件缓存，再预热 {config['warmup_frames']} 张；这两步不计入统计。预测耗时包含预处理、推理与后处理，吞吐率还包含图片解码。")
         rows = [["输入", "平均预测 ms", "中位 ms", "P95 ms", "图片流水线 FPS"]]
         for run in evidence["runs"]:
             result = run["windows_benchmark"]

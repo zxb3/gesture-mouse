@@ -1,0 +1,9 @@
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: one
+  1: ok
+  2: peace
+  3: palm
+  4: no_gesture

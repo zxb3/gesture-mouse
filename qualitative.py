@@ -50,7 +50,9 @@ def main():
             name = result.names[int(class_id)]
             draw.rectangle((x1, y1, x2, y2), outline="#ed6a24", width=2)
             text = f"{name} {confidence:.2f}"
-            draw.text((max(0, x1), max(0, y1 - 20)), text, fill="#ed6a24", font=font,
+            bounds = draw.textbbox((0, 0), text, font=font, stroke_width=1)
+            label_x = max(0, min(x1, width - (bounds[2] - bounds[0]) - 3))
+            draw.text((label_x, max(0, y1 - 24)), text, fill="#ed6a24", font=font,
                       stroke_width=1, stroke_fill="white")
             predicted.append({"class": name, "confidence": confidence, "box_xyxy": [x1, y1, x2, y2]})
         image.thumbnail((cell_w - 20, cell_h - 45))

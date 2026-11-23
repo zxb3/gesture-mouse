@@ -52,7 +52,7 @@ def collect(root):
             raise ValueError(f"Inconsistent comparison setting: {key}")
     benchmarks = [run["windows_benchmark"] for run in runs]
     if all(benchmarks):
-        for key in ("images", "device", "threads", "warmup_frames", "measured_frames", "platform"):
+        for key in ("images", "device", "threads", "warmup_frames", "measured_frames", "platform", "file_cache"):
             if benchmarks[0][key] != benchmarks[1][key]:
                 raise ValueError(f"Inconsistent Windows benchmark: {key}")
     return {"dataset": summary, "source": source, "subject_overlap": 0,

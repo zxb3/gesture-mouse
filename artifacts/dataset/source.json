@@ -1,0 +1,10 @@
+{
+  "repo_id": "cj-mills/hagrid-sample-30k-384p",
+  "revision": "40b00da827c57b98efb5bc73f5abf49307c713d4",
+  "filename": "hagrid-sample-30k-384p.zip",
+  "url": "https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p/tree/40b00da827c57b98efb5bc73f5abf49307c713d4",
+  "license": "CC-BY-SA-4.0",
+  "original": "https://github.com/hukenovs/hagrid",
+  "sha256": "575efb79315ee0de1415bbbacb0ded975ad156cb7c43b1538f27a91c29134861",
+  "bytes": 1009688861
+}

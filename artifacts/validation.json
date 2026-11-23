@@ -1,0 +1,50 @@
+{
+  "verified_at": "2026-11-23T15:29:54.869139+08:00",
+  "unit_tests": {
+    "windows_python_3_13": {
+      "tests": 12,
+      "passed": 12
+    },
+    "linux_python_3_10": {
+      "tests": 12,
+      "passed": 12
+    }
+  },
+  "data_audit": {
+    "images": 4200,
+    "unique_images": 4200,
+    "subject_overlap": 0
+  },
+  "trained_model_video_integration": {
+    "fixture": "20 frames made by repeating four public test images; offline integration only",
+    "result": {
+      "frames": 20,
+      "elapsed_seconds": 1.3612272000173107,
+      "pipeline_fps": 14.69262441989527,
+      "prediction_ms": {
+        "mean": 66.96882499963976,
+        "median": 12.614549952559173,
+        "first_frame": 1096.8748000450432
+      },
+      "device": "cpu",
+      "imgsz": 416,
+      "weights": "D:\\Code\\dl\\final_lab\\gesture_mouse\\best.pt",
+      "detections": {
+        "no_detection": 10,
+        "peace": 4,
+        "one": 5,
+        "no_gesture": 1
+      },
+      "suggested_actions": {
+        "move": 3
+      },
+      "executed_actions": {}
+    }
+  },
+  "pdf_review": {
+    "pages": 8,
+    "all_pages_rendered_and_visually_reviewed": true
+  },
+  "selected_checkpoint_checksum_verified": true,
+  "live_interaction": "Not measured; requires the user to operate a camera"
+}
