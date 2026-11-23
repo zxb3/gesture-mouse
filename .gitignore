@@ -1,0 +1,14 @@
+__pycache__/
+.venv/
+.report-venv/
+data/
+runs/
+*.pt
+*.onnx
+Ultralytics/
+diagnostics*.json
+.ultralytics/
+logs/
+*.log
+output/
+tmp/

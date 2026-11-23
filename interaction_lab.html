@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>手势鼠标实机测试</title>
+<style>
+  *{box-sizing:border-box}body{margin:0;background:#f3f5f7;color:#17232c;font:16px/1.6 system-ui,"Microsoft YaHei",sans-serif}
+  main{max-width:1080px;margin:32px auto;padding:0 24px}h1{font-size:28px;margin-bottom:8px}p{margin:8px 0 18px;color:#52616d}
+  nav{display:flex;gap:10px;flex-wrap:wrap;margin:24px 0}button{border:1px solid #bac9d2;border-radius:7px;padding:10px 18px;background:white;color:#17232c;font:inherit;cursor:pointer}button:hover{background:#e5eef4}button:focus-visible{outline:3px solid #2186c4}
+  #status{font-size:19px;font-weight:600;margin:16px 0}#board{height:460px;position:relative;background:white;border:1px solid #cbd6de;border-radius:12px;overflow:hidden}
+  #target{position:absolute;width:70px;height:70px;border-radius:50%;background:#195d87;color:white;display:none;align-items:center;justify-content:center;font-weight:700;user-select:none}
+  #scrollbox{display:none;height:100%;overflow:auto;padding:24px 38px;scroll-behavior:auto}#scrollbox p{padding:20px 0;border-bottom:1px solid #e4e9ec}
+  #prompt{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;pointer-events:none;font-size:24px;color:#52616d;text-align:center;padding:50px}
+  .meta{font-size:14px;color:#63717c}#summary{white-space:pre-wrap;background:white;border:1px solid #cbd6de;padding:16px;border-radius:8px;font:14px/1.7 ui-monospace,monospace}
+</style>
+<main>
+  <h1>手势鼠标实机测试</h1>
+  <p>保持摄像头预览可见，启用手势控制后完成目标。每项各 20 次；静止测试持续 60 秒。测试时仅使用手势，输入方式需由操作者确认。</p>
+  <nav>
+    <button data-mode="move">1 移动</button><button data-mode="click">2 点击</button>
+    <button data-mode="scroll">3 滚动</button><button data-mode="idle">4 静止误触</button>
+    <button id="stop">停止</button><button id="export">导出结果 JSON</button>
+  </nav>
+  <div id="status" aria-live="polite">准备就绪</div>
+  <div id="board">
+    <div id="target">目标</div><div id="scrollbox"></div>
+    <div id="prompt">选择一项测试，或按数字键 1 至 4 开始</div>
+  </div>
+  <p class="meta">移动：进入蓝色目标并停留 0.35 秒，单次限时 8 秒。点击：点击蓝色目标，单次限时 10 秒。滚动：按提示方向使内容移动至少 100 像素，单次限时 10 秒。静止测试统计此页面收到的点击和滚轮事件。</p>
+  <div id="summary">尚无已完成的记录。</div>
+</main>
+<script>
+(() => {
+  "use strict";
+  const board=document.querySelector('#board'),target=document.querySelector('#target'),
+    box=document.querySelector('#scrollbox'),prompt=document.querySelector('#prompt'),status=document.querySelector('#status');
+  for(let i=0;i<50;i++){const p=document.createElement('p');p.textContent=`第 ${i+1} 段：使用 V 字手势上下移动，让页面按提示滚动。`;box.append(p);}
+  let mode=null,index=0,started=0,insideSince=null,timeout=null,nextTimer=null,idleTimer=null,
+    idleClicks=0,idleWheels=0,direction=1,scrollOrigin=0,settling=false;
+  const rows=[],sessions=[];
+  const coordinates=[[.15,.18],[.77,.7],[.45,.4],[.18,.73],[.75,.19],[.48,.75],[.2,.4],[.8,.45],[.45,.16],[.62,.58]];
+  function summary(){
+    const lines=['所有结果来自此页面的交互事件；未完成的试验不计入成功率。'];
+    for(const task of ['move','click','scroll']){
+      const trials=rows.filter(r=>r.task===task && r.success!==null),ok=trials.filter(r=>r.success);
+      if(trials.length)lines.push(`${task}: ${ok.length}/${trials.length} (${(100*ok.length/trials.length).toFixed(1)}%)`);
+    }
+    for(const trial of rows.filter(r=>r.task==='idle'))lines.push(`idle: ${trial.elapsed_seconds.toFixed(1)} 秒，点击 ${trial.clicks}，滚轮事件 ${trial.wheel_events}`);
+    document.querySelector('#summary').textContent=lines.join('\n');
+  }
+  function clearTimers(){clearTimeout(timeout);clearTimeout(nextTimer);clearInterval(idleTimer);}
+  function stop(reason='操作者停止'){
+    clearTimers();if(mode){sessions.push({task:mode,reason,completed_attempts:index,at:new Date().toISOString()});}
+    mode=null;settling=false;target.style.display='none';box.style.display='none';prompt.textContent=reason;prompt.style.display='flex';status.textContent='已停止';summary();
+  }
+  function complete(success,reason){
+    if(!mode||settling)return;settling=true;clearTimeout(timeout);
+    rows.push({task:mode,attempt:index+1,success,elapsed_seconds:(performance.now()-started)/1000,reason,at:new Date().toISOString()});
+    index++;summary();
+    if(index===20){stop('本项 20 次已完成');return;}
+    target.style.display='none';status.textContent=`已记录第 ${index} 次：${success?'成功':'失败'}`;
+    nextTimer=setTimeout(next,700);
+  }
+  function next(){
+    settling=false;insideSince=null;started=performance.now();
+    status.textContent=`${{move:'移动',click:'点击',scroll:'滚动'}[mode]} · 第 ${index+1}/20 次`;
+    if(mode==='move'||mode==='click'){
+      const [x,y]=coordinates[index%coordinates.length];
+      target.style.left=`${Math.round(x*(board.clientWidth-70))}px`;target.style.top=`${Math.round(y*(board.clientHeight-70))}px`;
+      target.style.display='flex';prompt.style.display='none';
+    }else{
+      direction=index%2===0?1:-1;box.scrollTop=(box.scrollHeight-box.clientHeight)/2;scrollOrigin=box.scrollTop;
+      prompt.textContent=direction>0?'向下滚动 ↓':'向上滚动 ↑';prompt.style.display='flex';
+    }
+    timeout=setTimeout(()=>complete(false,'timeout'),mode==='move'?8000:10000);
+  }
+  function start(task){
+    stop('切换测试');mode=task;index=0;box.style.display=task==='scroll'?'block':'none';
+    if(task==='idle'){
+      idleClicks=0;idleWheels=0;started=performance.now();prompt.textContent='保持无指令状态 60 秒';prompt.style.display='flex';
+      idleTimer=setInterval(()=>{status.textContent=`静止测试 · ${Math.floor((performance.now()-started)/1000)}/60 秒 · 点击 ${idleClicks} · 滚轮 ${idleWheels}`;},200);
+      timeout=setTimeout(()=>{rows.push({task:'idle',elapsed_seconds:(performance.now()-started)/1000,clicks:idleClicks,wheel_events:idleWheels,at:new Date().toISOString()});stop('静止测试完成');},60000);
+    }else next();
+  }
+  document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>start(button.dataset.mode)));
+  document.querySelector('#stop').addEventListener('click',()=>stop());
+  document.addEventListener('keydown',event=>{const tasks=['move','click','scroll','idle'];if(event.key>='1'&&event.key<='4')start(tasks[Number(event.key)-1]);if(event.key==='Escape')stop();});
+  board.addEventListener('pointermove',event=>{
+    if(mode!=='move'||settling||!event.isTrusted)return;
+    const rect=target.getBoundingClientRect(),x=event.clientX-(rect.left+35),y=event.clientY-(rect.top+35),inside=x*x+y*y<=35*35;
+    if(!inside){insideSince=null;return;}if(insideSince===null)insideSince=performance.now();
+  });
+  setInterval(()=>{if(mode==='move'&&!settling&&insideSince!==null&&performance.now()-insideSince>=350)complete(true,'target_dwell');},40);
+  board.addEventListener('pointerleave',()=>{insideSince=null;});
+  board.addEventListener('click',event=>{
+    if(!event.isTrusted)return;if(mode==='idle'){idleClicks++;return;}
+    if(mode==='click'&&!settling)complete(event.target===target,event.target===target?'target_click':'wrong_position');
+  });
+  box.addEventListener('scroll',()=>{
+    if(mode==='scroll'&&!settling){
+      const delta=(box.scrollTop-scrollOrigin)*direction;
+      if(delta>=100)complete(true,'correct_scroll');
+      else if(delta<=-100)complete(false,'wrong_direction');
+    }
+  });
+  board.addEventListener('wheel',event=>{if(event.isTrusted&&mode==='idle')idleWheels++;},{passive:true});
+  document.querySelector('#export').addEventListener('click',()=>{
+    const payload={version:1,created_at:new Date().toISOString(),viewport:[board.clientWidth,board.clientHeight],
+      input_method:'Operator must confirm gesture-only operation',limitations:'Counts browser events; idle wheel events are not distinct model action counts',sessions,rows};
+    const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));link.download='gesture_interaction_results.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
+  });
+})();
+</script>
+</html>

@@ -1,0 +1,5 @@
+task,condition,attempt,success,elapsed_seconds,notes
+move,normal_light,1,,,
+click,normal_light,1,,,
+scroll,normal_light,1,,,
+idle_false_activation,normal_light,1,,,
