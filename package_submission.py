@@ -32,6 +32,7 @@ def package(root, output):
             if not path.is_file():
                 raise FileNotFoundError(path)
             archive.write(path, f"gesture_mouse/{path.relative_to(root).as_posix()}")
+    with ZipFile(output, "r") as archive:
         if archive.testzip() is not None:
             raise RuntimeError("Submission ZIP integrity check failed")
     return len(files)
