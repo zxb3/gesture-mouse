@@ -18,6 +18,14 @@
 - 使用范围：YOLO11n 网络、COCO 预训练权重、训练、验证和目标检测推理。
 - `yolo26n.pt` 仅供上游框架执行 AMP 自检；本项目的手势检测模型为 YOLO11n。
 
+## MediaPipe Hand Landmarker
+
+- 上游代码与 Apache-2.0 许可：https://github.com/google-ai-edge/mediapipe 。所附许可副本见 `models/MEDIAPIPE_LICENSE.txt`。
+- 官方说明：https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker 。
+- 使用版本：Python SDK 0.10.35；预训练模型 `hand_landmarker/float16/1`，原始下载地址、字节数和 SHA-256 记录在 `models/hand_landmarker.source.json`。
+- 使用范围：定位 21 个手部关键点。该模型是上游预训练模型，本项目未对其进行训练或微调；自行训练的模型仍为 YOLO11n。
+- 本项目根据掌部点和手指关节角度实现移动、左右键、拖拽与滚动模式。原 HaGRID 检测指标不等于弯指点击识别准确率。
+
 ## 其他依赖
 
 使用 PyTorch 进行张量运算，OpenCV 读取视频，PyAutoGUI 调用桌面输入，Hugging Face Hub 下载数据，Matplotlib 绘图，ReportLab 生成报告。各依赖使用其各自许可。

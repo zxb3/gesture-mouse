@@ -1,0 +1,31 @@
+test_offline_download_checks_archive_integrity_without_network (test_experiments.ExperimentTests.test_offline_download_checks_archive_integrity_without_network) ... ok
+test_selection_rejects_test_metrics (test_experiments.ExperimentTests.test_selection_rejects_test_metrics) ... ok
+test_selection_uses_validation_map_and_is_immutable (test_experiments.ExperimentTests.test_selection_uses_validation_map_and_is_immutable) ... ok
+test_angle_hysteresis_does_not_release_held_button (test_fingers.FingerTests.test_angle_hysteresis_does_not_release_held_button) ... ok
+test_double_click_can_rearm_without_long_startup_confirmation (test_fingers.FingerTests.test_double_click_can_rearm_without_long_startup_confirmation) ... ok
+test_drag_can_move_while_left_stays_down (test_fingers.FingerTests.test_drag_can_move_while_left_stays_down) ... ok
+test_each_finger_has_one_press_and_one_release_at_different_frame_rates (test_fingers.FingerTests.test_each_finger_has_one_press_and_one_release_at_different_frame_rates) ... ok
+test_fingertip_motion_does_not_change_palm_center (test_fingers.FingerTests.test_fingertip_motion_does_not_change_palm_center) ... ok
+test_invalid_pose_releases_and_reversed_time_is_rejected (test_fingers.FingerTests.test_invalid_pose_releases_and_reversed_time_is_rejected) ... ok
+test_loss_reentry_preserves_cursor_and_capture_stall_cancels_pending_press (test_fingers.FingerTests.test_loss_reentry_preserves_cursor_and_capture_stall_cancels_pending_press) ... ok
+test_loss_releases_and_requires_neutral_before_another_press (test_fingers.FingerTests.test_loss_releases_and_requires_neutral_before_another_press) ... ok
+test_os_button_mapping_and_release_bypass_corner_failsafe (test_fingers.FingerTests.test_os_button_mapping_and_release_bypass_corner_failsafe) ... ok
+test_scroll_mode_cannot_click_and_return_does_not_jump (test_fingers.FingerTests.test_scroll_mode_cannot_click_and_return_does_not_jump) ... ok
+test_starting_with_curled_finger_and_short_glitch_cannot_press (test_fingers.FingerTests.test_starting_with_curled_finger_and_short_glitch_cannot_press) ... ok
+test_two_bent_fingers_release_and_do_not_generate_two_buttons (test_fingers.FingerTests.test_two_bent_fingers_release_and_do_not_generate_two_buttons) ... ok
+test_click_requires_move_and_cannot_repeat (test_pipeline.ControlTests.test_click_requires_move_and_cannot_repeat) ... ok
+test_movement_confirmation_smoothing_and_scroll_direction (test_pipeline.ControlTests.test_movement_confirmation_smoothing_and_scroll_direction) ... ok
+test_pause_loss_and_idle_cancel_pending_click (test_pipeline.ControlTests.test_pause_loss_and_idle_cancel_pending_click) ... ok
+test_tracker_rejects_distant_hand_then_reacquires (test_pipeline.ControlTests.test_tracker_rejects_distant_hand_then_reacquires) ... ok
+test_directory_and_zip_produce_identical_reproducible_splits (test_pipeline.PreparationTests.test_directory_and_zip_produce_identical_reproducible_splits) ... ok
+test_invalid_boxes_fail_and_partial_dataset_is_not_published (test_pipeline.PreparationTests.test_invalid_boxes_fail_and_partial_dataset_is_not_published) ... ok
+test_camera_probe_can_decode_one_frame (test_video.VideoTests.test_camera_probe_can_decode_one_frame) ... ok
+test_exit_releases_a_held_os_button (test_video.VideoTests.test_exit_releases_a_held_os_button) ... ok
+test_finger_video_replay_uses_source_time_and_logs_button_edges (test_video.VideoTests.test_finger_video_replay_uses_source_time_and_logs_button_edges) ... ok
+test_headless_video_outputs_metrics_without_model_or_mouse (test_video.VideoTests.test_headless_video_outputs_metrics_without_model_or_mouse) ... ok
+test_preview_records_video_and_events_without_executing_mouse_actions (test_video.VideoTests.test_preview_records_video_and_events_without_executing_mouse_actions) ... ok
+
+----------------------------------------------------------------------
+Ran 26 tests in 0.227s
+
+OK

@@ -1,0 +1,85 @@
+{
+  "date": "2026-11-23",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "packages": {
+    "ultralytics": "8.4.96",
+    "mediapipe": "0.10.35",
+    "opencv-contrib-python": "4.14.0.94",
+    "torch": "2.11.0+xpu"
+  },
+  "unit_and_mocked_integration_tests": {
+    "passed": 26,
+    "failures": 0,
+    "errors": 0,
+    "os_input_sent": false
+  },
+  "native_model_initialization": "passed; doctor.py --client",
+  "real_model_video_smoke": {
+    "fixture": "20 repeated frames of HaGRID test image 02bc27c1-5d12-4510-9113-978ceac9f738.jpg, then 8 black frames; MJPG 20 FPS",
+    "purpose": "Verify YOLO + 21-point inference + neutral arming + loss path; no human interaction accuracy measurement",
+    "metrics": {
+      "frames": 28,
+      "elapsed_seconds": 3.0668272000038996,
+      "pipeline_fps": 9.129956849203761,
+      "prediction_ms": {
+        "mean": 67.03060001018457,
+        "median": 32.551800017245114,
+        "first_frame": 1111.4627999486402
+      },
+      "device": "cpu",
+      "imgsz": 416,
+      "control": "fingers",
+      "landmark_model": "D:\\Code\\dl\\final_lab\\gesture_mouse\\models\\hand_landmarker.task",
+      "prediction_scope": "YOLO + hand landmarks + controller",
+      "weights": "D:\\Code\\dl\\final_lab\\gesture_mouse\\best.pt",
+      "detections": {
+        "palm": 20,
+        "no_detection": 8
+      },
+      "suggested_actions": {
+        "move": 16
+      },
+      "executed_actions": {}
+    }
+  },
+  "controller_tuning": {
+    "pip_bend_degrees": 110,
+    "pip_release_degrees": 145,
+    "press_ms": 70,
+    "release_ms": 50,
+    "neutral_ms": 200,
+    "mode_ms": 180,
+    "notes": "PIP angle preferred over noisy DIP. Initial release threshold adjusted from 155 to 145 after neutral replay; personal webcam calibration remains pending."
+  },
+  "live_camera_validation": "not_measured",
+  "right_click_drag_accuracy": "not_measured",
+  "training_changes": "No model fine-tuning performed; previous YOLO weights and metrics unchanged; added upstream pretrained landmarks model",
+  "landmarks_source": {
+    "model": "MediaPipe Hand Landmarker (full)",
+    "version": "float16/1",
+    "url": "https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task",
+    "sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "bytes": 7819105,
+    "role": "Pretrained 21-point hand landmarks; not fine-tuned on this project"
+  },
+  "code_sha256": {
+    "demo.py": "801e48d44abe754ac268897f0b17ba038ed5032ee916d070781271e2decada13",
+    "control.py": "40edc296733d4fd653d18b844c5bd4dc47e24670d93452561e0b4d1e6db1c38c",
+    "finger_control.py": "5eb52107663c7ee0e537e759fc8791a5c4e61b5b448798bea649afa169c0f381",
+    "hand_landmarks.py": "72077a6340e7bed955c2cfaf17c32fadd85b79347ddfd356d39a13ecc9501b1c"
+  },
+  "packaged_client_check": {
+    "archive_files": 22,
+    "bytes": 10798151,
+    "sha256": "0f6c0ae7dd72cd00e372d79421dee72dfe01ce7e97093babc78522527356ee86",
+    "zip_integrity": "passed",
+    "extracted_package_native_model_initialization": "passed",
+    "extracted_launcher_dry_run": "passed"
+  },
+  "report_check": {
+    "pages": 8,
+    "rendered_visual_review": "passed",
+    "control_thresholds_match_code": true
+  }
+}

@@ -19,14 +19,15 @@
   <nav>
     <button data-mode="move">1 移动</button><button data-mode="click">2 点击</button>
     <button data-mode="scroll">3 滚动</button><button data-mode="idle">4 静止误触</button>
+    <button data-mode="right_click">5 右键</button>
     <button id="stop">停止</button><button id="export">导出结果 JSON</button>
   </nav>
   <div id="status" aria-live="polite">准备就绪</div>
   <div id="board">
     <div id="target">目标</div><div id="scrollbox"></div>
-    <div id="prompt">选择一项测试，或按数字键 1 至 4 开始</div>
+    <div id="prompt">选择一项测试，或按数字键 1 至 5 开始</div>
   </div>
-  <p class="meta">移动：进入蓝色目标并停留 0.35 秒，单次限时 8 秒。点击：点击蓝色目标，单次限时 10 秒。滚动：按提示方向使内容移动至少 100 像素，单次限时 10 秒。静止测试统计此页面收到的点击和滚轮事件。</p>
+  <p class="meta">移动：进入目标并停留 0.35 秒，限时 8 秒。左键／右键：用相应手指弯伸点击目标，限时 10 秒。滚动：两指伸直、收拢拇指后上下移动，让内容按提示移动至少 100 像素。静止测试统计左右键与滚轮事件。</p>
   <div id="summary">尚无已完成的记录。</div>
 </main>
 <script>
@@ -34,14 +35,14 @@
   "use strict";
   const board=document.querySelector('#board'),target=document.querySelector('#target'),
     box=document.querySelector('#scrollbox'),prompt=document.querySelector('#prompt'),status=document.querySelector('#status');
-  for(let i=0;i<50;i++){const p=document.createElement('p');p.textContent=`第 ${i+1} 段：使用 V 字手势上下移动，让页面按提示滚动。`;box.append(p);}
+  for(let i=0;i<50;i++){const p=document.createElement('p');p.textContent=`第 ${i+1} 段：两指伸直并收拢拇指进入滚动模式，上下移动手掌，让页面按提示滚动。`;box.append(p);}
   let mode=null,index=0,started=0,insideSince=null,timeout=null,nextTimer=null,idleTimer=null,
     idleClicks=0,idleWheels=0,direction=1,scrollOrigin=0,settling=false;
   const rows=[],sessions=[];
   const coordinates=[[.15,.18],[.77,.7],[.45,.4],[.18,.73],[.75,.19],[.48,.75],[.2,.4],[.8,.45],[.45,.16],[.62,.58]];
   function summary(){
     const lines=['所有结果来自此页面的交互事件；未完成的试验不计入成功率。'];
-    for(const task of ['move','click','scroll']){
+    for(const task of ['move','click','right_click','scroll']){
       const trials=rows.filter(r=>r.task===task && r.success!==null),ok=trials.filter(r=>r.success);
       if(trials.length)lines.push(`${task}: ${ok.length}/${trials.length} (${(100*ok.length/trials.length).toFixed(1)}%)`);
     }
@@ -63,8 +64,8 @@
   }
   function next(){
     settling=false;insideSince=null;started=performance.now();
-    status.textContent=`${{move:'移动',click:'点击',scroll:'滚动'}[mode]} · 第 ${index+1}/20 次`;
-    if(mode==='move'||mode==='click'){
+    status.textContent=`${{move:'移动',click:'左键',right_click:'右键',scroll:'滚动'}[mode]} · 第 ${index+1}/20 次`;
+    if(mode==='move'||mode==='click'||mode==='right_click'){
       const [x,y]=coordinates[index%coordinates.length];
       target.style.left=`${Math.round(x*(board.clientWidth-70))}px`;target.style.top=`${Math.round(y*(board.clientHeight-70))}px`;
       target.style.display='flex';prompt.style.display='none';
@@ -84,7 +85,7 @@
   }
   document.querySelectorAll('[data-mode]').forEach(button=>button.addEventListener('click',()=>start(button.dataset.mode)));
   document.querySelector('#stop').addEventListener('click',()=>stop());
-  document.addEventListener('keydown',event=>{const tasks=['move','click','scroll','idle'];if(event.key>='1'&&event.key<='4')start(tasks[Number(event.key)-1]);if(event.key==='Escape')stop();});
+  document.addEventListener('keydown',event=>{const tasks=['move','click','scroll','idle','right_click'];if(event.key>='1'&&event.key<='5')start(tasks[Number(event.key)-1]);if(event.key==='Escape')stop();});
   board.addEventListener('pointermove',event=>{
     if(mode!=='move'||settling||!event.isTrusted)return;
     const rect=target.getBoundingClientRect(),x=event.clientX-(rect.left+35),y=event.clientY-(rect.top+35),inside=x*x+y*y<=35*35;
@@ -95,6 +96,14 @@
   board.addEventListener('click',event=>{
     if(!event.isTrusted)return;if(mode==='idle'){idleClicks++;return;}
     if(mode==='click'&&!settling)complete(event.target===target,event.target===target?'target_click':'wrong_position');
+    if(mode==='right_click'&&!settling)complete(false,'wrong_button_left');
+  });
+  board.addEventListener('contextmenu',event=>{
+    if(mode==='right_click'||mode==='idle')event.preventDefault();
+    if(!event.isTrusted)return;
+    if(mode==='idle'){idleClicks++;return;}
+    if(mode==='right_click'&&!settling)complete(event.target===target,event.target===target?'target_right_click':'wrong_position');
+    if(mode==='click'&&!settling)complete(false,'wrong_button_right');
   });
   box.addEventListener('scroll',()=>{
     if(mode==='scroll'&&!settling){
@@ -105,7 +114,7 @@
   });
   board.addEventListener('wheel',event=>{if(event.isTrusted&&mode==='idle')idleWheels++;},{passive:true});
   document.querySelector('#export').addEventListener('click',()=>{
-    const payload={version:1,created_at:new Date().toISOString(),viewport:[board.clientWidth,board.clientHeight],
+    const payload={version:2,created_at:new Date().toISOString(),viewport:[board.clientWidth,board.clientHeight],
       input_method:'Operator must confirm gesture-only operation',limitations:'Counts browser events; idle wheel events are not distinct model action counts',sessions,rows};
     const link=document.createElement('a');link.href=URL.createObjectURL(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}));link.download='gesture_interaction_results.json';link.click();setTimeout(()=>URL.revokeObjectURL(link.href),2000);
   });

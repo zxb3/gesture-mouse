@@ -16,7 +16,9 @@ def main():
         parser.error("This installer targets 64-bit Windows on Intel/AMD computers")
     if not (3, 11) <= sys.version_info[:2] <= (3, 13):
         parser.error("Use 64-bit Python 3.11, 3.12 or 3.13 from https://www.python.org/downloads/windows/")
-    for filename in ("best.pt", "demo.py", "control.py", "requirements-windows.txt", "requirements.txt"):
+    for filename in ("best.pt", "demo.py", "control.py", "finger_control.py", "hand_landmarks.py",
+                     "models/hand_landmarker.task", "models/hand_landmarker.source.json",
+                     "requirements-windows.txt", "requirements.txt"):
         if not (root / filename).is_file():
             parser.error(f"Missing {filename}. Extract the entire client ZIP first.")
     target = root / ".venv/Scripts/python.exe"
@@ -25,7 +27,7 @@ def main():
         [str(target), "-m", "pip", "install", "torch==2.11.0", "torchvision==0.26.0",
          "--index-url", "https://download.pytorch.org/whl/cpu"],
         [str(target), "-m", "pip", "install", "-r", "requirements-windows.txt"],
-        [str(target), "doctor.py"],
+        [str(target), "doctor.py", "--client"],
     ]
     print(f"Python: {sys.executable}\nClient folder: {root}\nDevice: CPU", flush=True)
     if args.check:

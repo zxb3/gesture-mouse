@@ -17,6 +17,7 @@ def package(root, output):
     files.add(root / ".gitattributes")
     files.update(root.glob("tests/*.py"))
     files.update(path for path in (root / "artifacts").rglob("*") if path.is_file())
+    files.update(path for path in (root / "models").rglob("*") if path.is_file())
     files.update(required)
     files.update(root.glob("best_*.pt"))
     files.update(root.glob("runs/windows_*.json"))

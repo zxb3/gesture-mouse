@@ -24,6 +24,7 @@ class MouseAction:
     kind: str
     position: tuple[float, float] | None = None
     steps: int = 0
+    button: str = "left"
 
 
 class HandTracker:

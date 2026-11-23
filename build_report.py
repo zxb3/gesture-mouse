@@ -19,8 +19,8 @@ def make_figures(evidence, destination):
     fig, ax = plt.subplots(figsize=(10, 2.3))
     ax.set(xlim=(-.15, 10.15), ylim=(0, 2.3))
     ax.axis("off")
-    labels = ["Camera\nRGB frames", "YOLO11n\n5 gesture classes", "Hand tracker\nTemporal\nconfirmation",
-              "Control state\nSmooth / arm / pause", "Desktop\nMove / click / scroll"]
+    labels = ["Camera\nRGB frames", "YOLO11n\nHand selection", "MediaPipe\n21 landmarks",
+              "Timed control\nPalm / finger joints", "Desktop\nLeft / right / drag"]
     for i, label in enumerate(labels):
         x = i * 2.02
         ax.add_patch(FancyBboxPatch((x, .55), 1.75, 1.05, boxstyle="round,pad=0.07",
@@ -140,7 +140,7 @@ def build(evidence, root, output, author="", student_id="", git_url=""):
     if author or student_id:
         p(f"姓名：{escape(author)}　学号：{escape(student_id)}")
     p(f"实验日期：{date.today().isoformat()}　模型：Ultralytics YOLO11n")
-    p("本项目将摄像头中的手势检测结果转换为光标移动、左键单击和页面滚动。系统由检测模型、单手跟踪、时序确认状态机和桌面控制模块构成；通过其他手势拒绝类别、点击预备状态和暂停手势，减少连续视频中的重复动作。")
+    p("本项目使用自行训练的 YOLO11n 检测并选择手部，结合上游预训练的 MediaPipe 21 点模型，按掌部位置与食指、中指关节变化控制移动、左右键、拖拽和滚动。新版采用按时间确认、按键边沿与丢手释放机制；旧静态手势控制保留为可复现基线。")
     p(f"在固定的人物隔离划分上，分别训练 416 与 320 两种输入尺寸。依据验证集 mAP50-95 选择 {selected['imgsz']} 作为部署配置，其测试集 mAP50 为 {pct(test['map50'])}，mAP50-95 为 {pct(test['map50_95'])}。测试集含 600 张未见人物图像。")
     table([["交付部分", "内容与验证状态"],
            ["数据与训练", "4200 张图像；两组独立训练；人物隔离检查通过"],
@@ -154,7 +154,7 @@ def build(evidence, root, output, author="", student_id="", git_url=""):
     heading("一 数据来源与预处理")
     p("数据来自 HaGRID 的 30k 384p 缩小版，发布者为 cj-mills，许可为 CC-BY-SA-4.0。该版本提供图像及原始 JSON 标注，其中 user_id 标识人物，bboxes 使用归一化的左上角坐标与宽高。[1][2]")
     p(f"本次固定的数据版本为 {source['revision']}。下载记录保存来源、版本号及压缩包校验值；划分清单保存每张图片的文件名、人物和所属集合。")
-    p("保留 one、ok、peace、palm 四类指令手势，其他所有有框手势统一映射为 no_gesture。该类别是其他姿势的集合，不代表无人背景；多手图像保留全部框，因此图片数均衡不等于框数均衡。")
+    p("训练保留 one、ok、peace、palm 四种原基线手势，其他所有有框手势统一映射为 no_gesture。该类别是其他姿势的集合，不代表无人背景；多手图像保留全部框，因此图片数均衡不等于框数均衡。新版不按这五个类别触发鼠标键，而以检测框关联关键点；本次未新增弯指标签或重训模型。")
     p("对 seed 与 user_id 计算 SHA-256，将人物映射到 80%/10%/10% 的训练、验证和测试桶，再在每个集合中按主要手势抽样。每类上限分别为 600、120、120 张；本次均达到上限，未复制图片补足数量。三组人物集合的交集为 0。")
     rows = [["集合", "图像数", "标注框数", "人物数"]]
     for split, label in (("train", "训练"), ("val", "验证"), ("test", "测试")):
@@ -230,37 +230,39 @@ def build(evidence, root, output, author="", student_id="", git_url=""):
 
     page()
     heading("六 手势控制策略与部署")
-    table([["手势", "动作", "触发条件"],
-           ["one 单指", "移动光标", "连续 3 帧确认；框中心映射并平滑"],
-           ["ok", "左键单击", "先稳定 one，再连续 5 帧 OK；置信度至少 0.75"],
-           ["peace V 字", "页面滚动", "连续确认后，按竖直位移累计滚轮步数"],
-           ["palm 张掌", "停止动作", "取消待触发点击"],
-           ["其他姿态或丢失目标", "停止动作", "取消点击预备状态，不发出桌面指令"]], [95, 90, page_w - 185])
-    p("默认检测阈值为 0.60。跟踪器优先选择距离上一帧目标较近的手，超过归一化半径 0.24 时暂不接管，连续丢失 4 帧后重新获取。屏幕映射使用中心 68% 的摄像头区域，指数平滑系数为 0.33；滚动每累计 0.055 的归一化位移产生一步，单次最多 3 步。")
-    p("程序启动时只预览；仅在传入 --mouse 并按空格启用后调用桌面控制。持续保持 OK 只触发一次点击，必须重新稳定 one 才能再次预备点击。张掌、其他姿态、失去目标和用户暂停均清除点击状态。PyAutoGUI 的屏幕角落 fail-safe 可用于紧急停止。")
-    p("系统支持 USB/虚拟摄像头或 Android 手机提供的 HTTP MJPEG/RTSP 视频流。录像保存带标注的摄像头预览，事件日志保存逐帧类别、置信度与建议动作；实际操作系统动作数量另行统计，方便区分识别建议和已经执行的指令。")
+    table([["姿态", "动作", "触发条件"],
+           ["两指伸直、拇指展开", "掌部移动", "中立确认 200 ms；手腕与四个掌指关节均值定位"],
+           ["食指弯下／伸直", "左键按下／释放", "另一指伸直；按下确认 70 ms，释放确认 50 ms"],
+           ["中指弯下／伸直", "右键按下／释放", "另一指伸直；保持弯曲不重复按下"],
+           ["食指弯曲并移动", "左键拖拽", "保持左键按下；伸直食指后释放"],
+           ["两指伸直时收拢拇指", "滚动模式", "模式确认 180 ms；拇指展开后返回移动"],
+           ["丢手或两指同时弯曲", "释放并停止", "恢复前重新确认中立姿态；空格可暂停"]], [105, 100, page_w - 205])
+    p("YOLO 阈值为 0.60，跟踪半径为 0.24，连续丢失 4 帧后重新获取。关键点须匹配选定手框；主关节弯曲阈值为 110°，伸直为 145°。拇指展开比例为拇指尖到食指根部距离除以掌宽，≤0.45 为收拢、≥0.75 为展开。阈值需个人摄像头校准。[5]")
+    p("移动采用中心 68% 区域的位移增益，指数滤波时间常数 75 ms；点击起始短暂吸收抖动，随后允许拖拽。退出滚动或重新入镜会重新建立掌部起点并保留光标位置。滚动每累计 0.055 屏幕归一化位移产生一步，每次至多 3 步并保留余量。")
+    p("程序启动时只预览，按空格启用。丢手、暂停、退出或角落紧急停止均释放已持有按键。日志记录关节数值、模式和带左右键信息的动作列表；发送成功不等于任务成功。旧基线用 --control gestures 复现。以上图片 FPS 不包含新增关键点识别，新版端到端速度须另测。")
     heading("七 局限与下一步验证")
     p("本地摄像头尚未接入，移动、点击、滚动的真实任务成功率以及静止误触次数尚未测量。交付代码包含逐次交互记录表和演示操作步骤；最终课程视频应由本人实际操作录制，并同时展示桌面效果与摄像头预览，时长控制在 10 秒到 2 分钟。")
-    p("固定帧数确认在不同帧率下对应不同时间，快速移动也可能被跟踪半径限制。公共图像与个人摄像头之间存在视角、距离和背景差异。后续可在独立人物的实拍数据上验证，再考虑按时间确认、个人微调和更严格的目标关联；这些改进尚未作为已完成实验报告。")
+    p("公共图像与个人摄像头之间存在视角、距离和背景差异，弯指姿态也可能漏检；关键点深度估计和遮挡会影响关节角度。新版时序测试与真实模型离线联调不能代替本人操作。原检测 mAP 仅衡量 HaGRID 类别与框，不能作为左右键或拖拽准确率。")
 
     page()
     heading("八 复现与提交说明")
     p("项目目录包含数据下载与转换、训练评估、Slurm 提交、Windows 推理、测速、固定测试样例可视化及本报告生成脚本。数据划分清单、来源信息、实验参数、逐轮曲线、环境和模型选择均已保存，可核验结果来源。")
     table([["步骤", "入口"], ["下载和人物划分", "fetch_hagrid.py；prepare.py"],
            ["两组训练", "train.slurm；train.py"], ["验证集选型和测试", "select_model.py；evaluate.slurm"],
-           ["本地推理和录像", "demo.py；control.py"], ["Windows 速度对比", "benchmark.py"],
+           ["本地推理和录像", "demo.py；finger_control.py；hand_landmarks.py"], ["Windows 速度对比", "benchmark.py"],
            ["证据汇总和报告", "collect_results.py；build_report.py"],
            ["本人实机试验", "DEMO_GUIDE.md；interaction_trials.csv"]], [160, page_w - 160])
     if git_url:
         p(f"代码 Git 仓库：{escape(git_url)}")
     else:
         p("代码已作为本地项目整理；提交课程前需补充远程 Git 仓库链接。")
-    p("代码引用说明：使用 Ultralytics 实现的 YOLO11 网络、预训练权重、训练与检测评估；使用 OpenCV 处理视频，使用 PyAutoGUI 调用桌面输入。项目新增部分为数据抽样与人物隔离、格式转换及校验、手势状态机、跟踪及映射、实验自动化、测速、录像日志和报告生成。未将上游网络实现声明为自创模型。")
+    p("代码引用说明：Ultralytics 提供 YOLO11 网络、预训练权重、训练与检测评估；MediaPipe 提供预训练手部关键点模型（float16/1，SDK 0.10.35），本项目未微调该模型。OpenCV 处理视频，PyAutoGUI 调用桌面输入。自行实现数据划分、关节控制状态机、跟踪映射、实验自动化、录像日志与报告；未将上游网络声明为自创。")
     heading("参考资料")
     p('[1] Kapitanov 等. HaGRID 数据集官方仓库. https://github.com/hukenovs/hagrid')
     p('[2] cj-mills. HaGRID Sample 30k 384p. https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p')
     p('[3] Ultralytics. YOLO11 模型文档. https://docs.ultralytics.com/models/yolo11/')
     p('[4] Ultralytics. 源代码与软件许可. https://github.com/ultralytics/ultralytics')
+    p('[5] Google. MediaPipe Hand Landmarker. https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker')
     p(f"数据版本：{source['revision']}")
     if source.get("sha256"):
         p(f"压缩包 SHA-256：{source['sha256']}")

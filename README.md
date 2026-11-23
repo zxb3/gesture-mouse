@@ -1,6 +1,6 @@
 # 指间控 Gesture Mouse
 
-《深度学习实践》进阶题项目。服务器 GPU 训练 YOLO11n，Windows 使用摄像头或 Android 手机视频流识别手势，实现光标移动、单击和页面滚动。
+《深度学习实践》进阶题项目。服务器 GPU 训练 YOLO11n，Windows 使用内置摄像头检测手部，并结合 MediaPipe 关键点实现掌部移动、食指左键、中指右键、拖拽和页面滚动。
 
 代码仓库：https://github.com/zxb3/gesture-mouse
 
@@ -15,26 +15,33 @@
 | 416 | 97.94% | 95.76% | 98.59% | 82.91% | 63.06 |
 | 320 | 95.30% | 95.84% | 98.17% | 80.62% | 82.19 |
 
-测速硬件为 Ultra 7 265K，使用 CPU、4 个 PyTorch 线程、相同 200 张图片，预热模型及文件缓存。FPS 包含图片解码和模型预测，不含摄像头、显示与鼠标调用。Windows 与服务器的 12 项自动检查均通过，训练后的权重已通过真实模型的视频读取集成检查。
+测速硬件为 Ultra 7 265K，使用 CPU、4 个 PyTorch 线程、相同 200 张图片，预热模型及文件缓存。上述 FPS 只衡量 YOLO 图片推理，不包含新加入的手部关键点、摄像头、显示与鼠标调用，不能代表新版客户端端到端速度。原基线的 12 项检查曾在 Windows 与服务器通过；新版检查与实测记录见 `artifacts/finger_validation.json`。
 
 完整数据与原始记录见 `artifacts/experiments.json`，报告见 `docs/gesture_mouse_report.pdf`。本人实机成功率与演示视频仍需补齐。
 
 ## 手势与启动
 
-| 手势 / 类别 | 动作 |
+| 操作姿态 | 动作 |
 | --- | --- |
-| 单指 `one` | 连续 3 帧确认后，将手部框中心映射到屏幕并平滑移动 |
-| OK `ok` | 先稳定 `one`，再连续 5 帧 OK，执行一次左键单击；保持 OK 不连发 |
-| V 字 `peace` | 保持手势并上下移动以滚动页面 |
-| 张掌 `palm` | 停止动作并取消待触发点击 |
-| 其他姿态 `no_gesture` / 未检测到手 | 停止动作并取消点击预备状态 |
+| 食指、中指伸直，拇指展开；移动手掌 | 确认中立姿态 200 ms 后，以手腕和四个掌指关节的均值控制光标 |
+| 食指弯下／伸直，中指保持伸直 | 左键按下／释放；弯伸一次即单击，保持弯曲移动即可拖拽 |
+| 中指弯下／伸直，食指保持伸直 | 右键按下／释放 |
+| 食指连续弯伸两次 | 正常双击，间隔由操作系统双击设置决定 |
+| 两指伸直、无按键按下时，拇指收向食指根部 | 确认 180 ms 后进入滚动模式，上下移动手掌滚动；拇指展开 180 ms 返回移动 |
+| 两指同时弯曲／丢失手部或关键点 | 释放按键并停止；恢复前需要重新确认中立姿态 |
+
+掌心朝向摄像头，让关节可见；不要求像实体鼠标一样把手平放桌面。无名指、小指自然放松。张掌现在属于可操作姿态，不再承担暂停功能。弯曲默认主关节角度不大于 110°，伸直不小于 145°，按下确认 70 ms、释放确认 50 ms。确认与平滑按时间计算。阈值属于初始设置，需用个人摄像头校准。
+
+点击起始阶段短暂吸收掌部抖动，之后允许拖拽。退出滚动或重新入镜时以当前手掌重新建立移动起点，保持光标原位置；接近摄像头边缘时可抬手离开画面，再从中间重新入镜。
+
+新版默认 `--control fingers`，YOLO 的五个类别用于定位和跟踪，类别名称不直接触发点击；MediaPipe 使用上游预训练的 21 点模型，未进行本项目微调。旧静态手势基线可通过 `--control gestures` 复现，其 `one/ok/peace/palm` 映射只适用于该基线。检测 mAP 不代表弯指点击准确率。
 
 启动时只预览；传入 `--mouse` 后，按空格启用或暂停鼠标控制。Esc/Q 或关闭窗口退出。鼠标移到主屏角落可触发 PyAutoGUI 紧急暂停。
 
 ```powershell
 Set-Location D:\Code\dl\final_lab\gesture_mouse
 python -m pip install -r requirements-windows.txt
-python doctor.py
+python doctor.py --client
 python camera_preview.py --camera 0 --probe
 python demo.py --weights best.pt --imgsz 416 --device cpu --camera 0 --mouse --metrics runs/live.json --events runs/live_events.jsonl --record runs/camera_preview.mp4
 ```
@@ -45,7 +52,7 @@ python demo.py --weights best.pt --imgsz 416 --device cpu --camera 0 --mouse --m
 
 ## 换电脑使用内置摄像头
 
-轻量客户端位于 `output/gesture_mouse_client.zip`，约 4.7 MiB，包含选定权重与运行代码。复制到另一台 Windows 电脑并完整解压，安装 64 位 Python 3.11-3.13，先双击 `01_setup_windows.cmd` 联网安装 CPU 依赖，再双击 `02_start_camera.cmd`。默认摄像头为 0，按空格才启用鼠标。
+轻量客户端位于 `output/gesture_mouse_client.zip`，包含 YOLO 权重、手部关键点模型与运行代码。复制到另一台 Windows 电脑并完整解压，安装 64 位 Python 3.11-3.13，先双击 `01_setup_windows.cmd` 联网安装 CPU 依赖，再双击 `02_start_camera.cmd`。默认摄像头为 0，按空格才启用鼠标。已安装旧客户端时也需要重新运行安装脚本以补齐依赖。
 
 无需迁移训练环境、数据集或连接 SSH。详细步骤见 [新电脑客户端说明](CLIENT_README.md)。新电脑的摄像头效果与速度需实测；本报告中的 Ultra 7 265K 测速结果仅属于原电脑。使用 `python package_client.py` 可重新生成客户端包。
 

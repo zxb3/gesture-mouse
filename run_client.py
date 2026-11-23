@@ -14,6 +14,9 @@ def main():
     parser.add_argument("--probe", action="store_true", help="Read one camera frame and exit")
     parser.add_argument("--record", action="store_true", help="Save the annotated camera preview to runs/camera_preview.mp4")
     parser.add_argument("--check", action="store_true", help="Print the launch command without opening the camera")
+    parser.add_argument("--bend-angle", type=float, default=110)
+    parser.add_argument("--release-angle", type=float, default=145)
+    parser.add_argument("--press-ms", type=float, default=70)
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     command = [sys.executable, str(root / ("camera_preview.py" if args.preview or args.probe else "demo.py")),
@@ -22,6 +25,9 @@ def main():
         command.append("--probe")
     if not (args.preview or args.probe):
         command.extend(["--weights", str(root / "best.pt"), "--imgsz", "416", "--device", "cpu", "--mouse",
+                        "--control", "fingers", "--landmark-model", str(root / "models/hand_landmarker.task"),
+                        "--bend-angle", str(args.bend_angle), "--release-angle", str(args.release_angle),
+                        "--press-ms", str(args.press_ms),
                         "--metrics", str(root / "runs/live.json"), "--events", str(root / "runs/live_events.jsonl")])
         if args.record:
             command.extend(["--record", str(root / "runs/camera_preview.mp4")])
