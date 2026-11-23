@@ -1,0 +1,36 @@
+"""Launch the built-in webcam client; preview starts with mouse control paused."""
+import argparse
+import os
+from pathlib import Path
+import subprocess
+import sys
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--camera", type=int, default=0)
+    parser.add_argument("--backend", choices=("auto", "msmf", "dshow"), default="auto")
+    parser.add_argument("--preview", action="store_true", help="Show camera-only preview without loading the model")
+    parser.add_argument("--probe", action="store_true", help="Read one camera frame and exit")
+    parser.add_argument("--record", action="store_true", help="Save the annotated camera preview to runs/camera_preview.mp4")
+    parser.add_argument("--check", action="store_true", help="Print the launch command without opening the camera")
+    args = parser.parse_args()
+    root = Path(__file__).resolve().parent
+    command = [sys.executable, str(root / ("camera_preview.py" if args.preview or args.probe else "demo.py")),
+               "--camera", str(args.camera), "--camera-backend", args.backend]
+    if args.probe:
+        command.append("--probe")
+    if not (args.preview or args.probe):
+        command.extend(["--weights", str(root / "best.pt"), "--imgsz", "416", "--device", "cpu", "--mouse",
+                        "--metrics", str(root / "runs/live.json"), "--events", str(root / "runs/live_events.jsonl")])
+        if args.record:
+            command.extend(["--record", str(root / "runs/camera_preview.mp4")])
+    print(subprocess.list2cmdline(command), flush=True)
+    if args.check:
+        return 0
+    env = dict(os.environ, YOLO_OFFLINE="true", OMP_NUM_THREADS="4", MKL_NUM_THREADS="4")
+    return subprocess.run(command, cwd=root, env=env).returncode
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -39,6 +39,12 @@ python demo.py --weights best.pt --imgsz 416 --device cpu --camera 0 --mouse --m
 
 `--record` 只录制摄像头预览。课程提交视频还应录下桌面操作效果，详见 [演示指南](DEMO_GUIDE.md)。
 
+## 换电脑使用内置摄像头
+
+轻量客户端位于 `output/gesture_mouse_client.zip`，约 4.7 MiB，包含选定权重与运行代码。复制到另一台 Windows 电脑并完整解压，安装 64 位 Python 3.11-3.13，先双击 `01_setup_windows.cmd` 联网安装 CPU 依赖，再双击 `02_start_camera.cmd`。默认摄像头为 0，按空格才启用鼠标。
+
+无需迁移训练环境、数据集或连接 SSH。详细步骤见 [新电脑客户端说明](CLIENT_README.md)。新电脑的摄像头效果与速度需实测；本报告中的 Ultra 7 265K 测速结果仅属于原电脑。使用 `python package_client.py` 可重新生成客户端包。
+
 ## 数据来源与划分
 
 使用 [HaGRID](https://github.com/hukenovs/hagrid) 的 [cj-mills 30k / 384p 缩小版](https://huggingface.co/datasets/cj-mills/hagrid-sample-30k-384p)，固定版本 `40b00da827c57b98efb5bc73f5abf49307c713d4`，数据卡许可为 CC-BY-SA-4.0。

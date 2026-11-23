@@ -11,7 +11,7 @@ def package(root, output):
         if not path.is_file():
             raise FileNotFoundError(path)
     files = set()
-    for suffix in ("*.py", "*.md", "*.txt", "*.sh", "*.slurm", "*.ps1", "*.csv", "*.html"):
+    for suffix in ("*.py", "*.md", "*.txt", "*.sh", "*.slurm", "*.ps1", "*.cmd", "*.csv", "*.html"):
         files.update(root.glob(suffix))
     files.add(root / ".gitignore")
     files.add(root / ".gitattributes")
