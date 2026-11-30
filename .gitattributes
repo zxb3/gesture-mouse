@@ -7,3 +7,9 @@
 *.jpg binary
 *.pdf binary
 *.zip binary
+artifacts/ipn/original_* binary
+artifacts/ipn/clips.jsonl binary
+# Preserve byte-for-byte checksums of archived training source snapshots.
+artifacts/ipn/**/source/** -text
+# Raw logs retain the exact output emitted by the training process.
+artifacts/ipn/**/logs/*.log -text -whitespace

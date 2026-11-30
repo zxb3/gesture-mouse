@@ -1,0 +1,79 @@
+{
+  "observed_unix": 1795962642.106323,
+  "status": "training_and_test_completed",
+  "epochs_per_variant": 50,
+  "server_root": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_rgb_20261129",
+  "client_model_replaced": false,
+  "live_interaction": "not_measured",
+  "runs": [
+    {
+      "variant": "frame",
+      "epochs": 50,
+      "test_accuracy": 0.14409937888198757,
+      "test_macro_f1": 0.06838232365465939,
+      "validation_macro_f1": 0.07032832268202917,
+      "click_test": {
+        "G01": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.03614457831325301,
+          "recall": 0.11538461538461539,
+          "f1": 0.055045871559633024,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 117.27546312101185
+    },
+    {
+      "variant": "mean",
+      "epochs": 50,
+      "test_accuracy": 0.23229813664596274,
+      "test_macro_f1": 0.08187328335116291,
+      "validation_macro_f1": 0.09795098471160349,
+      "click_test": {
+        "G01": {
+          "precision": 0.03825136612021858,
+          "recall": 0.1346153846153846,
+          "f1": 0.05957446808510638,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.044444444444444446,
+          "recall": 0.038461538461538464,
+          "f1": 0.041237113402061855,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 1296.8265979859862
+    },
+    {
+      "variant": "temporal",
+      "epochs": 50,
+      "test_accuracy": 0.31614906832298134,
+      "test_macro_f1": 0.20115849216041495,
+      "validation_macro_f1": 0.17779739099198083,
+      "click_test": {
+        "G01": {
+          "precision": 0.03278688524590164,
+          "recall": 0.038461538461538464,
+          "f1": 0.035398230088495575,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.06306306306306306,
+          "recall": 0.1346153846153846,
+          "f1": 0.08588957055214723,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 1315.606322868989
+    }
+  ]
+}

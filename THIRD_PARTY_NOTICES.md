@@ -18,12 +18,20 @@
 - 使用范围：YOLO11n 网络、COCO 预训练权重、训练、验证和目标检测推理。
 - `yolo26n.pt` 仅供上游框架执行 AMP 自检；本项目的手势检测模型为 YOLO11n。
 
+## IPN Hand
+
+- 作者：Gibran Benitez-Garcia、Jesus Olivares-Mercado、Gabriel Sanchez-Perez、Keiji Yanai。
+- 官方数据：https://gibranbenitez.github.io/IPN_Hand/ ；论文：https://arxiv.org/abs/2005.02134 。数据及标注许可 CC-BY-4.0。
+- RGB 分支使用原始 320×240 帧、`Annot_List.txt`、`metadata.csv`；来源和校验值记录在 `artifacts/ipn/`。项目修改包括分组留出验证集、逐帧索引检查、片段抽样、RGB 增强和自训练网络。
+- 没有在 RGB 分支使用 MediaPipe 预测或 IPN HandS 关键点。旧客户端基线仍单独使用 MediaPipe。
+- 时序卷积参考 Bai 等的通用 TCN 方法：https://arxiv.org/abs/1803.01271 。`rgb_model.py` 是本项目的小型实现，未复制上游网络代码，也不声明通用卷积方法为原创算法。
+
 ## MediaPipe Hand Landmarker
 
 - 上游代码与 Apache-2.0 许可：https://github.com/google-ai-edge/mediapipe 。所附许可副本见 `models/MEDIAPIPE_LICENSE.txt`。
 - 官方说明：https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker 。
 - 使用版本：Python SDK 0.10.35；预训练模型 `hand_landmarker/float16/1`，原始下载地址、字节数和 SHA-256 记录在 `models/hand_landmarker.source.json`。
-- 使用范围：定位 21 个手部关键点。该模型是上游预训练模型，本项目未对其进行训练或微调；自行训练的模型仍为 YOLO11n。
+- 使用范围：在旧客户端中定位 21 个手部关键点。该模型是上游预训练模型，本项目未对其进行训练或微调；旧客户端自行训练的模型为 YOLO11n，RGB 分支另行训练 CNN/TCN，见上文。
 - 本项目根据掌部点和手指关节角度实现移动、左右键、拖拽与滚动模式。原 HaGRID 检测指标不等于弯指点击识别准确率。
 
 ## 其他依赖
@@ -32,4 +40,4 @@
 
 ## 本项目实现
 
-独立实现了数据转换与来源校验、按人物划分与抽样、跟踪与控制状态机、摄像头推理程序、桌面动作映射、录像和日志、实验调度、测速、结果汇总、报告与打包脚本。模型网络及通用训练器采用上游实现，未将其声明为自创网络。
+独立实现了数据转换与来源校验、按人物划分与抽样、跟踪与控制状态机、摄像头推理程序、桌面动作映射、录像和日志、实验调度、测速、结果汇总、报告与打包脚本。YOLO 网络及其通用训练器采用上游实现；RGB 分支的小型 CNN、因果 TCN、检测框特征融合和训练循环由本项目实现，使用通用卷积方法，不声明其为原创网络算法。RGB 分类器随机初始化，裁剪定位器仍使用已训练的 YOLO 权重，整个系统不应表述为全部网络从零训练。

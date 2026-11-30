@@ -1,0 +1,190 @@
+{
+  "captured_date": "2026-11-30",
+  "snapshot_only": true,
+  "server": "107-ustc",
+  "server_root": "~/dl/final_lab/gesture_mouse_rgb_20261129",
+  "server_connectivity": "SSH reachable",
+  "completed": [
+    "data SHA-256 and 90211 sampled frames verified",
+    "41 local checks",
+    "three GPU variants each 50 epochs",
+    "validation selection frozen before test",
+    "all three held-out test evaluations",
+    "result archive and checkpoint hashes verified",
+    "v2 crop frame and temporal: each 50 epochs, validation only",
+    "crop result archive and checkpoint SHA-256 verified",
+    "matching crop preview passed real RGB video smoke",
+    "box geometry temporal: 50 epochs and frozen train/val diagnostics",
+    "geometry result archive and selected checkpoint hashes verified",
+    "experimental model exported with model card and matching preprocessing",
+    "final geometry model real RGB CPU replay passed"
+  ],
+  "running_stage": null,
+  "device": "cuda:0",
+  "observed_runs": [
+    {
+      "variant": "frame",
+      "epochs": 50,
+      "test_accuracy": 0.14409937888198757,
+      "test_macro_f1": 0.06838232365465939,
+      "validation_macro_f1": 0.07032832268202917,
+      "click_test": {
+        "G01": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.03614457831325301,
+          "recall": 0.11538461538461539,
+          "f1": 0.055045871559633024,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 117.27546312101185
+    },
+    {
+      "variant": "mean",
+      "epochs": 50,
+      "test_accuracy": 0.23229813664596274,
+      "test_macro_f1": 0.08187328335116291,
+      "validation_macro_f1": 0.09795098471160349,
+      "click_test": {
+        "G01": {
+          "precision": 0.03825136612021858,
+          "recall": 0.1346153846153846,
+          "f1": 0.05957446808510638,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.044444444444444446,
+          "recall": 0.038461538461538464,
+          "f1": 0.041237113402061855,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 1296.8265979859862
+    },
+    {
+      "variant": "temporal",
+      "epochs": 50,
+      "test_accuracy": 0.31614906832298134,
+      "test_macro_f1": 0.20115849216041495,
+      "validation_macro_f1": 0.17779739099198083,
+      "click_test": {
+        "G01": {
+          "precision": 0.03278688524590164,
+          "recall": 0.038461538461538464,
+          "f1": 0.035398230088495575,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.06306306306306306,
+          "recall": 0.1346153846153846,
+          "f1": 0.08588957055214723,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 1315.606322868989
+    }
+  ],
+  "training_array_job": "215367",
+  "evaluation_job": "215368",
+  "planned_remaining": [
+    "diagnose weak click recognition",
+    "validate improved recognition before mouse integration",
+    "live camera evaluation and personal demo"
+  ],
+  "startup_error_scan": {
+    "rgb-215367_0.log": [],
+    "rgb-215367_1.log": []
+  },
+  "client_model_replaced": false,
+  "new_live_mouse_accuracy": "not_measured",
+  "status": "geometry_trial_completed_and_verified",
+  "new_model_ready_for_mouse": false,
+  "results_path": "artifacts/ipn/geometry_trial/completed_results.json",
+  "geometry_job": "220943",
+  "geometry_status_path": "artifacts/ipn/geometry_trial/status.json",
+  "local_tests_passed": 55,
+  "crop_result": {
+    "validation_macro_f1": 0.39251988803448773,
+    "validation_accuracy": 0.4731034482758621,
+    "click_f1": {
+      "G01": 0.12244897959183672,
+      "G02": 0.2264150943396226
+    },
+    "train_accuracy": 0.987929993964997,
+    "test_opened_in_trial": false
+  },
+  "geometry_result": {
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_this_trial": false,
+    "new_model_ready_for_mouse": false,
+    "matched_settings": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "input_pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+      "labels": [
+        "D0X",
+        "B0A",
+        "B0B",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11"
+      ],
+      "imgsz": 160,
+      "seed": 42,
+      "batch": 16,
+      "epochs": 50,
+      "clip_length": 16,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0005
+    },
+    "extra_parameters": 512,
+    "evidence": [
+      {
+        "name": "crop_only",
+        "checkpoint_sha256": "26fc4937371972db9591c5e7455055d7871b1f1c5077eed67b56bae9bb5c05f7",
+        "selected_epoch": 37,
+        "parameters": 317342,
+        "validation_accuracy": 0.4731034482758621,
+        "validation_macro_f1": 0.39251988803448773,
+        "click_f1": {
+          "G01": 0.12244897959183672,
+          "G02": 0.2264150943396226
+        }
+      },
+      {
+        "name": "crop_and_geometry",
+        "checkpoint_sha256": "f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7",
+        "selected_epoch": 35,
+        "parameters": 317854,
+        "validation_accuracy": 0.5158620689655172,
+        "validation_macro_f1": 0.44022785079960736,
+        "click_f1": {
+          "G01": 0.22222222222222224,
+          "G02": 0.17391304347826086
+        }
+      }
+    ],
+    "validation_macro_f1_delta": 0.04770796276511963,
+    "click_f1_delta": {
+      "G01": 0.09977324263038552,
+      "G02": -0.052502050861361726
+    }
+  },
+  "preview_model_path": "models/rgb_experimental/classifier.pt"
+}

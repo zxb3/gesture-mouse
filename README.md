@@ -4,6 +4,8 @@
 
 代码仓库：https://github.com/zxb3/gesture-mouse
 
+当前正在迁移到“单指点击左键、双指点击右键”的自训练 RGB 动作识别方案。整图、手部裁剪、检测框信息融合等对照已完成；后两组将同一验证集的时序模型 macro-F1 从 17.78% 提高到 39.25%、44.02%。最终单／双指点击 F1 仍只有 22.22%／17.39%，尚不适合接管鼠标。仓库已附带仅供预览的实验权重、完整训练记录和对照图，详见 [RGB 分支说明](RGB_README.md)。下方下载客户端、报告及已有 YOLO 指标仍属于上一阶段基线。
+
 直接下载：[Windows 摄像头客户端](downloads/gesture_mouse_client.zip?raw=true) · [项目报告](docs/gesture_mouse_report.pdf)。仓库已包含训练权重 `best.pt`，克隆后无需重新训练即可安装客户端运行。
 
 ## 已完成的实验

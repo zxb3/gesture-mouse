@@ -1,0 +1,38 @@
+{
+  "status": "complete",
+  "pipeline": {
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "detector_sha256": "7268031d22b89de9247ae21a58ffb5118140a26d08840e78002a734d3132f419",
+    "crop_code_sha256": "ce5c46997dfd627e00a9f370bcb655ee7d02c22eb42685c78e03ae1a1c3fc868",
+    "conf": 0.25,
+    "detector_imgsz": 416,
+    "scale": 1.5,
+    "hold_frames": 0,
+    "hand_selection": "union of all detected hands; no labels used",
+    "time_direction": "past and current sampled frames only; reset each video",
+    "output": "native square crop with grey padding; JPEG quality 95; full-frame fallback"
+  },
+  "pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+  "splits": [
+    "train",
+    "val"
+  ],
+  "frames_expected": 64547,
+  "audit_limit": null,
+  "frames_written": 64547,
+  "counts": {
+    "full_frame": 19102,
+    "detected": 45445
+  },
+  "per_split": {
+    "train": {
+      "full_frame": 15894,
+      "detected": 37067
+    },
+    "val": {
+      "full_frame": 3208,
+      "detected": 8378
+    }
+  },
+  "elapsed_seconds": 342.0063406029949
+}
