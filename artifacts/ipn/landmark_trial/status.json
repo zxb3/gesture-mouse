@@ -1,0 +1,32 @@
+{
+  "job_id": "222344",
+  "queue_state": "",
+  "progress": {
+    "mean": {
+      "epochs": 50,
+      "latest": {
+        "epoch": 50,
+        "train_loss": 0.5066751991328375,
+        "val_accuracy": 0.7337931034482759,
+        "val_macro_f1": 0.6263231182936115,
+        "elapsed_seconds": 29.84788832894992
+      }
+    },
+    "temporal": {
+      "epochs": 50,
+      "latest": {
+        "epoch": 50,
+        "train_loss": 0.009333057695653622,
+        "val_accuracy": 0.7931034482758621,
+        "val_macro_f1": 0.7230027499121079,
+        "elapsed_seconds": 47.450782809988596
+      }
+    }
+  },
+  "comparison_ready": true,
+  "log_tail": [
+    "{\"epoch\": 50, \"train_loss\": 0.009333057695653622, \"val_accuracy\": 0.7931034482758621, \"val_macro_f1\": 0.7230027499121079, \"elapsed_seconds\": 47.450782809988596}",
+    "{\"primary_metric\": \"validation macro-F1\", \"test_opened_in_trial\": false, \"new_model_ready_for_mouse\": false, \"comparison_scope\": \"representation and classifier architecture both change; not a one-variable RGB ablation\", \"landmark_estimator\": {\"manifest_sha256\": \"73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb\", \"model_sha256\": \"fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1\", \"mediapipe\": \"0.10.35\", \"running_mode\": \"IMAGE; independent sampled frames; no tracking state\", \"num_hands\": 2, \"confidence\": 0.5, \"feature_dimensions\": 72, \"feature_code_sha256\": \"dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c\", \"extract_code_sha256\": \"1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3\", \"coordinates\": \"image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px\", \"hand_selection\": \"all predicted hands, up to two; independent of action labels\", \"missing\": \"zero features and observed mask=0; keep all clips\"}, \"evidence\": [{\"name\": \"RGB + box\", \"checkpoint\": \"/home/scc/pb24000230/dl/final_lab/gesture_mouse_rgb_geometry_20261130/runs/geometry_temporal_seed42/best.pt\", \"checkpoint_sha256\": \"f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7\", \"parameters\": 317854, \"selected_epoch\": 35, \"validation_accuracy\": 0.5158620689655172, \"validation_macro_f1\": 0.44022785079960736, \"validation_clips\": 725, \"click_f1\": {\"G01\": 0.22222222222222224, \"G02\": 0.17391304347826086}}, {\"name\": \"Landmarks mean\", \"checkpoint\": \"runs/mean_seed42/best.pt\", \"checkpoint_sha256\": \"79285a1eeb06d21f356196d4d5a32aa2e9c704ebd2ae99e6fab1967ee40df5d9\", \"parameters\": 28302, \"selected_epoch\": 38, \"validation_accuracy\": 0.7489655172413793, \"validation_macro_f1\": 0.6417717921988854, \"validation_clips\": 725, \"click_f1\": {\"G01\": 0.4799999999999999, \"G02\": 0.4285714285714286}}, {\"name\": \"Landmarks temporal\", \"checkpoint\": \"runs/temporal_seed42/best.pt\", \"checkpoint_sha256\": \"de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b\", \"parameters\": 176910, \"selected_epoch\": 20, \"validation_accuracy\": 0.8124137931034483, \"validation_macro_f1\": 0.7315082113362382, \"validation_clips\": 725, \"click_f1\": {\"G01\": 0.6153846153846154, \"G02\": 0.5479452054794521}}], \"selected_landmark_model\": {\"name\": \"Landmarks temporal\", \"checkpoint\": \"runs/temporal_seed42/best.pt\", \"checkpoint_sha256\": \"de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b\", \"parameters\": 176910, \"selected_epoch\": 20, \"validation_accuracy\": 0.8124137931034483, \"validation_macro_f1\": 0.7315082113362382, \"validation_clips\": 725, \"click_f1\": {\"G01\": 0.6153846153846154, \"G02\": 0.5479452054794521}}, \"temporal_vs_rgb_macro_f1_delta\": 0.29128036053663087, \"temporal_vs_mean_macro_f1_delta\": 0.08973641913735286}"
+  ],
+  "observed_utc": "2026-11-30T09:58:30.806919+00:00"
+}

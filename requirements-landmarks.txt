@@ -1,0 +1,5 @@
+# Install CPU PyTorch first on a laptop; this pipeline does not require YOLO.
+torch==2.11.0
+numpy>=2,<3
+mediapipe==0.10.35
+opencv-contrib-python>=4.13,<6

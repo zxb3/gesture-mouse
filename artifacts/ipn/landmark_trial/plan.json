@@ -1,0 +1,64 @@
+{
+  "experiment": "pretrained hand landmarks plus random mean/causal-TCN gesture classifiers",
+  "date": "2026-11-30",
+  "primary_metric": "validation macro-F1",
+  "test_opened": false,
+  "epochs": 50,
+  "batch": 16,
+  "seed": 42,
+  "variants": [
+    "mean",
+    "temporal"
+  ],
+  "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+  "cache_metadata": {
+    "status": "complete",
+    "audit_only": false,
+    "pipeline": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "mediapipe": "0.10.35",
+      "running_mode": "IMAGE; independent sampled frames; no tracking state",
+      "num_hands": 2,
+      "confidence": 0.5,
+      "feature_dimensions": 72,
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+      "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+      "hand_selection": "all predicted hands, up to two; independent of action labels",
+      "missing": "zero features and observed mask=0; keep all clips"
+    },
+    "pipeline_sha256": "37e422ac8939127534b64e89a8f3f1eb85d35da9264c730de010532ad8f82aed",
+    "frames_expected": 64547,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "test_opened": false,
+    "frames": 64547,
+    "hand_counts": {
+      "0": 14034,
+      "1": 49582,
+      "2": 931
+    },
+    "data_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90",
+    "elapsed_seconds": 405.4325824999978
+  },
+  "data_origin": "local Windows CPU, frozen MediaPipe IMAGE-mode predictions on original IPN train/val RGB",
+  "classifier_initialization": "random; landmark estimator pretrained and frozen",
+  "source_sha256": {
+    "landmark_features.py": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "landmark_model.py": "ca867ca33a9385b8e5722bdcfa14ca18d39ff63ac03b947109b3c70b2b5c605c",
+    "extract_landmarks.py": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+    "audit_landmarks.py": "2d1097a47468254bfd3423957acda9c3cd9d0579458a213db38f381d88b2df81",
+    "train_landmarks.py": "fed26fc004e13b8ad21abbac023f72ffdeedd1603afd1984ab7ba04d458fb5df",
+    "summarize_landmark_trial.py": "3c6bc6edf9fbc6c9c31221681125bf6a9a888be66f7d90ff91d08c5011845542",
+    "train_landmarks.slurm": "905b3d78572082163c2aec83d880ecda61217183ceb2117c1e65e5bb2a0aa74c",
+    "rgb_model.py": "c6c02cd7971b99bbc74fa31a71d11cf828736788777af7e14c5cdab055e2cd98",
+    "train_rgb.py": "ed908dcd0215513625e5ab89b960e2078efd5f64de4b6e4580a6074ed4d40f57",
+    "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+    "crop_rgb.py": "ce5c46997dfd627e00a9f370bcb655ee7d02c22eb42685c78e03ae1a1c3fc868",
+    "tests/test_landmarks.py": "8c3e4b6f96c1e45118d554534de6691004d28fce1e36257c8fbcd63a9b81e1af"
+  },
+  "archive_sha256": "084913837e63cdd4b02c0ec768da3609668d6cfcfdeca356e3a8c852350e9952"
+}

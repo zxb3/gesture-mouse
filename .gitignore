@@ -1,6 +1,7 @@
 __pycache__/
 .venv/
 .report-venv/
+/.landmark-venv/
 # Keep local training data/output out of Git; archived experiment evidence is tracked.
 /data/
 /runs/
@@ -9,6 +10,7 @@ __pycache__/
 !/best_320.pt
 !/best_416.pt
 !/models/rgb_experimental/classifier.pt
+!/models/landmark_experimental/classifier.pt
 *.onnx
 Ultralytics/
 diagnostics*.json
