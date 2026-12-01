@@ -1,0 +1,6 @@
+{
+  "job_id": "231107",
+  "depends_on": "231004",
+  "purpose": "Additional diagnostic evaluation only; no training or selection",
+  "source_sha256": "7212853b0952b5f375d3bf7bd0b2c1d60b4a88755864378a8c4936c9283ca364"
+}

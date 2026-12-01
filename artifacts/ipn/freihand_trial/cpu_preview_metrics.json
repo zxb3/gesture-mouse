@@ -1,0 +1,14 @@
+{
+  "frames": 16,
+  "predictions": 16,
+  "elapsed_seconds": 1.5652101000014227,
+  "pipeline_fps": 10.222269840953274,
+  "variant": "temporal",
+  "classifier_device": "cpu",
+  "landmark_device": "cpu",
+  "sample_ms": 100,
+  "system_input_sent": false,
+  "live_interaction_accuracy": "not_measured",
+  "mediapipe_imported": false,
+  "deployment_requires_mediapipe": false
+}

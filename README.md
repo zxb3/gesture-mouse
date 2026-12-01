@@ -4,7 +4,7 @@
 
 代码仓库：https://github.com/zxb3/gesture-mouse
 
-FreiHAND 独立关节监督试验正在进行，协议和观察入口见 [FreiHAND 试验说明](FREIHAND_README.md)。该试验保留相同 IPN 动作验证集和 TCN 配置；训练完成前不把数据下载或作业提交当作准确率提升。
+FreiHAND 独立关节监督试验已完成：单指点击 F1 从 42.86% 增到 48.15%，但整体 macro-F1 从 70.62% 略降到 69.87%，保留旧版作为推荐基线。新实验权重、完整对照与局限见 [FreiHAND 试验说明](FREIHAND_README.md)。
 
 不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
 

@@ -1,0 +1,11 @@
+{
+  "pose_map50": 0.03192342614847152,
+  "pose_map50_95": 0.008468290102519708,
+  "box_map50": 0.9102986996885811,
+  "box_map50_95": 0.4168944263033224,
+  "model_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+  "data_yaml_sha256": "226f80a4a74a5ac5b5fbd909e5b354de847fa277f6023aa683f2e37d8e1c7531",
+  "validation_scope": "same 1024 official FreiHAND pose-validation samples; no training or model selection",
+  "primary_action_results_changed": false,
+  "source_sha256": "7212853b0952b5f375d3bf7bd0b2c1d60b4a88755864378a8c4936c9283ca364"
+}

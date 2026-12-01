@@ -166,6 +166,9 @@ for name in ('fh_only_tcn','yolo_2d_tcn'):
 for name in ('ipn_fh_only','ipn_yolo_2d'):files.append('data/'+name+'/landmark_manifest.json')
 for name in ('FreiHAND_pub_v2.zip.source.json','FreiHAND_pub_v2_eval.zip.source.json'):files.append('data/freihand_archives/'+name)
 files += [str(p.relative_to(r)) for p in (r/'logs').glob('*.log')]
+for name in ('reference_submission.json','independent_val_overlap_audit.json','startup_fix.json',
+             'submission_before_font_fix.json','runs/freihand_prior_domain.json'):
+ if (r/name).exists():files.append(name)
 plan=json.loads((r/'plan.json').read_text())
 archive=r/'freihand_results.tar.gz'
 with tarfile.open(archive,'w:gz') as package:
@@ -173,6 +176,11 @@ with tarfile.open(archive,'w:gz') as package:
  for name,wanted in plan['source_sha256'].items():
   assert hashlib.sha256((r/name).read_bytes()).hexdigest()==wanted,name
   package.add(r/name,arcname='source/'+name)
+ if (r/'reference_submission.json').exists():
+  reference=json.loads((r/'reference_submission.json').read_text())
+  p=r/'evaluate_freihand_reference.py'
+  assert hashlib.sha256(p.read_bytes()).hexdigest()==reference['source_sha256']
+  package.add(p,arcname='source/evaluate_freihand_reference.py')
 print(json.dumps({'archive':str(archive),'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'comparison':comparison}))
 '''.replace("REMOTE", repr(REMOTE))
     result = ssh(code)

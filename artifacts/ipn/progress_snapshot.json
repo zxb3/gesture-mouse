@@ -424,5 +424,20 @@
     "new_teacher_frames": 68854,
     "exported_images": 23040,
     "model_training_started": false
+  },
+  "freihand_trial": {
+    "date": "2026-12-01",
+    "status": "complete_and_verified",
+    "main_job": "231004",
+    "reference_job": "231107",
+    "artifact": "artifacts/ipn/freihand_trial",
+    "validation_macro_f1": 0.6987414537335389,
+    "click_f1": {
+      "G01": 0.4814814814814815,
+      "G02": 0.6086956521739131
+    },
+    "recommended_model": "models/yolo_pose_domain",
+    "experimental_model": "models/yolo_pose_freihand",
+    "live_mouse_ready": false
   }
 }

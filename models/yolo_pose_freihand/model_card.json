@@ -1,0 +1,918 @@
+{
+  "status": "experimental_preview_only",
+  "deployment_requires_mediapipe": false,
+  "system_mouse_input_enabled": false,
+  "pose_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+  "classifier_sha256": "c50024591d6e390ef63a7caa417ae737abecee4eb95948b0be27aed28e90c9ae",
+  "configuration": {
+    "variant": "temporal",
+    "seed": 42,
+    "epochs": 50,
+    "batch": 16,
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "pipeline_sha256": "2d06481e3d0c443e06d4d208d3d1692b5977066f8c02a846b9c608f834113d5f",
+    "landmark_data_sha256": "6eefa7183ae392d14b7615f2decb2460f5acc4b3453dafc9b649e9fce3a09f5c",
+    "labels": [
+      "D0X",
+      "B0A",
+      "B0B",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11"
+    ],
+    "meanings": [
+      "non_gesture",
+      "point_one",
+      "point_two",
+      "left_click",
+      "right_click",
+      "throw_up",
+      "throw_down",
+      "throw_left",
+      "throw_right",
+      "open_twice",
+      "left_double_click",
+      "right_double_click",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "clip_length": 16,
+    "hands": 2,
+    "features_per_hand": 72,
+    "parameters": 176910,
+    "classifier_initialization": "random; no pretrained gesture classifier",
+    "landmark_estimator": {
+      "estimator": "fine-tuned YOLO11n-Pose",
+      "ultralytics": "8.4.96",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "adapter_code_sha256": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+      "extract_code_sha256": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+      "imgsz": 640,
+      "box_confidence": 0.25,
+      "palm_confidence": 0.25,
+      "coordinate_mode": "2D XY only; all z entries explicitly zero; third YOLO channel is confidence",
+      "hand_selection": "up to two valid score-ranked hands; label-independent",
+      "missing": "zero features; retain all clips",
+      "feature_dimensions": 72
+    },
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "augmentation": "clip-consistent mirror; swap G05/G06; preserve click identity",
+    "device": "cuda:0",
+    "torch": "2.11.0+cu130",
+    "test_opened": false
+  },
+  "validation": {
+    "name": "FreiHAND pose + matched IPN adaptation",
+    "validation_accuracy": 0.7255172413793104,
+    "validation_macro_f1": 0.6987414537335389,
+    "validation_clips": 725,
+    "checkpoint_sha256": "c50024591d6e390ef63a7caa417ae737abecee4eb95948b0be27aed28e90c9ae",
+    "parameters": 176910,
+    "selected_epoch": 24,
+    "click_f1": {
+      "G01": 0.4814814814814815,
+      "G02": 0.6086956521739131
+    }
+  },
+  "comparison": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose domain adapted",
+        "validation_accuracy": 0.7503448275862069,
+        "validation_macro_f1": 0.7061834477682046,
+        "validation_clips": 725,
+        "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+        "parameters": 176910,
+        "selected_epoch": 24,
+        "click_f1": {
+          "G01": 0.42857142857142855,
+          "G02": 0.6206896551724138
+        }
+      },
+      {
+        "name": "FreiHAND pose + matched IPN adaptation",
+        "validation_accuracy": 0.7255172413793104,
+        "validation_macro_f1": 0.6987414537335389,
+        "validation_clips": 725,
+        "checkpoint_sha256": "c50024591d6e390ef63a7caa417ae737abecee4eb95948b0be27aed28e90c9ae",
+        "parameters": 176910,
+        "selected_epoch": 24,
+        "click_f1": {
+          "G01": 0.4814814814814815,
+          "G02": 0.6086956521739131
+        }
+      }
+    ],
+    "extra_evidence": [
+      {
+        "name": "FreiHAND pose, without IPN adaptation",
+        "validation_accuracy": 0.5903448275862069,
+        "validation_macro_f1": 0.5473158767324321,
+        "validation_clips": 725,
+        "checkpoint_sha256": "c91cf088e2675325bbeb021eda75898d2981e7ca8e01bf32c1c42d14d5c1c1cf",
+        "parameters": 176910,
+        "selected_epoch": 38,
+        "click_f1": {
+          "G01": 0.2857142857142857,
+          "G02": 0.39999999999999997
+        }
+      }
+    ],
+    "pose_result": {
+      "stage": "FreiHAND 15 epochs followed by matched IPN TRAIN-only 15-epoch adaptation",
+      "initial_pose_sha256": "c1f74e8d9757c077f5d081fb3689c7c6b1fc83b07247ee3c1475a5799853e553",
+      "data_yaml_sha256": "5bc94da560fb6058d81dc010cd20493d691ae7b9764c6c5cfe46543261cdafd8",
+      "epochs": 15,
+      "lr": 0.0002,
+      "batch": 32,
+      "imgsz": 640,
+      "seed": 42,
+      "pose_map50": 0.46817727087467986,
+      "pose_map50_95": 0.1333317008117012,
+      "box_map50": 0.9766661592884744,
+      "box_map50_95": 0.6666290878051636,
+      "checkpoint_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+      "validation_scope": "same six internal IPN TRAIN groups and pseudo labels as prior domain baseline",
+      "ipn_outer_validation_used_for_pose_training_or_selection": false,
+      "ipn_test_opened": false,
+      "new_model_ready_for_mouse": false
+    },
+    "freihand_pose_result": {
+      "stage": "FreiHAND independent pose supervision",
+      "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "data_yaml_sha256": "226f80a4a74a5ac5b5fbd909e5b354de847fa277f6023aa683f2e37d8e1c7531",
+      "epochs": 15,
+      "lr": 0.0002,
+      "batch": 32,
+      "imgsz": 640,
+      "seed": 42,
+      "pose_map50": 0.23424140122074413,
+      "pose_map50_95": 0.07373133757180331,
+      "box_map50": 0.990198135453894,
+      "box_map50_95": 0.6466867613784498,
+      "checkpoint_sha256": "c1f74e8d9757c077f5d081fb3689c7c6b1fc83b07247ee3c1475a5799853e553",
+      "validation_scope": "1024 official FreiHAND evaluation samples used for pose selection",
+      "ipn_outer_validation_used_for_pose_training_or_selection": false,
+      "ipn_test_opened": false,
+      "new_model_ready_for_mouse": false,
+      "before": {
+        "pose_map50": 0.02644481618340602,
+        "pose_map50_95": 0.008873903790371469,
+        "box_map50": 0.8610546589906851,
+        "box_map50_95": 0.37139828133548164,
+        "checkpoint_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6"
+      }
+    },
+    "freihand_pose_after_domain": {
+      "pose_map50": 0.08335079432382916,
+      "pose_map50_95": 0.01803469764473338,
+      "box_map50": 0.9579689530195531,
+      "box_map50_95": 0.5041279474222639
+    },
+    "macro_f1_delta_vs_previous_domain": -0.007441994034665722,
+    "comparison_note": "Only pose supervision sequence changes; original IPN adaptation dataset/hyperparameters, features and 50-epoch TCN settings retained",
+    "deployment_requires_mediapipe": false,
+    "new_model_ready_for_mouse": false,
+    "expanded_23040_ipn_dataset_used": false
+  },
+  "fit_diagnostic": {
+    "selected_epoch": 24,
+    "checkpoint_sha256": "c50024591d6e390ef63a7caa417ae737abecee4eb95948b0be27aed28e90c9ae",
+    "test_opened": false,
+    "scores": {
+      "train": {
+        "accuracy": 0.9849124924562462,
+        "macro_f1": 0.9824089522808997,
+        "confusion_matrix": [
+          [
+            755,
+            0,
+            0,
+            4,
+            0,
+            3,
+            0,
+            1,
+            17,
+            0,
+            5,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            596,
+            6,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            601,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            118,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            119,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            121,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            119,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            119
+          ]
+        ],
+        "per_class": {
+          "D0X": {
+            "precision": 1.0,
+            "recall": 0.9593392630241423,
+            "f1": 0.9792477302204928,
+            "support": 787
+          },
+          "B0A": {
+            "precision": 1.0,
+            "recall": 0.9867549668874173,
+            "f1": 0.9933333333333334,
+            "support": 604
+          },
+          "B0B": {
+            "precision": 0.9901153212520593,
+            "recall": 0.9983388704318937,
+            "f1": 0.9942100909842845,
+            "support": 602
+          },
+          "G01": {
+            "precision": 0.9516129032258065,
+            "recall": 0.9833333333333333,
+            "f1": 0.9672131147540983,
+            "support": 120
+          },
+          "G02": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "support": 120
+          },
+          "G03": {
+            "precision": 0.975609756097561,
+            "recall": 1.0,
+            "f1": 0.9876543209876543,
+            "support": 120
+          },
+          "G04": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 121
+          },
+          "G05": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "support": 120
+          },
+          "G06": {
+            "precision": 0.8623188405797102,
+            "recall": 0.9916666666666667,
+            "f1": 0.9224806201550387,
+            "support": 120
+          },
+          "G07": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 120
+          },
+          "G08": {
+            "precision": 0.937007874015748,
+            "recall": 0.9916666666666667,
+            "f1": 0.9635627530364372,
+            "support": 120
+          },
+          "G09": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "support": 120
+          },
+          "G10": {
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1": 0.99581589958159,
+            "support": 120
+          },
+          "G11": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "support": 120
+          }
+        }
+      },
+      "val": {
+        "accuracy": 0.7255172413793104,
+        "macro_f1": 0.6987414537335389,
+        "confusion_matrix": [
+          [
+            106,
+            0,
+            0,
+            0,
+            2,
+            1,
+            10,
+            0,
+            13,
+            0,
+            2,
+            1,
+            0,
+            0
+          ],
+          [
+            1,
+            89,
+            28,
+            7,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            13,
+            1,
+            0,
+            0
+          ],
+          [
+            2,
+            15,
+            111,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            9,
+            1,
+            0
+          ],
+          [
+            1,
+            3,
+            0,
+            13,
+            2,
+            0,
+            1,
+            0,
+            0,
+            0,
+            7,
+            0,
+            0,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            21,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            5,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            23,
+            1,
+            0,
+            1,
+            0,
+            0,
+            1,
+            0,
+            1
+          ],
+          [
+            2,
+            1,
+            0,
+            1,
+            0,
+            0,
+            24,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            23,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            2,
+            0,
+            0,
+            0,
+            2,
+            0,
+            21,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            2,
+            1,
+            20,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            2,
+            0,
+            5,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            19,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            0,
+            0,
+            11,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            11,
+            1,
+            3
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            22,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            23
+          ]
+        ],
+        "per_class": {
+          "D0X": {
+            "precision": 0.8548387096774194,
+            "recall": 0.7851851851851852,
+            "f1": 0.8185328185328185,
+            "support": 135
+          },
+          "B0A": {
+            "precision": 0.7946428571428571,
+            "recall": 0.6312056737588653,
+            "f1": 0.7035573122529645,
+            "support": 141
+          },
+          "B0B": {
+            "precision": 0.7816901408450704,
+            "recall": 0.7872340425531915,
+            "f1": 0.784452296819788,
+            "support": 141
+          },
+          "G01": {
+            "precision": 0.5,
+            "recall": 0.4642857142857143,
+            "f1": 0.4814814814814815,
+            "support": 28
+          },
+          "G02": {
+            "precision": 0.5121951219512195,
+            "recall": 0.75,
+            "f1": 0.6086956521739131,
+            "support": 28
+          },
+          "G03": {
+            "precision": 0.92,
+            "recall": 0.8214285714285714,
+            "f1": 0.8679245283018867,
+            "support": 28
+          },
+          "G04": {
+            "precision": 0.6,
+            "recall": 0.8571428571428571,
+            "f1": 0.7058823529411764,
+            "support": 28
+          },
+          "G05": {
+            "precision": 0.8518518518518519,
+            "recall": 0.8214285714285714,
+            "f1": 0.8363636363636364,
+            "support": 28
+          },
+          "G06": {
+            "precision": 0.5675675675675675,
+            "recall": 0.75,
+            "f1": 0.6461538461538462,
+            "support": 28
+          },
+          "G07": {
+            "precision": 1.0,
+            "recall": 0.7142857142857143,
+            "f1": 0.8333333333333333,
+            "support": 28
+          },
+          "G08": {
+            "precision": 0.4418604651162791,
+            "recall": 0.6785714285714286,
+            "f1": 0.5352112676056338,
+            "support": 28
+          },
+          "G09": {
+            "precision": 0.36666666666666664,
+            "recall": 0.39285714285714285,
+            "f1": 0.3793103448275862,
+            "support": 28
+          },
+          "G10": {
+            "precision": 0.8461538461538461,
+            "recall": 0.7857142857142857,
+            "f1": 0.8148148148148148,
+            "support": 28
+          },
+          "G11": {
+            "precision": 0.71875,
+            "recall": 0.8214285714285714,
+            "f1": 0.7666666666666666,
+            "support": 28
+          }
+        }
+      }
+    }
+  },
+  "pose_training": "FreiHAND 15 epochs followed by matched IPN TRAIN-only 15-epoch adaptation",
+  "pose_dataset": "Ultralytics Hand Keypoints, CC-BY-NC-SA-4.0; https://docs.ultralytics.com/datasets/pose/hand-keypoints/; domain adaptation uses IPN original TRAIN-only frozen pseudo labels and public replay; FreiHAND official multiview annotations, research/noncommercial terms; https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html",
+  "action_dataset": "IPN Hand original RGB, CC-BY-4.0; https://gibranbenitez.github.io/IPN_Hand/",
+  "limitations": [
+    "Pseudo-label pose mAP is not manually verified joint accuracy",
+    "XY-only model; YOLO visibility/confidence is never treated as depth",
+    "Offline clip classification; live click precision, latency and mouse events unmeasured",
+    "IPN demonstration gestures may differ from personal finger-bending habits",
+    "One seed and development validation; no new IPN test evaluation",
+    "Bounded FreiHAND pilot: one version per selected base sample; official evaluation subset used for pose validation"
+  ],
+  "domain_adaptation": {
+    "pose_train_groups": [
+      "1CM1_4",
+      "1CM42_11",
+      "1CM42_12",
+      "1CM42_13",
+      "1CM42_17",
+      "1CM42_4",
+      "1CM42_7",
+      "1CM42_9",
+      "1CV12_13",
+      "1CV12_16",
+      "1CV12_2",
+      "1CV12_6",
+      "1CV12_7",
+      "1CV12_8",
+      "4CM11_1",
+      "4CM11_10",
+      "4CM11_11",
+      "4CM11_15",
+      "4CM11_19",
+      "4CM11_2",
+      "4CM11_23",
+      "4CM11_26",
+      "4CM11_5",
+      "4CM11_7"
+    ],
+    "pose_val_groups": [
+      "1CM42_26",
+      "1CV12_1",
+      "1CV12_23",
+      "4CM11_16",
+      "4CM11_17",
+      "4CM11_29"
+    ],
+    "outer_action_val_groups": [
+      "1CM42_18",
+      "1CM42_21",
+      "1CM42_3",
+      "1CM42_32",
+      "1CM42_6",
+      "1CV12_22",
+      "4CM11_14"
+    ],
+    "ipn_pose_counts": {
+      "train": 3556,
+      "val": 895
+    },
+    "public_replay_images": 2048,
+    "outer_action_validation_used_for_pose_training_or_selection": false
+  },
+  "freihand_supervision": {
+    "freihand_counts": {
+      "train": 8192,
+      "val": 1024
+    },
+    "public_train_replay": 2048,
+    "sampling": "fixed hash of official base sample IDs; one fixed background version per training base ID",
+    "validation_scope": "1024 official evaluation samples used as pose validation, not an untouched final test",
+    "person_disjoint_claimed": false,
+    "all_background_versions_grouped": true,
+    "samples_sha256": "bccda4e6cfdfd9a6d2e64aceb7f24911865ccb6c2825b5d23dc509a0f9f4dc85"
+  }
+}

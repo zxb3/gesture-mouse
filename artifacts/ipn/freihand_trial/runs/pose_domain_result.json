@@ -1,0 +1,19 @@
+{
+  "stage": "FreiHAND 15 epochs followed by matched IPN TRAIN-only 15-epoch adaptation",
+  "initial_pose_sha256": "c1f74e8d9757c077f5d081fb3689c7c6b1fc83b07247ee3c1475a5799853e553",
+  "data_yaml_sha256": "5bc94da560fb6058d81dc010cd20493d691ae7b9764c6c5cfe46543261cdafd8",
+  "epochs": 15,
+  "lr": 0.0002,
+  "batch": 32,
+  "imgsz": 640,
+  "seed": 42,
+  "pose_map50": 0.46817727087467986,
+  "pose_map50_95": 0.1333317008117012,
+  "box_map50": 0.9766661592884744,
+  "box_map50_95": 0.6666290878051636,
+  "checkpoint_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+  "validation_scope": "same six internal IPN TRAIN groups and pseudo labels as prior domain baseline",
+  "ipn_outer_validation_used_for_pose_training_or_selection": false,
+  "ipn_test_opened": false,
+  "new_model_ready_for_mouse": false
+}

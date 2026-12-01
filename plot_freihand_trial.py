@@ -33,7 +33,11 @@ def plot(args):
     fig.text(.01, .025, "725 validation clips; same 176,910-parameter TCN, 50 epochs, seed 42. One pilot; no live mouse evaluation.", fontsize=9, color="#555555")
     fig.tight_layout(rect=(0, .07, 1, .91))
     args.results.mkdir(parents=True, exist_ok=True)
-    for extension in ("png", "svg"):fig.savefig(args.results / ("validation_comparison." + extension), dpi=160)
+    for extension in ("png", "svg"):
+        output = args.results / ("validation_comparison." + extension)
+        fig.savefig(output, dpi=160)
+        if extension == "svg":
+            output.write_text("\n".join(line.rstrip() for line in output.read_text(encoding="utf-8").splitlines()) + "\n", encoding="utf-8")
     (args.results / "figure_sources.json").write_text(json.dumps({"comparison_sha256": sha256(path),
         "row_names": names, "row_metrics": rows, "plot_source_sha256": sha256(Path(__file__))}, indent=2) + "\n")
 
