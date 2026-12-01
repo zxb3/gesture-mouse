@@ -409,5 +409,12 @@
     "adaptation_macro_f1_delta": 0.11336012997385347,
     "comparison_note": "original TRAIN-only pose adaptation plus fixed public replay; unchanged outer action validation"
   },
-  "preview_entry": "demo_yolo_pose.py --model-dir models/yolo_pose_domain"
+  "preview_entry": "demo_yolo_pose.py --model-dir models/yolo_pose_domain",
+  "mouse_data_workflow": {
+    "date": "2026-12-01",
+    "status": "capture_annotation_training_pipeline_ready_awaiting_target_recordings",
+    "validation": "artifacts/mouse_data/validation.json",
+    "capture_package": "downloads/gesture_mouse_capture.zip",
+    "new_real_data_training_started": false
+  }
 }

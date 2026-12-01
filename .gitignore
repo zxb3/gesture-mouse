@@ -2,6 +2,7 @@ __pycache__/
 .venv/
 .report-venv/
 /.landmark-venv/
+/.capture-venv/
 # Keep local training data/output out of Git; archived experiment evidence is tracked.
 /data/
 /runs/
