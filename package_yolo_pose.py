@@ -41,6 +41,13 @@ def main(args):
                             "Offline clip classification; live click precision, latency and mouse events unmeasured",
                             "IPN demonstration gestures may differ from personal finger-bending habits",
                             "One seed and development validation; no new IPN test evaluation"]}
+    domain_audit = results / "data/domain/domain_audit.json"
+    if domain_audit.exists():
+        domain = json.loads(domain_audit.read_text())
+        card["domain_adaptation"] = {key: domain[key] for key in
+            ("pose_train_groups", "pose_val_groups", "outer_action_val_groups", "ipn_pose_counts",
+             "public_replay_images", "outer_action_validation_used_for_pose_training_or_selection")}
+        card["pose_dataset"] += "; domain adaptation uses IPN original TRAIN-only frozen pseudo labels and public replay"
     (output / "model_card.json").write_text(json.dumps(card, indent=2) + "\n", newline="\n")
     print(json.dumps({"export": str(output), "pose_sha256": card["pose_sha256"], "classifier_sha256": card["classifier_sha256"]}))
 

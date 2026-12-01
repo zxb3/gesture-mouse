@@ -1,6 +1,6 @@
 # 指间控 Gesture Mouse
 
-《深度学习实践》进阶题项目。服务器 GPU 训练 YOLO11n，Windows 使用内置摄像头检测手部，并结合 MediaPipe 关键点实现掌部移动、食指左键、中指右键、拖拽和页面滚动。
+《深度学习实践》进阶题项目。使用普通摄像头探索手势鼠标控制。当前实验模型为自行微调的 YOLO-Pose＋自训练 TCN，推理无需 MediaPipe；新模型目前提供识别预览，实际鼠标控制仍需验证。
 
 代码仓库：https://github.com/zxb3/gesture-mouse
 
@@ -8,9 +8,9 @@
 
 2026-11-30 新增“预训练关节点定位＋自训练动作网络”对照，mean、TCN 均完成 50 轮。关节点＋TCN 在同一验证集上达到 accuracy 81.24%、macro-F1 73.15%，单／双指点击 F1 为 61.54%／54.79%。实验权重和新摄像头预览入口见 [关节点分支说明](LANDMARK_README.md)。关节点模型使用预训练 MediaPipe，动作分类器自行训练；真实连续操作效果尚未验证。
 
-YOLO-Pose＋二维 TCN 的第一版已完成训练并验证推理无需 MediaPipe：动作验证 macro-F1 为 59.28%，单／双指点击 F1 为 28.13%／47.27%，仍低于 MediaPipe 参考。目前进一步用原训练人物的伪标注做场景适配；第一版权重、预览入口和完整记录见 [YOLO-Pose 分支说明](YOLO_POSE_README.md)。
+YOLO-Pose＋二维 TCN 已完成公开数据微调和训练场景适配：同一验证集 macro-F1 从 59.28% 提高到 **70.62%**，accuracy 为 **75.03%**，单／双指点击 F1 为 **42.86%／62.07%**。两版权重、无需 MediaPipe 的摄像头预览入口和完整记录见 [YOLO-Pose 分支说明](YOLO_POSE_README.md)。原训练人物的伪标注用于适配，原来的 7 组动作验证人物不参与姿态微调。
 
-直接下载：[Windows 摄像头客户端](downloads/gesture_mouse_client.zip?raw=true) · [项目报告](docs/gesture_mouse_report.pdf)。仓库已包含训练权重 `best.pt`，克隆后无需重新训练即可安装客户端运行。
+旧版基线下载：[Windows 摄像头客户端](downloads/gesture_mouse_client.zip?raw=true) · [项目报告](docs/gesture_mouse_report.pdf)。该客户端使用 YOLO11n＋MediaPipe 和原食指／中指按键规则，仓库内 `best.pt` 属于该基线。新模型按上面的 YOLO-Pose 分支说明运行。
 
 ## 已完成的实验
 

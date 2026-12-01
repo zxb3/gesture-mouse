@@ -1,0 +1,28 @@
+{
+  "purpose": "fixed visual examples, predictions not manually verified joint truth",
+  "rule": "same hash-selected validation clips as initial audit, middle sample only",
+  "examples": [
+    {
+      "video": "1CM42_32_R_#170",
+      "frame": 518,
+      "label": "G01"
+    },
+    {
+      "video": "1CM42_6_R_#161",
+      "frame": 4041,
+      "label": "G02"
+    },
+    {
+      "video": "4CM11_14_R_#21",
+      "frame": 1012,
+      "label": "G08"
+    },
+    {
+      "video": "1CM42_3_R_#194",
+      "frame": 989,
+      "label": "G09"
+    }
+  ],
+  "public_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+  "adapted_pose_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825"
+}

@@ -1,0 +1,850 @@
+{
+  "status": "experimental_preview_only",
+  "deployment_requires_mediapipe": false,
+  "system_mouse_input_enabled": false,
+  "pose_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+  "classifier_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+  "configuration": {
+    "variant": "temporal",
+    "seed": 42,
+    "epochs": 50,
+    "batch": 16,
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "pipeline_sha256": "0e3d2e60c515ae8a499c7d6e7ecd89bf76f1dd61bc6fed9ef35a57ac77ff63e3",
+    "landmark_data_sha256": "a311297b8c674db495cae6647f4341fc7d891c68363b60a1306dd655a258e27b",
+    "labels": [
+      "D0X",
+      "B0A",
+      "B0B",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11"
+    ],
+    "meanings": [
+      "non_gesture",
+      "point_one",
+      "point_two",
+      "left_click",
+      "right_click",
+      "throw_up",
+      "throw_down",
+      "throw_left",
+      "throw_right",
+      "open_twice",
+      "left_double_click",
+      "right_double_click",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "clip_length": 16,
+    "hands": 2,
+    "features_per_hand": 72,
+    "parameters": 176910,
+    "classifier_initialization": "random; no pretrained gesture classifier",
+    "landmark_estimator": {
+      "estimator": "fine-tuned YOLO11n-Pose",
+      "ultralytics": "8.4.96",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "adapter_code_sha256": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+      "extract_code_sha256": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+      "imgsz": 640,
+      "box_confidence": 0.25,
+      "palm_confidence": 0.25,
+      "coordinate_mode": "2D XY only; all z entries explicitly zero; third YOLO channel is confidence",
+      "hand_selection": "up to two valid score-ranked hands; label-independent",
+      "missing": "zero features; retain all clips",
+      "feature_dimensions": 72
+    },
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "augmentation": "clip-consistent mirror; swap G05/G06; preserve click identity",
+    "device": "cuda:0",
+    "torch": "2.11.0+cu130",
+    "test_opened": false
+  },
+  "validation": {
+    "name": "YOLO-Pose domain adapted",
+    "validation_accuracy": 0.7503448275862069,
+    "validation_macro_f1": 0.7061834477682046,
+    "validation_clips": 725,
+    "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+    "parameters": 176910,
+    "selected_epoch": 24,
+    "click_f1": {
+      "G01": 0.42857142857142855,
+      "G02": 0.6206896551724138
+    }
+  },
+  "comparison": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose 2D",
+        "validation_accuracy": 0.6151724137931035,
+        "validation_macro_f1": 0.5928233177943512,
+        "validation_clips": 725,
+        "checkpoint_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af",
+        "parameters": 176910,
+        "selected_epoch": 19,
+        "click_f1": {
+          "G01": 0.28125000000000006,
+          "G02": 0.4727272727272727
+        }
+      },
+      {
+        "name": "YOLO-Pose domain adapted",
+        "validation_accuracy": 0.7503448275862069,
+        "validation_macro_f1": 0.7061834477682046,
+        "validation_clips": 725,
+        "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+        "parameters": 176910,
+        "selected_epoch": 24,
+        "click_f1": {
+          "G01": 0.42857142857142855,
+          "G02": 0.6206896551724138
+        }
+      }
+    ],
+    "pose_result": {
+      "stage": "IPN training-domain pose adaptation",
+      "epochs": 15,
+      "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "checkpoint_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+      "pose_map50": 0.45278123380752233,
+      "pose_map50_95": 0.1320545902147667,
+      "validation_scope": "inner split from original IPN TRAIN people; pseudo-label agreement",
+      "outer_action_validation_used_for_pose_training_or_selection": false,
+      "test_opened": false,
+      "new_model_ready_for_mouse": false
+    },
+    "new_model_ready_for_mouse": false,
+    "deployment_requires_mediapipe": false,
+    "adaptation_macro_f1_delta": 0.11336012997385347,
+    "comparison_note": "original TRAIN-only pose adaptation plus fixed public replay; unchanged outer action validation"
+  },
+  "fit_diagnostic": {
+    "selected_epoch": 24,
+    "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+    "test_opened": false,
+    "scores": {
+      "train": {
+        "accuracy": 0.9870247435123718,
+        "macro_f1": 0.9830278008826635,
+        "confusion_matrix": [
+          [
+            764,
+            1,
+            0,
+            5,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            16,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            601,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            597,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            3,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            114,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            118,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            121,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            118,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            119,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120
+          ]
+        ],
+        "per_class": {
+          "D0X": {
+            "precision": 1.0,
+            "recall": 0.9707750952986023,
+            "f1": 0.9851708575112831,
+            "support": 787
+          },
+          "B0A": {
+            "precision": 0.9983388704318937,
+            "recall": 0.9950331125827815,
+            "f1": 0.9966832504145937,
+            "support": 604
+          },
+          "B0B": {
+            "precision": 1.0,
+            "recall": 0.9916943521594684,
+            "f1": 0.9958298582151792,
+            "support": 602
+          },
+          "G01": {
+            "precision": 0.9421487603305785,
+            "recall": 0.95,
+            "f1": 0.946058091286307,
+            "support": 120
+          },
+          "G02": {
+            "precision": 0.9915966386554622,
+            "recall": 0.9833333333333333,
+            "f1": 0.9874476987447698,
+            "support": 120
+          },
+          "G03": {
+            "precision": 0.9917355371900827,
+            "recall": 1.0,
+            "f1": 0.995850622406639,
+            "support": 120
+          },
+          "G04": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 121
+          },
+          "G05": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "support": 120
+          },
+          "G06": {
+            "precision": 0.9915966386554622,
+            "recall": 0.9833333333333333,
+            "f1": 0.9874476987447698,
+            "support": 120
+          },
+          "G07": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 120
+          },
+          "G08": {
+            "precision": 0.8333333333333334,
+            "recall": 1.0,
+            "f1": 0.9090909090909091,
+            "support": 120
+          },
+          "G09": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1": 0.9795918367346939,
+            "support": 120
+          },
+          "G10": {
+            "precision": 1.0,
+            "recall": 0.9916666666666667,
+            "f1": 0.99581589958159,
+            "support": 120
+          },
+          "G11": {
+            "precision": 0.9917355371900827,
+            "recall": 1.0,
+            "f1": 0.995850622406639,
+            "support": 120
+          }
+        }
+      },
+      "val": {
+        "accuracy": 0.7503448275862069,
+        "macro_f1": 0.7061834477682046,
+        "confusion_matrix": [
+          [
+            114,
+            1,
+            1,
+            1,
+            0,
+            2,
+            3,
+            0,
+            9,
+            2,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            2,
+            104,
+            13,
+            7,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            11,
+            2,
+            0,
+            0
+          ],
+          [
+            0,
+            14,
+            110,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            13,
+            1,
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            12,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            11,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            18,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            7,
+            1,
+            1
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            1,
+            0,
+            0,
+            23,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            1,
+            24,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            3,
+            1,
+            0,
+            0,
+            0,
+            1,
+            0,
+            19,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            4,
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            2,
+            0,
+            18,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            5,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            21,
+            1,
+            0,
+            0
+          ],
+          [
+            0,
+            1,
+            3,
+            2,
+            8,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            12,
+            1,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            2,
+            1,
+            0,
+            0,
+            0,
+            20,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            1,
+            23
+          ]
+        ],
+        "per_class": {
+          "D0X": {
+            "precision": 0.8571428571428571,
+            "recall": 0.8444444444444444,
+            "f1": 0.8507462686567164,
+            "support": 135
+          },
+          "B0A": {
+            "precision": 0.832,
+            "recall": 0.7375886524822695,
+            "f1": 0.781954887218045,
+            "support": 141
+          },
+          "B0B": {
+            "precision": 0.8527131782945736,
+            "recall": 0.7801418439716312,
+            "f1": 0.8148148148148148,
+            "support": 141
+          },
+          "G01": {
+            "precision": 0.42857142857142855,
+            "recall": 0.42857142857142855,
+            "f1": 0.42857142857142855,
+            "support": 28
+          },
+          "G02": {
+            "precision": 0.6,
+            "recall": 0.6428571428571429,
+            "f1": 0.6206896551724138,
+            "support": 28
+          },
+          "G03": {
+            "precision": 0.8387096774193549,
+            "recall": 0.9285714285714286,
+            "f1": 0.8813559322033899,
+            "support": 28
+          },
+          "G04": {
+            "precision": 0.7666666666666667,
+            "recall": 0.8214285714285714,
+            "f1": 0.793103448275862,
+            "support": 28
+          },
+          "G05": {
+            "precision": 0.7741935483870968,
+            "recall": 0.8571428571428571,
+            "f1": 0.8135593220338982,
+            "support": 28
+          },
+          "G06": {
+            "precision": 0.6333333333333333,
+            "recall": 0.6785714285714286,
+            "f1": 0.6551724137931035,
+            "support": 28
+          },
+          "G07": {
+            "precision": 0.9,
+            "recall": 0.6428571428571429,
+            "f1": 0.75,
+            "support": 28
+          },
+          "G08": {
+            "precision": 0.42857142857142855,
+            "recall": 0.75,
+            "f1": 0.5454545454545454,
+            "support": 28
+          },
+          "G09": {
+            "precision": 0.3333333333333333,
+            "recall": 0.42857142857142855,
+            "f1": 0.375,
+            "support": 28
+          },
+          "G10": {
+            "precision": 0.8,
+            "recall": 0.7142857142857143,
+            "f1": 0.7547169811320756,
+            "support": 28
+          },
+          "G11": {
+            "precision": 0.8214285714285714,
+            "recall": 0.8214285714285714,
+            "f1": 0.8214285714285714,
+            "support": 28
+          }
+        }
+      }
+    }
+  },
+  "pose_training": "IPN training-domain pose adaptation",
+  "pose_dataset": "Ultralytics Hand Keypoints, CC-BY-NC-SA-4.0; https://docs.ultralytics.com/datasets/pose/hand-keypoints/; domain adaptation uses IPN original TRAIN-only frozen pseudo labels and public replay",
+  "action_dataset": "IPN Hand original RGB, CC-BY-4.0; https://gibranbenitez.github.io/IPN_Hand/",
+  "limitations": [
+    "Pseudo-label pose mAP is not manually verified joint accuracy",
+    "XY-only model; YOLO visibility/confidence is never treated as depth",
+    "Offline clip classification; live click precision, latency and mouse events unmeasured",
+    "IPN demonstration gestures may differ from personal finger-bending habits",
+    "One seed and development validation; no new IPN test evaluation"
+  ],
+  "domain_adaptation": {
+    "pose_train_groups": [
+      "1CM1_4",
+      "1CM42_11",
+      "1CM42_12",
+      "1CM42_13",
+      "1CM42_17",
+      "1CM42_4",
+      "1CM42_7",
+      "1CM42_9",
+      "1CV12_13",
+      "1CV12_16",
+      "1CV12_2",
+      "1CV12_6",
+      "1CV12_7",
+      "1CV12_8",
+      "4CM11_1",
+      "4CM11_10",
+      "4CM11_11",
+      "4CM11_15",
+      "4CM11_19",
+      "4CM11_2",
+      "4CM11_23",
+      "4CM11_26",
+      "4CM11_5",
+      "4CM11_7"
+    ],
+    "pose_val_groups": [
+      "1CM42_26",
+      "1CV12_1",
+      "1CV12_23",
+      "4CM11_16",
+      "4CM11_17",
+      "4CM11_29"
+    ],
+    "outer_action_val_groups": [
+      "1CM42_18",
+      "1CM42_21",
+      "1CM42_3",
+      "1CM42_32",
+      "1CM42_6",
+      "1CV12_22",
+      "4CM11_14"
+    ],
+    "ipn_pose_counts": {
+      "train": 3556,
+      "val": 895
+    },
+    "public_replay_images": 2048,
+    "outer_action_validation_used_for_pose_training_or_selection": false
+  }
+}

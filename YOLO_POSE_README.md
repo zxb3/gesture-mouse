@@ -16,13 +16,25 @@ YOLO 手部定位模型在公开伪标注验证集上的 pose mAP50 为 89.32%�
 
 第一版模型已导出到 `models/yolo_pose_experimental/`，在未安装 MediaPipe 的基础 Python 环境中完成 16 帧 CPU 回放，运行时没有导入 MediaPipe，不发送鼠标输入。单／双指点击分别正确识别了 28 段中的 9 段、13 段，仍不能作为可靠鼠标控制器。原始结果见 `artifacts/ipn/yolo_pose_trial/completed_results.json`，骨架检查见 `audit/`，对照图见 `validation_comparison.png`。
 
-## 第二阶段：训练场景适配（进行中）
+## 第二阶段：训练场景适配（2026-12-01 已完成）
 
 作业 `227186` 仅使用 IPN 原 TRAIN 人物的冻结 MediaPipe XY 伪标注进行小学习率适配：24 组人物用于姿态拟合，另 6 组原训练人物用于内部姿态选型。姿态训练含 3,556 张 IPN 图片及 2,048 张公开训练回放图片，内部姿态验证含 895 张；原来的 7 组动作验证人物不参与姿态训练或姿态模型选型。
 
 从每个训练动作片段取首／中／末帧，按固定哈希和预定的每类上限抽样。不把 MediaPipe 漏检直接当作无人背景；没有有效伪标注的图片只在姿态拟合数据中跳过，动作评估仍保留全部 725 段。适配计划为 15 轮、学习率 0.0002，随后冻结新姿态模型重新提取数据并训练 50 轮动作 TCN。
 
-本机状态位于 `artifacts/ipn/pose_domain_trial/status.json`，结果与样本清单会单独存档。该实验旨在验证同域伪标签适配是否有效，不保证一定改善点击，更不把伪标注当作人工真值。
+15 轮场景适配、新模型的 64,547 帧特征提取和 50 轮动作 TCN 已全部完成。TCN 按验证 macro-F1 选中第 24 轮。原始结果见 `artifacts/ipn/pose_domain_trial/completed_results.json`，完整样本清单、代码快照、骨架对照图和四组验证对照图均已保存。
+
+| 方案 | 动作 accuracy | 动作 macro-F1 | 单指点击 F1 | 双指点击 F1 |
+| --- | ---: | ---: | ---: | ---: |
+| MediaPipe XY＋TCN | 80.55% | 72.28% | 53.13% | 59.02% |
+| YOLO-Pose 第一版 | 61.52% | 59.28% | 28.13% | 47.27% |
+| YOLO-Pose 场景适配 | **75.03%** | **70.62%** | **42.86%** | **62.07%** |
+
+场景适配使整体 macro-F1 提高 11.34 个百分点，与二维 MediaPipe 参考相差 1.66 个百分点。右键类在这轮验证中较好，单指点击仍有明显差距：正确识别 28 段中的 12 段，precision/recall 均为 42.86%；双指点击正确识别 18/28，precision 为 60.00%、recall 为 64.29%。这些不是实机点击成功率，也不足以证明统计显著性。
+
+所选模型训练 accuracy 为 98.70%、macro-F1 为 98.30%，验证仍存在泛化差距。保留固定置信度门限和全部 725 个验证片段，没有用原动作验证人物拟合姿态网络。伪标签不是人工真值；当前结果只支持本轮同域适配有帮助。
+
+新权重位于 `models/yolo_pose_domain/`，已在未安装 MediaPipe 的基础 Python 环境完成 CPU 回放，运行时没有导入 MediaPipe。全部 74 项检查通过，仍只预览、不发送鼠标输入。
 
 ## 第一阶段执行记录
 
@@ -71,11 +83,13 @@ python finetune_yolo_pose.py --data data/hand_pose/hand_pose.yaml --weights yolo
 
 `finish_yolo_pose.py` 是本轮的一次性本机后处理：等待完成、核对结果包、导出权重，并在已有回放视频上检查预览入口。它不自动提交或推送 Git，也不发送鼠标输入。
 
-第一阶段实验权重已随项目提供。安装不含 MediaPipe 的依赖后可预览：
+两版权重均已随项目提供。安装不含 MediaPipe 的依赖后，推荐先预览场景适配版本：
 
 ```powershell
 python -m pip install -r requirements-yolo-pose.txt
-python demo_yolo_pose.py --camera 0
+python demo_yolo_pose.py --model-dir models/yolo_pose_domain --camera 0
 ```
 
 默认使用内置摄像头 0，Esc/Q 退出。这个入口只预览，暂不发送鼠标输入。需要先检查手部定位、单击／双击混淆、动作起止、连续视频误触和目标电脑延迟，才能接入实际鼠标控制。
+
+不传 `--model-dir` 时仍加载第一阶段的 `models/yolo_pose_experimental/`，用于复现对照。回放速度含初始化等开销，不作为正式端到端摄像头性能指标。

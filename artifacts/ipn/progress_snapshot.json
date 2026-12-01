@@ -1,5 +1,5 @@
 {
-  "captured_date": "2026-11-30",
+  "captured_date": "2026-12-01",
   "snapshot_only": true,
   "server": "107-ustc",
   "server_root": "~/dl/final_lab/gesture_mouse_rgb_20261129",
@@ -21,9 +21,13 @@
     "64547 train/val landmark predictions cached and SHA-256 verified",
     "landmark mean and temporal models each completed 50 GPU epochs",
     "landmark results and classifier hashes verified",
-    "CPU landmark preview and frozen-cache consistency check passed"
+    "CPU landmark preview and frozen-cache consistency check passed",
+    "YOLO11n-Pose 50 public-data epochs and two matched XY TCNs completed",
+    "15-epoch original-TRAIN-only pose adaptation completed",
+    "adapted features and 50-epoch TCN completed",
+    "both YOLO pipelines replayed on CPU without MediaPipe; artifact hashes verified"
   ],
-  "running_stage": "IPN TRAIN-only pose adaptation",
+  "running_stage": null,
   "device": "cuda:0",
   "observed_runs": [
     {
@@ -109,9 +113,9 @@
   },
   "client_model_replaced": false,
   "new_live_mouse_accuracy": "not_measured",
-  "status": "pose_domain_adaptation_running",
+  "status": "pose_domain_completed_and_verified",
   "new_model_ready_for_mouse": false,
-  "results_path": "artifacts/ipn/landmark_trial/completed_results.json",
+  "results_path": "artifacts/ipn/pose_domain_trial/completed_results.json",
   "geometry_job": "220943",
   "geometry_status_path": "artifacts/ipn/geometry_trial/status.json",
   "local_tests_passed": 74,
@@ -190,7 +194,7 @@
       "G02": -0.052502050861361726
     }
   },
-  "preview_model_path": "models/landmark_experimental/classifier.pt",
+  "preview_model_path": "models/yolo_pose_domain/classifier.pt",
   "landmark_job": "222344",
   "landmark_result": {
     "primary_metric": "validation macro-F1",
@@ -343,5 +347,67 @@
       "new_model_ready_for_mouse": false
     }
   },
-  "domain_job": "227186"
+  "domain_job": "227186",
+  "domain_result": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose 2D",
+        "validation_accuracy": 0.6151724137931035,
+        "validation_macro_f1": 0.5928233177943512,
+        "validation_clips": 725,
+        "checkpoint_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af",
+        "parameters": 176910,
+        "selected_epoch": 19,
+        "click_f1": {
+          "G01": 0.28125000000000006,
+          "G02": 0.4727272727272727
+        }
+      },
+      {
+        "name": "YOLO-Pose domain adapted",
+        "validation_accuracy": 0.7503448275862069,
+        "validation_macro_f1": 0.7061834477682046,
+        "validation_clips": 725,
+        "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+        "parameters": 176910,
+        "selected_epoch": 24,
+        "click_f1": {
+          "G01": 0.42857142857142855,
+          "G02": 0.6206896551724138
+        }
+      }
+    ],
+    "pose_result": {
+      "stage": "IPN training-domain pose adaptation",
+      "epochs": 15,
+      "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "checkpoint_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+      "pose_map50": 0.45278123380752233,
+      "pose_map50_95": 0.1320545902147667,
+      "validation_scope": "inner split from original IPN TRAIN people; pseudo-label agreement",
+      "outer_action_validation_used_for_pose_training_or_selection": false,
+      "test_opened": false,
+      "new_model_ready_for_mouse": false
+    },
+    "new_model_ready_for_mouse": false,
+    "deployment_requires_mediapipe": false,
+    "adaptation_macro_f1_delta": 0.11336012997385347,
+    "comparison_note": "original TRAIN-only pose adaptation plus fixed public replay; unchanged outer action validation"
+  },
+  "preview_entry": "demo_yolo_pose.py --model-dir models/yolo_pose_domain"
 }

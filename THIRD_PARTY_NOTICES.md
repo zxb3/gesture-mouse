@@ -33,6 +33,7 @@
 - 官方标注许可 CC-BY-NC-SA-4.0；图像来自 11k Hands 及官方页面列出的 Kaggle 2000 Hand Gestures、Gesture Recognition 数据集。
 - 21 点标注由 MediaPipe 自动生成，不是本项目人工标注的关节点真值。项目修改包括标注检查、完全重复图片分组清理，以及自行微调 YOLO11n-Pose。
 - 数据 ZIP、COCO 初始化权重、训练代码和输入清单的校验值见 `artifacts/ipn/yolo_pose_trial/`。原始图片不提交 Git。
+- 后续场景适配使用原始 IPN TRAIN 人物的冻结 MediaPipe XY 预测及固定公开训练回放；原动作验证人物不参与姿态拟合或姿态选型。数据划分、选中帧及校验值见 `artifacts/ipn/pose_domain_trial/`。部署只使用自行微调的 YOLO-Pose 和自训练 TCN，不调用 MediaPipe。
 
 ## MediaPipe Hand Landmarker
 

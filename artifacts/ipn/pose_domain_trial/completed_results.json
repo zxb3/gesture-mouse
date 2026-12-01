@@ -1,0 +1,67 @@
+{
+  "archive": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_pose_domain_20261201/domain_results.tar.gz",
+  "sha256": "6cdfb73c740a4317be25f26b5c8a773abafbc15bd3611918c37fd3d85f1011df",
+  "comparison": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose 2D",
+        "validation_accuracy": 0.6151724137931035,
+        "validation_macro_f1": 0.5928233177943512,
+        "validation_clips": 725,
+        "checkpoint_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af",
+        "parameters": 176910,
+        "selected_epoch": 19,
+        "click_f1": {
+          "G01": 0.28125000000000006,
+          "G02": 0.4727272727272727
+        }
+      },
+      {
+        "name": "YOLO-Pose domain adapted",
+        "validation_accuracy": 0.7503448275862069,
+        "validation_macro_f1": 0.7061834477682046,
+        "validation_clips": 725,
+        "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+        "parameters": 176910,
+        "selected_epoch": 24,
+        "click_f1": {
+          "G01": 0.42857142857142855,
+          "G02": 0.6206896551724138
+        }
+      }
+    ],
+    "pose_result": {
+      "stage": "IPN training-domain pose adaptation",
+      "epochs": 15,
+      "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "checkpoint_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+      "pose_map50": 0.45278123380752233,
+      "pose_map50_95": 0.1320545902147667,
+      "validation_scope": "inner split from original IPN TRAIN people; pseudo-label agreement",
+      "outer_action_validation_used_for_pose_training_or_selection": false,
+      "test_opened": false,
+      "new_model_ready_for_mouse": false
+    },
+    "new_model_ready_for_mouse": false,
+    "deployment_requires_mediapipe": false,
+    "adaptation_macro_f1_delta": 0.11336012997385347,
+    "comparison_note": "original TRAIN-only pose adaptation plus fixed public replay; unchanged outer action validation"
+  },
+  "status": "completed_and_verified",
+  "new_model_ready_for_mouse": false
+}
