@@ -1,0 +1,41 @@
+{
+  "job_id": "227186",
+  "queue_state": "RUNNING",
+  "pose_epochs": 13,
+  "pose_latest": {
+    "epoch": "13",
+    "time": "342.249",
+    "train/box_loss": "0.70501",
+    "train/pose_loss": "2.88554",
+    "train/kobj_loss": "0.02539",
+    "train/cls_loss": "0.32892",
+    "train/dfl_loss": "0.96695",
+    "metrics/precision(B)": "0.98025",
+    "metrics/recall(B)": "0.967",
+    "metrics/mAP50(B)": "0.97812",
+    "metrics/mAP50-95(B)": "0.65827",
+    "metrics/precision(P)": "0.59633",
+    "metrics/recall(P)": "0.51155",
+    "metrics/mAP50(P)": "0.44229",
+    "metrics/mAP50-95(P)": "0.12823",
+    "val/box_loss": "1.15643",
+    "val/pose_loss": "4.88616",
+    "val/kobj_loss": "0.02224",
+    "val/cls_loss": "0.44756",
+    "val/dfl_loss": "1.02386",
+    "lr/pg0": "3.71885e-05",
+    "lr/pg1": "3.71885e-05",
+    "lr/pg2": "3.71885e-05"
+  },
+  "action_epochs": 0,
+  "domain_counts": {
+    "train": 3556,
+    "val": 895
+  },
+  "comparison_ready": false,
+  "log_tail": [
+    "\u001b[K      14/15      8.97G     0.7222      2.942     0.0244     0.3331     0.9634         32        640: 34% \u2501\u2501\u2501\u2501\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 61/176 8.1it/s 7.7s<14.2s",
+    "\u001b[K      14/15      8.97G     0.7211      2.939     0.0245     0.3328      0.963         32        640: 35% \u2501\u2501\u2501\u2501\u2500\u2500\u2500\u2500\u2500\u2500\u2500\u2500 62/176 7.8it/s 7.8s<14.5s"
+  ],
+  "observed_utc": "2026-12-01T04:23:00.251216+00:00"
+}

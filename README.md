@@ -8,6 +8,8 @@
 
 2026-11-30 新增“预训练关节点定位＋自训练动作网络”对照，mean、TCN 均完成 50 轮。关节点＋TCN 在同一验证集上达到 accuracy 81.24%、macro-F1 73.15%，单／双指点击 F1 为 61.54%／54.79%。实验权重和新摄像头预览入口见 [关节点分支说明](LANDMARK_README.md)。关节点模型使用预训练 MediaPipe，动作分类器自行训练；真实连续操作效果尚未验证。
 
+YOLO-Pose＋二维 TCN 的第一版已完成训练并验证推理无需 MediaPipe：动作验证 macro-F1 为 59.28%，单／双指点击 F1 为 28.13%／47.27%，仍低于 MediaPipe 参考。目前进一步用原训练人物的伪标注做场景适配；第一版权重、预览入口和完整记录见 [YOLO-Pose 分支说明](YOLO_POSE_README.md)。
+
 直接下载：[Windows 摄像头客户端](downloads/gesture_mouse_client.zip?raw=true) · [项目报告](docs/gesture_mouse_report.pdf)。仓库已包含训练权重 `best.pt`，克隆后无需重新训练即可安装客户端运行。
 
 ## 已完成的实验

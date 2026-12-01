@@ -27,6 +27,13 @@
 - 后续关节点实验使用固定的 MediaPipe Hand Landmarker 0.10.35 对原始 IPN train/val RGB 生成预测，作为自训练 MLP/TCN 的输入；这些关节点不是人工真值。没有改用 IPN HandS 标注或时间线，来源及校验值见 `artifacts/ipn/landmark_trial/`。
 - 时序卷积参考 Bai 等的通用 TCN 方法：https://arxiv.org/abs/1803.01271 。`rgb_model.py` 是本项目的小型实现，未复制上游网络代码，也不声明通用卷积方法为原创算法。
 
+## Ultralytics Hand Keypoints
+
+- 来源：https://docs.ultralytics.com/datasets/pose/hand-keypoints/ ，官方 ZIP 位于 Ultralytics assets v0.0.0。
+- 官方标注许可 CC-BY-NC-SA-4.0；图像来自 11k Hands 及官方页面列出的 Kaggle 2000 Hand Gestures、Gesture Recognition 数据集。
+- 21 点标注由 MediaPipe 自动生成，不是本项目人工标注的关节点真值。项目修改包括标注检查、完全重复图片分组清理，以及自行微调 YOLO11n-Pose。
+- 数据 ZIP、COCO 初始化权重、训练代码和输入清单的校验值见 `artifacts/ipn/yolo_pose_trial/`。原始图片不提交 Git。
+
 ## MediaPipe Hand Landmarker
 
 - 上游代码与 Apache-2.0 许可：https://github.com/google-ai-edge/mediapipe 。所附许可副本见 `models/MEDIAPIPE_LICENSE.txt`。

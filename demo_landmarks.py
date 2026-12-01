@@ -80,9 +80,9 @@ class LandmarkPredictor:
                 "hand_count": int(features[:, -1].sum()), "system_input_sent": False}, points, features[:, -1]
 
 
-def run(args):
+def run(args, predictor=None):
     torch.set_num_threads(4)
-    predictor = LandmarkPredictor(args.weights, args.task, args.device)
+    if predictor is None:predictor = LandmarkPredictor(args.weights, args.task, args.device)
     capture = cv2.VideoCapture(str(args.video) if args.video else args.camera)
     stream, count, predictions, last_sample, latest = None, 0, 0, None, None
     points, masks = np.zeros((2, 21, 3)), np.zeros(2)
@@ -131,7 +131,7 @@ def run(args):
     elapsed = perf_counter() - started
     result = {"frames": count, "predictions": predictions, "elapsed_seconds": elapsed,
               "pipeline_fps": count / elapsed if elapsed else 0., "variant": predictor.config["variant"],
-              "classifier_device": args.device, "landmark_device": "CPU", "sample_ms": args.sample_ms,
+              "classifier_device": args.device, "landmark_device": getattr(predictor.extractor, "device", "CPU"), "sample_ms": args.sample_ms,
               "system_input_sent": False, "live_interaction_accuracy": "not_measured"}
     if args.metrics:
         args.metrics.parent.mkdir(parents=True, exist_ok=True)

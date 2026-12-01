@@ -1,0 +1,70 @@
+{
+  "experiment": "fine-tuned YOLO11n-Pose plus random XY-only TCN; matched MediaPipe XY reference",
+  "date": "2026-11-30",
+  "pose_epochs": 50,
+  "imgsz": 640,
+  "pose_batch": 32,
+  "tcn_epochs": 50,
+  "tcn_batch": 16,
+  "seed": 42,
+  "test_opened": false,
+  "pose_dataset_url": "https://github.com/ultralytics/assets/releases/download/v0.0.0/hand-keypoints.zip",
+  "pose_dataset_sha256": "8f383934dd6f63b04795f2b055151ba10552709c45adf043d47eea05d9cbf99f",
+  "initial_weights_url": "https://github.com/ultralytics/assets/releases/download/v8.3.0/yolo11n-pose.pt",
+  "initial_weights_sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+  "action_manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+  "mp_2d_cache": {
+    "status": "complete",
+    "audit_only": false,
+    "pipeline": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "mediapipe": "0.10.35",
+      "running_mode": "IMAGE; independent sampled frames; no tracking state",
+      "num_hands": 2,
+      "confidence": 0.5,
+      "feature_dimensions": 72,
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "extract_code_sha256": "ecbb0828bb06df39f01ee0a5213e90e356442b83f59b39262c938c6ab75a9289",
+      "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+      "hand_selection": "all predicted hands, up to two; independent of action labels",
+      "missing": "zero features and observed mask=0; keep all clips",
+      "coordinate_mode": "2D XY; local z is explicitly zero; five 2D angle cosines",
+      "parent_pipeline_sha256": "37e422ac8939127534b64e89a8f3f1eb85d35da9264c730de010532ad8f82aed",
+      "parent_data_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90"
+    },
+    "pipeline_sha256": "d7f7a6949e4c2884cd18380a8c1867a4f0b66a942b1c1e2045250c141749b4b8",
+    "frames_expected": 64547,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "test_opened": false,
+    "frames": 64547,
+    "hand_counts": {
+      "0": 14034,
+      "1": 49582,
+      "2": 931
+    },
+    "data_sha256": "a6aebb2a892f0d22769c8bd85b4eb1d834dd07128c3626c241e0473f3598415c",
+    "elapsed_seconds": 2.8501510999994935
+  },
+  "archive_sha256": "0c4c49a61de4d7a06d96e666f333dd2a1389457e8c5d17ca06044a337da7aad8",
+  "source_sha256": {
+    "prepare_hand_pose.py": "0c766bff147bebf66b4b384e5f6bf1c1bb291e4227c1c8ac8766d7452d6bc53b",
+    "finetune_yolo_pose.py": "ef95880e55f476ef134058983bfae5f41dd5b8579cb248b2aed4568eacd8018a",
+    "yolo_pose_features.py": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+    "extract_yolo_pose.py": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+    "summarize_yolo_pose.py": "36fb7553ce070d4800caa50e51848caf25d6ca4e50fec0536283bd1bd633a0df",
+    "train_yolo_pose.slurm": "09e811e800856f54b925c20588606050450257bbd2e20fabfe80d3abcfce13ff",
+    "landmark_features.py": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "landmark_model.py": "ca867ca33a9385b8e5722bdcfa14ca18d39ff63ac03b947109b3c70b2b5c605c",
+    "train_landmarks.py": "fed26fc004e13b8ad21abbac023f72ffdeedd1603afd1984ab7ba04d458fb5df",
+    "train_rgb.py": "ed908dcd0215513625e5ab89b960e2078efd5f64de4b6e4580a6074ed4d40f57",
+    "rgb_model.py": "c6c02cd7971b99bbc74fa31a71d11cf828736788777af7e14c5cdab055e2cd98",
+    "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+    "crop_rgb.py": "ce5c46997dfd627e00a9f370bcb655ee7d02c22eb42685c78e03ae1a1c3fc868",
+    "tests/test_yolo_pose.py": "189b55ae2b51aa2adec8b58f7d8dead2e3a86c668d174e36695b3e582774bc06",
+    "build_2d_landmark_cache.py": "ecbb0828bb06df39f01ee0a5213e90e356442b83f59b39262c938c6ab75a9289"
+  }
+}
