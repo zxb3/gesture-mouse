@@ -1,0 +1,106 @@
+{
+  "date": "2026-12-01",
+  "search_provider": "Exa",
+  "search_result_slots_reviewed": 43,
+  "search_workstreams": 3,
+  "scope": [
+    "official MediaPipe raw training data",
+    "independent hand joint datasets",
+    "dynamic index click data"
+  ],
+  "mediapipe_raw_training_data": {
+    "public_full_download_found": false,
+    "real_images_historical_maintainer_reason": "privacy",
+    "synthetic_historical_maintainer_reason": "3D model license",
+    "sources": [
+      "https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker",
+      "https://github.com/google-ai-edge/mediapipe/issues/284",
+      "https://github.com/google-ai-edge/mediapipe/issues/851"
+    ],
+    "caveat": "Historical statements do not establish the exact composition of every later model version"
+  },
+  "recommendation_is_inference_not_measured_improvement": true,
+  "datasets": [
+    {
+      "name": "FreiHAND",
+      "priority": 1,
+      "task": "21-joint pose",
+      "annotation": "multi-view human-in-the-loop fitting; independent of MediaPipe",
+      "train_base_samples": 32560,
+      "train_image_versions": 4,
+      "train_images": 130240,
+      "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html",
+      "paper": "https://openaccess.thecvf.com/content_ICCV_2019/html/Zimmermann_FreiHAND_A_Dataset_for_Markerless_Capture_of_Hand_Pose_and_ICCV_2019_paper.html",
+      "download_url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2.zip",
+      "download_verified_http_status": 200,
+      "archive_bytes": 3881833583,
+      "access": "public official download; research/noncommercial terms; cite paper",
+      "quality": "original authors data page, paper and toolbox verified; 12 official annotated images fetched",
+      "limitation": "static pose supervision; no click events; four versions share original sample"
+    },
+    {
+      "name": "COCO-WholeBody Hand",
+      "priority": 2,
+      "task": "21 joints per hand in whole images",
+      "annotation": "model preannotation plus manual correction and inspections",
+      "source": "https://github.com/jin-s13/COCO-WholeBody",
+      "annotation_method": "https://www.ecva.net/papers/eccv_2020/papers_ECCV/papers/123540188-supp.pdf",
+      "access": "COCO 2017 images plus separate WholeBody annotations; original research/noncommercial terms",
+      "quality": "original authors repository and annotation-method supplement verified",
+      "limitation": "no click events; severe occlusion/truncation may have invalid hand boxes; can be large"
+    },
+    {
+      "name": "Rendered Handpose Dataset (RHD)",
+      "priority": 3,
+      "task": "21-joint 2D/3D pose",
+      "annotation": "synthetic rendered coordinates",
+      "train_samples": 41258,
+      "test_samples": 2728,
+      "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/RenderedHandposeDataset.en.html",
+      "access": "official download approx 7.1GB; research/noncommercial terms",
+      "quality": "dataset creators page verified",
+      "limitation": "synthetic-to-real domain difference; no click labels"
+    },
+    {
+      "name": "InterHand2.6M",
+      "priority": 4,
+      "task": "single and interacting hand 3D pose",
+      "annotation": "H and M subsets with multiview 3D labels",
+      "source": "https://mks0601.github.io/InterHand2.6M/",
+      "images_5fps_total": 2590347,
+      "images_5fps_disk_gb_approx": 80,
+      "access": "official download links/scripts; not downloaded in this investigation",
+      "quality": "original authors project page and annotation schema verified",
+      "limitation": "large; no mouse event labels; subset and joint-order conversion needed"
+    },
+    {
+      "name": "OneHand10K",
+      "priority": 5,
+      "task": "single-hand 2D pose",
+      "annotation": "manual keypoints and masks",
+      "source": "https://www.yangangwang.com/papers/WANG-MCC-2018-10.html",
+      "access": "author page requests an email application cc advisor; not applied; no message sent",
+      "quality": "original authors project page and paper verified",
+      "limitation": "access friction; no click events"
+    },
+    {
+      "name": "NVGesture",
+      "priority": 6,
+      "task": "dynamic gesture recognition",
+      "gesture_classes": 25,
+      "clips": 1532,
+      "source": "https://research.nvidia.com/publication/2016-06_online-detection-and-classification-dynamic-hand-gestures-recurrent-3d",
+      "class_list_source": "https://research.nvidia.com/sites/default/files/pubs/2016-06_Towards-Selecting-Robust/paper.pdf",
+      "verified_relevant_gesture": "clicking with index finger; front-view RGB included",
+      "access": "original NVIDIA project entry found; download payload not verified",
+      "quality": "original NVIDIA papers and official project pages verified",
+      "limitation": "not a 21-joint annotation set; two-finger bend-right-click definition not established"
+    }
+  ],
+  "model_training_started": false,
+  "existing_single_click_f1": 0.42857142857142855,
+  "existing_single_click_correct": 12,
+  "existing_single_click_support": 28,
+  "existing_mediapipe_xyz_single_click_f1": 0.6153846153846154,
+  "new_23040_ipn_pose_dataset_used_in_new_training": false
+}

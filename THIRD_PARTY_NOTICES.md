@@ -45,6 +45,12 @@
 
 ## 其他依赖
 
+### FreiHAND 研究抽查
+
+- 作者：Christian Zimmermann、Duygu Ceylan、Jimei Yang、Bryan Russell、Max Argus、Thomas Brox；论文：*FreiHAND: A Dataset for Markerless Capture of Hand Pose and Shape from Single RGB Images*，ICCV 2019。
+- 官方数据与条款：https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html ；官方工具：https://github.com/lmb-freiburg/freihand 。数据限研究用途、禁止商业使用，使用时需引用原论文。
+- 2026-12-01 仅下载少量训练图片及官方标注作本地候选数据检查，并按官方投影规则绘制预览；未用于新模型训练。原图片与标注未随 Git 仓库分发，实际获取范围和指纹见 `artifacts/dataset_research_20261201/`。
+
 使用 PyTorch 进行张量运算，OpenCV 读取视频，PyAutoGUI 调用桌面输入，Hugging Face Hub 下载数据，Matplotlib 绘图，ReportLab 生成报告。各依赖使用其各自许可。
 
 ## 本项目实现

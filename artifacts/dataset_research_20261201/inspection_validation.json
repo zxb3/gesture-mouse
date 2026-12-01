@@ -1,0 +1,10 @@
+{
+  "status": "passed",
+  "samples": 12,
+  "image_hashes_verified": true,
+  "official_sample_projection_reference": "https://github.com/lmb-freiburg/freihand/blob/master/utils/fh_utils.py",
+  "preview_path": "D:\\Code\\dl\\final_lab\\gesture_mouse\\data\\dataset_candidates\\freihand_preview_20261201\\official_samples.jpg",
+  "data_not_redistributed_in_git": true,
+  "source_code_sha256": "1f86f5e46a405aada1986b43b9e8137fa8b3c76a9a6f85e61cbd3ec149910696",
+  "model_training_started": false
+}
