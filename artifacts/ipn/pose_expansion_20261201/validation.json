@@ -1,0 +1,17 @@
+{
+  "status": "passed",
+  "images_verified": 23040,
+  "hand_annotations_verified": 23435,
+  "all_image_and_label_hashes_checked": true,
+  "original_training_frame_provenance_checked": 121815,
+  "group_counts": {
+    "train": 24,
+    "val": 6
+  },
+  "exact_image_duplicates": 0,
+  "offline_gallery_javascript_syntax_checked": true,
+  "sample_manifest_sha256": "26ad0d0533bf374e46901a222f3587197edd58ec43ecf834a03611064df3c606",
+  "manual_keypoint_accuracy": "not_measured",
+  "model_training_started": false,
+  "validation_code_sha256": "7fe8ce3b517d9bfe171244ebe62ff94c099a5169733e92c5d43dbe223f00f296"
+}

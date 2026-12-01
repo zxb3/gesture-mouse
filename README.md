@@ -4,6 +4,8 @@
 
 代码仓库：https://github.com/zxb3/gesture-mouse
 
+不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
+
 2026-12-01 新增真实鼠标动作的数据流程：[采集工具下载](downloads/gesture_mouse_capture.zip?raw=true) · [前置摄像头采集与复核](MOUSE_CAPTURE_QUICKSTART.md) · [伪标注、骨架微调与 TCN 训练](MOUSE_DATA_README.md)。按单指左键／双指右键采集，MediaPipe 仅辅助标注，学生模型输入使用自己的 YOLO 预测；当前待目标电脑采集，尚无这批新数据的准确率结果。
 
 项目新增了“单指点击左键、双指点击右键”的动作识别实验。整图、手部裁剪、检测框信息融合等 RGB 对照已完成；后两组将同一验证集的时序模型 macro-F1 从 17.78% 提高到 39.25%、44.02%，但点击 F1 仍低。实验权重、训练记录和对照图见 [RGB 分支说明](RGB_README.md)。下方下载客户端、报告及已有 YOLO 指标属于上一阶段基线。

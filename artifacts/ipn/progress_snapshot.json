@@ -416,5 +416,13 @@
     "validation": "artifacts/mouse_data/validation.json",
     "capture_package": "downloads/gesture_mouse_capture.zip",
     "new_real_data_training_started": false
+  },
+  "pose_data_expansion": {
+    "date": "2026-12-01",
+    "status": "complete_and_verified",
+    "artifact": "artifacts/ipn/pose_expansion_20261201",
+    "new_teacher_frames": 68854,
+    "exported_images": 23040,
+    "model_training_started": false
   }
 }

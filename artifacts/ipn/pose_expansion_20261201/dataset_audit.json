@@ -1,0 +1,104 @@
+{
+  "status": "complete",
+  "purpose": "expanded pose pseudo-label dataset; not manually corrected truth",
+  "requested_frames": 121815,
+  "new_teacher_frames": 68854,
+  "reused_teacher_frames": 52961,
+  "quality": {
+    "no_valid_pose_not_assumed_negative": 27923,
+    "eligible": 93892
+  },
+  "exported_images": 23040,
+  "exported_counts": {
+    "train": 18432,
+    "val": 4608
+  },
+  "per_action_counts": {
+    "train": {
+      "B0A": 1024,
+      "B0B": 1024,
+      "D0X": 1024,
+      "G01": 2048,
+      "G02": 2048,
+      "G03": 1024,
+      "G04": 1024,
+      "G05": 1024,
+      "G06": 1024,
+      "G07": 1024,
+      "G08": 2048,
+      "G09": 2048,
+      "G10": 1024,
+      "G11": 1024
+    },
+    "val": {
+      "B0A": 256,
+      "B0B": 256,
+      "D0X": 256,
+      "G01": 512,
+      "G02": 512,
+      "G03": 256,
+      "G04": 256,
+      "G05": 256,
+      "G06": 256,
+      "G07": 256,
+      "G08": 512,
+      "G09": 512,
+      "G10": 256,
+      "G11": 256
+    }
+  },
+  "prediction_origins_exported": {
+    "reused": 11241,
+    "new": 11799
+  },
+  "baseline_samples_retained": 4449,
+  "baseline_samples_total": 4451,
+  "exact_image_duplicates_skipped": {
+    "within_split": 7
+  },
+  "pose_train_groups": [
+    "1CM1_4",
+    "1CM42_11",
+    "1CM42_12",
+    "1CM42_13",
+    "1CM42_17",
+    "1CM42_4",
+    "1CM42_7",
+    "1CM42_9",
+    "1CV12_13",
+    "1CV12_16",
+    "1CV12_2",
+    "1CV12_6",
+    "1CV12_7",
+    "1CV12_8",
+    "4CM11_1",
+    "4CM11_10",
+    "4CM11_11",
+    "4CM11_15",
+    "4CM11_19",
+    "4CM11_2",
+    "4CM11_23",
+    "4CM11_26",
+    "4CM11_5",
+    "4CM11_7"
+  ],
+  "pose_val_groups": [
+    "1CM42_26",
+    "1CV12_1",
+    "1CV12_23",
+    "4CM11_16",
+    "4CM11_17",
+    "4CM11_29"
+  ],
+  "outer_action_val_images_opened": false,
+  "test_images_opened": false,
+  "action_label_source": "original IPN segment annotations; sampling and inspection metadata only; not frame-level click state",
+  "keypoint_source": "MediaPipe 0.10.35 IMAGE pseudo labels; (x,y,in_frame) not measured depth or manual occlusion truth",
+  "hand_annotation_format": "YOLO class=0 hand, bbox xywh, 21*(x,y,visibility); 68 values per hand",
+  "teacher_cache_sha256": "7409fe071c45784f534f3857f4bc72bce79f529fc27268f8cfeb9b302f43d64c",
+  "manifest_sha256": "26ad0d0533bf374e46901a222f3587197edd58ec43ecf834a03611064df3c606",
+  "export_code_sha256": "173b968fe5afc81971baa31f25c38d035fde2a0855f202a67da0bc6d1f659083",
+  "model_training_started": false,
+  "public_replay_included": false,
+  "coordinate_quality_is_not_action_accuracy": true
+}

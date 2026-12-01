@@ -1,0 +1,30 @@
+{
+  "status": "complete",
+  "archives": [
+    {
+      "archive": "frames01.tgz",
+      "sha256": "05e93811211ef7c39464b40b3f5ec8ece88fd651eed3af9e8bef04f12a6bc855",
+      "matched": 18991
+    },
+    {
+      "archive": "frames02.tgz",
+      "sha256": "c7611c3f4edb82d52b85a7affd05ff9347c0f9c262425daf4a3d62b68b3532e6",
+      "matched": 14907
+    },
+    {
+      "archive": "frames03.tgz",
+      "sha256": "b9bd1c3fdb28add719aba84b9b9a04c6c27120ee1e1f5ec6efb8c87e2c522efe",
+      "matched": 23260
+    },
+    {
+      "archive": "frames04.tgz",
+      "sha256": "d6c48613b5f53a99b40ff0f3096f72a847cca74174d07b93e577ca9d6717db0a",
+      "matched": 31848
+    },
+    {
+      "archive": "frames05.tgz",
+      "sha256": "b98d394ba801d3478751c68c3c88cceb19bd96baded6e26d85ca33dd7e07a9a1",
+      "matched": 32809
+    }
+  ]
+}

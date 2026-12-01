@@ -1,0 +1,11 @@
+test_export_checks_cache_and_creates_complete_browsable_yolo_pairs (test_pose_expansion.PoseExpansionTests.test_export_checks_cache_and_creates_complete_browsable_yolo_pairs) ... ok
+test_offline_gallery_has_valid_javascript_and_escaped_hash_filenames (test_pose_expansion.PoseExpansionTests.test_offline_gallery_has_valid_javascript_and_escaped_hash_filenames) ... ok
+{"stage": "planned", "requested_frames": 18, "prediction_origins": {"reused": 2, "new": 16}, "training_clips": 2}
+test_plan_retains_inner_group_split_without_reading_heldout_images (test_pose_expansion.PoseExpansionTests.test_plan_retains_inner_group_split_without_reading_heldout_images) ... ok
+test_sampling_excludes_outer_heldout_keeps_original_frames_and_click_density (test_pose_expansion.PoseExpansionTests.test_sampling_excludes_outer_heldout_keeps_original_frames_and_click_density) ... ok
+test_yolo_labels_use_visibility_instead_of_depth_and_reject_invalid_geometry (test_pose_expansion.PoseExpansionTests.test_yolo_labels_use_visibility_instead_of_depth_and_reject_invalid_geometry) ... ok
+
+----------------------------------------------------------------------
+Ran 5 tests in 0.503s
+
+OK
