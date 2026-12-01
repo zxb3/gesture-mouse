@@ -4,6 +4,8 @@
 
 代码仓库：https://github.com/zxb3/gesture-mouse
 
+FreiHAND 独立关节监督试验正在进行，协议和观察入口见 [FreiHAND 试验说明](FREIHAND_README.md)。该试验保留相同 IPN 动作验证集和 TCN 配置；训练完成前不把数据下载或作业提交当作准确率提升。
+
 不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
 
 2026-12-01 新增真实鼠标动作的数据流程：[采集工具下载](downloads/gesture_mouse_capture.zip?raw=true) · [前置摄像头采集与复核](MOUSE_CAPTURE_QUICKSTART.md) · [伪标注、骨架微调与 TCN 训练](MOUSE_DATA_README.md)。按单指左键／双指右键采集，MediaPipe 仅辅助标注，学生模型输入使用自己的 YOLO 预测；当前待目标电脑采集，尚无这批新数据的准确率结果。

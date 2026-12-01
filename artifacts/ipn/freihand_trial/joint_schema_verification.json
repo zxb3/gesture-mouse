@@ -1,0 +1,30 @@
+{
+  "status": "checked",
+  "source": "https://raw.githubusercontent.com/open-mmlab/mmpose/main/configs/_base_/datasets/freihand2d.py",
+  "source_sha256": "458340f5a28fb6145fc0b4771430b608cd96e5c2227dbca89680f834ac18f6b2",
+  "keypoint_order": {
+    "0": "wrist",
+    "1": "thumb1",
+    "2": "thumb2",
+    "3": "thumb3",
+    "4": "thumb4",
+    "5": "forefinger1",
+    "6": "forefinger2",
+    "7": "forefinger3",
+    "8": "forefinger4",
+    "9": "middle_finger1",
+    "10": "middle_finger2",
+    "11": "middle_finger3",
+    "12": "middle_finger4",
+    "13": "ring_finger1",
+    "14": "ring_finger2",
+    "15": "ring_finger3",
+    "16": "ring_finger4",
+    "17": "pinky_finger1",
+    "18": "pinky_finger2",
+    "19": "pinky_finger3",
+    "20": "pinky_finger4"
+  },
+  "compatible_with_existing_feature_finger_indices": true,
+  "projection_reference": "https://github.com/lmb-freiburg/freihand/blob/master/utils/fh_utils.py"
+}

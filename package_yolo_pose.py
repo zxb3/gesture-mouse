@@ -48,6 +48,14 @@ def main(args):
             ("pose_train_groups", "pose_val_groups", "outer_action_val_groups", "ipn_pose_counts",
              "public_replay_images", "outer_action_validation_used_for_pose_training_or_selection")}
         card["pose_dataset"] += "; domain adaptation uses IPN original TRAIN-only frozen pseudo labels and public replay"
+    freihand_audit = results / "data/freihand_pose/dataset_audit.json"
+    if freihand_audit.exists():
+        independent = json.loads(freihand_audit.read_text())
+        card["freihand_supervision"] = {key: independent[key] for key in
+            ("freihand_counts", "public_train_replay", "sampling", "validation_scope",
+             "person_disjoint_claimed", "all_background_versions_grouped", "samples_sha256")}
+        card["pose_dataset"] += "; FreiHAND official multiview annotations, research/noncommercial terms; https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+        card["limitations"].append("Bounded FreiHAND pilot: one version per selected base sample; official evaluation subset used for pose validation")
     (output / "model_card.json").write_text(json.dumps(card, indent=2) + "\n", newline="\n")
     print(json.dumps({"export": str(output), "pose_sha256": card["pose_sha256"], "classifier_sha256": card["classifier_sha256"]}))
 

@@ -16,6 +16,8 @@ __pycache__/
 !/models/yolo_pose_experimental/pose.pt
 !/models/yolo_pose_domain/classifier.pt
 !/models/yolo_pose_domain/pose.pt
+!/models/yolo_pose_freihand/classifier.pt
+!/models/yolo_pose_freihand/pose.pt
 *.onnx
 Ultralytics/
 diagnostics*.json
@@ -28,3 +30,4 @@ tmp/
 # Live observer state changes during long training; Git stores a dated snapshot.
 /artifacts/ipn/yolo_pose_trial/status.json
 /artifacts/ipn/pose_domain_trial/status.json
+/artifacts/ipn/freihand_trial/status.json
