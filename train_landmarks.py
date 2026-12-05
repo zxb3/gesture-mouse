@@ -18,7 +18,7 @@ from train_rgb import atomic_save, evaluate, loader, random_state, restore_rando
 
 
 class LandmarkClips(Dataset):
-    def __init__(self, manifest, cache, split, augment=False, expected_pipeline=None):
+    def __init__(self, manifest, cache, split, augment=False, expected_pipeline=None, ablation=None):
         self.rows = [row for row in read_manifest(manifest) if row["split"] == split]
         if not self.rows:
             raise ValueError("No clips for requested partition")
@@ -26,6 +26,19 @@ class LandmarkClips(Dataset):
         features = data["features"]
         self.clips = np.stack([features[[lookup[(row["video"], index)] for index in row["frame_indices"]]]
                                for row in self.rows])
+        if ablation == "no-angles":
+            # Preserve tensor shape, masks, and all raw joint coordinates.
+            self.clips[..., 63:68] = 0
+        elif ablation == "shuffled-interior":
+            if self.clips.shape[1] < 4:
+                raise ValueError("Interior shuffling requires at least four frames")
+            for row, clip in zip(self.rows, self.clips):
+                rng = np.random.default_rng([42, row["segment_id"]])
+                order = rng.permutation(len(clip) - 2)
+                if np.array_equal(order, np.arange(len(order))):
+                    order = np.roll(order, 1)
+                # The same clip has a reproducible permutation across all model seeds and epochs.
+                clip[1:-1] = clip[1:-1][order]
         self.augment = augment
         self.pipeline_sha = self.metadata["pipeline_sha256"]
 
@@ -44,8 +57,9 @@ class LandmarkClips(Dataset):
 def train(args):
     torch.set_num_threads(4)
     random.seed(args.seed);np.random.seed(args.seed);torch.manual_seed(args.seed)
-    training = LandmarkClips(args.manifest, args.cache, "train", augment=True)
-    validation = LandmarkClips(args.manifest, args.cache, "val")
+    ablation = getattr(args, "ablation", None)
+    training = LandmarkClips(args.manifest, args.cache, "train", augment=True, ablation=ablation)
+    validation = LandmarkClips(args.manifest, args.cache, "val", ablation=ablation)
     model = LandmarkGestureNet(args.variant).to(args.device)
     counts = Counter(row["label_id"] for row in training.rows)
     if set(counts) != set(range(14)):
@@ -64,6 +78,8 @@ def train(args):
               "optimizer": "AdamW", "learning_rate": .001, "weight_decay": .0005,
               "augmentation": "clip-consistent mirror; swap G05/G06; preserve click identity",
               "device": args.device, "torch": str(torch.__version__), "test_opened": False}
+    if ablation is not None:
+        config["input_ablation"] = ablation
     history, best_checkpoint, best_validation, first_epoch, elapsed_offset = [], None, None, 1, 0.
     if args.resume:
         saved = torch.load(args.output / "last.pt", map_location="cpu", weights_only=True)
@@ -118,7 +134,7 @@ def train(args):
     fit = {"selected_epoch": best_checkpoint["epoch"], "checkpoint_sha256": sha256(args.output / "best.pt"),
            "test_opened": False, "scores": {}}
     for split in ("train", "val"):
-        data = LandmarkClips(args.manifest, args.cache, split, expected_pipeline=training.pipeline_sha)
+        data = LandmarkClips(args.manifest, args.cache, split, expected_pipeline=training.pipeline_sha, ablation=ablation)
         fit["scores"][split] = evaluate(model, loader(data, args), args.device)
     (args.output / "fit.json").write_text(json.dumps(fit, indent=2) + "\n")
 
@@ -129,6 +145,8 @@ if __name__ == "__main__":
     parser.add_argument("--cache", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)
     parser.add_argument("--variant", choices=("mean", "temporal"), default="temporal")
+    parser.add_argument("--ablation", choices=("no-angles", "shuffled-interior"),
+                        help="Validation experiment that masks angle features or permutes interior frames")
     parser.add_argument("--epochs", type=int, default=50)
     parser.add_argument("--batch", type=int, default=16)
     parser.add_argument("--workers", type=int, default=0)

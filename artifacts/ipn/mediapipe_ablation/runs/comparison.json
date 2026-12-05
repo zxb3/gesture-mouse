@@ -1,0 +1,229 @@
+{
+  "status": "complete",
+  "scope": "725 isolated IPN validation clips; validation-selected checkpoint per run",
+  "train_clips": 3314,
+  "validation_clips": 725,
+  "test_opened": false,
+  "configuration": {
+    "variant": "temporal",
+    "epochs": 50,
+    "batch": 16,
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "pipeline_sha256": "37e422ac8939127534b64e89a8f3f1eb85d35da9264c730de010532ad8f82aed",
+    "landmark_data_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90",
+    "labels": [
+      "D0X",
+      "B0A",
+      "B0B",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11"
+    ],
+    "meanings": [
+      "non_gesture",
+      "point_one",
+      "point_two",
+      "left_click",
+      "right_click",
+      "throw_up",
+      "throw_down",
+      "throw_left",
+      "throw_right",
+      "open_twice",
+      "left_double_click",
+      "right_double_click",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "clip_length": 16,
+    "hands": 2,
+    "features_per_hand": 72,
+    "parameters": 176910,
+    "classifier_initialization": "random; no pretrained gesture classifier",
+    "landmark_estimator": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "mediapipe": "0.10.35",
+      "running_mode": "IMAGE; independent sampled frames; no tracking state",
+      "num_hands": 2,
+      "confidence": 0.5,
+      "feature_dimensions": 72,
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+      "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+      "hand_selection": "all predicted hands, up to two; independent of action labels",
+      "missing": "zero features and observed mask=0; keep all clips"
+    },
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "augmentation": "clip-consistent mirror; swap G05/G06; preserve click identity",
+    "device": "cuda:0",
+    "torch": "2.11.0+cu130",
+    "test_opened": false
+  },
+  "variants": {
+    "full": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "best_epoch": 20,
+          "accuracy": 0.8096551724137931,
+          "macro_f1": 0.7283593077924192,
+          "checkpoint_sha256": "47b3d8d688c6492474ab0f59b30495d6297610391d6cbac99014ff612dbf5f9d",
+          "G01": 0.5937499999999999,
+          "G02": 0.5479452054794521
+        },
+        {
+          "seed": 43,
+          "best_epoch": 36,
+          "accuracy": 0.8082758620689655,
+          "macro_f1": 0.7269288805908968,
+          "checkpoint_sha256": "f01a6be1beb12ae18e1f9f3a2c21babc00ca42aff5edf967a02943f7ba5bc892",
+          "G01": 0.5797101449275363,
+          "G02": 0.5555555555555556
+        },
+        {
+          "seed": 44,
+          "best_epoch": 34,
+          "accuracy": 0.7972413793103448,
+          "macro_f1": 0.7132314166894604,
+          "checkpoint_sha256": "6679a46b0c7c6b48667cb377a7e61bd9893d8557ac2b0ef93bbf0a592ade90f2",
+          "G01": 0.5079365079365079,
+          "G02": 0.5915492957746479
+        }
+      ],
+      "metrics": {
+        "accuracy": {
+          "mean": 0.8050574712643678,
+          "sample_std": 0.006803976361815555
+        },
+        "macro_f1": {
+          "mean": 0.7228398683575922,
+          "sample_std": 0.008351843394654316
+        },
+        "G01": {
+          "mean": 0.5604655509546813,
+          "sample_std": 0.046029932141138145
+        },
+        "G02": {
+          "mean": 0.5650166856032185,
+          "sample_std": 0.02329085462047258
+        }
+      }
+    },
+    "no-angles": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "best_epoch": 18,
+          "accuracy": 0.8179310344827586,
+          "macro_f1": 0.7346066312671884,
+          "checkpoint_sha256": "4297a5b1f603497ca280cb451b3f26715dd04ac11b713553411aa5268801cfe4",
+          "G01": 0.4827586206896552,
+          "G02": 0.7076923076923075
+        },
+        {
+          "seed": 43,
+          "best_epoch": 20,
+          "accuracy": 0.8206896551724138,
+          "macro_f1": 0.7351261117651103,
+          "checkpoint_sha256": "303522bc237115e217e6f10b2ea8d6956ba0ee2da9c8298ed5e2c5eb3bcf8a5f",
+          "G01": 0.39999999999999997,
+          "G02": 0.6153846153846154
+        },
+        {
+          "seed": 44,
+          "best_epoch": 24,
+          "accuracy": 0.8179310344827586,
+          "macro_f1": 0.7522657598448842,
+          "checkpoint_sha256": "202d55a3920586f4e780d36c5a53f9039f6966bf9c8dd31dad6c7aa486102849",
+          "G01": 0.6315789473684211,
+          "G02": 0.7058823529411764
+        }
+      ],
+      "metrics": {
+        "accuracy": {
+          "mean": 0.8188505747126437,
+          "sample_std": 0.0015926903977644751
+        },
+        "macro_f1": {
+          "mean": 0.7406661676257277,
+          "sample_std": 0.010048898931473451
+        },
+        "G01": {
+          "mean": 0.5047791893526921,
+          "sample_std": 0.11734939837617037
+        },
+        "G02": {
+          "mean": 0.6763197586726998,
+          "sample_std": 0.052779141236901674
+        }
+      }
+    },
+    "shuffled-interior": {
+      "by_seed": [
+        {
+          "seed": 42,
+          "best_epoch": 29,
+          "accuracy": 0.7737931034482759,
+          "macro_f1": 0.6647236000439051,
+          "checkpoint_sha256": "60331d29b9aed60082f17a3fc9485cdd550f6c0f332a6c4d74b07c27ef42734b",
+          "G01": 0.3793103448275862,
+          "G02": 0.5
+        },
+        {
+          "seed": 43,
+          "best_epoch": 20,
+          "accuracy": 0.766896551724138,
+          "macro_f1": 0.6442678833510815,
+          "checkpoint_sha256": "be9af67ea4bd116484ecd7d985e72cbcb62eb60317d40a81f9c6d30948b41ac3",
+          "G01": 0.32558139534883723,
+          "G02": 0.5666666666666667
+        },
+        {
+          "seed": 44,
+          "best_epoch": 13,
+          "accuracy": 0.7724137931034483,
+          "macro_f1": 0.6655401685849835,
+          "checkpoint_sha256": "8175db268eca44a7deab952fd28d0b9233421fc8aa3836787fc8806bd81497b7",
+          "G01": 0.4666666666666667,
+          "G02": 0.5151515151515151
+        }
+      ],
+      "metrics": {
+        "accuracy": {
+          "mean": 0.7710344827586207,
+          "sample_std": 0.0036493121531925377
+        },
+        "macro_f1": {
+          "mean": 0.6581772173266567,
+          "sample_std": 0.012052753825522088
+        },
+        "G01": {
+          "mean": 0.3905194689476967,
+          "sample_std": 0.07120742091496798
+        },
+        "G02": {
+          "mean": 0.5272727272727272,
+          "sample_std": 0.034947159377790284
+        }
+      }
+    }
+  },
+  "release_checkpoint": "full_42",
+  "release_seed_policy": "seed 42 fixed before training",
+  "ablation_protocol": {
+    "no-angles": "zero columns 63:68 in train and val; all joint coordinates preserved",
+    "shuffled-interior": "fixed label-independent permutation of frames 1..14 (zero-based) per clip; first and last retained; train and val"
+  },
+  "live_camera_accuracy": "not_measured"
+}

@@ -12,6 +12,7 @@ __pycache__/
 !/best_416.pt
 !/models/rgb_experimental/classifier.pt
 !/models/landmark_experimental/classifier.pt
+!/models/landmark_mediapipe/classifier.pt
 !/models/yolo_pose_experimental/classifier.pt
 !/models/yolo_pose_experimental/pose.pt
 !/models/yolo_pose_domain/classifier.pt

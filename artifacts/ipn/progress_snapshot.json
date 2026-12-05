@@ -439,5 +439,18 @@
     "recommended_model": "models/yolo_pose_domain",
     "experimental_model": "models/yolo_pose_freihand",
     "live_mouse_ready": false
+  },
+  "mediapipe_ablation": {
+    "date": "2026-12-05",
+    "status": "complete_and_verified",
+    "job_id": "246110",
+    "classifier_runs": 9,
+    "epochs_per_run": 50,
+    "validation_clips": 725,
+    "artifact": "artifacts/ipn/mediapipe_ablation",
+    "preview_model": "models/landmark_mediapipe",
+    "preview_entry": "demo_landmarks.py --weights models/landmark_mediapipe/classifier.pt",
+    "ipn_test_opened": false,
+    "live_mouse_ready": false
   }
 }
