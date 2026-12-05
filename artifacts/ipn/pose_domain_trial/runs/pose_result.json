@@ -1,0 +1,12 @@
+{
+  "stage": "IPN training-domain pose adaptation",
+  "epochs": 15,
+  "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+  "checkpoint_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+  "pose_map50": 0.45278123380752233,
+  "pose_map50_95": 0.1320545902147667,
+  "validation_scope": "inner split from original IPN TRAIN people; pseudo-label agreement",
+  "outer_action_validation_used_for_pose_training_or_selection": false,
+  "test_opened": false,
+  "new_model_ready_for_mouse": false
+}

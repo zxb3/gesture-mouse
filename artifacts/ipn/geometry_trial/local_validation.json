@@ -1,0 +1,56 @@
+{
+  "date": "2026-11-30",
+  "purpose": "software validation, not recognition or live camera accuracy",
+  "tests_passed": 55,
+  "failures": 0,
+  "errors": 0,
+  "preview": {
+    "source": "16 uniformly sampled training frames encoded as MJPEG video",
+    "source_video": "1CM1_4_R_#229",
+    "expected_label_not_scored": "G01",
+    "actual_detector_and_classifier": true,
+    "matching_crop_fingerprint_checked": true,
+    "window_ready_only_after_16_samples": true,
+    "system_input_sent": false,
+    "metrics": {
+      "frames": 16,
+      "predictions": 16,
+      "elapsed_seconds": 1.5442982000004122,
+      "pipeline_fps": 10.360693290969147,
+      "sample_ms": 100,
+      "device": "cpu",
+      "variant": "temporal",
+      "input_view": "hand_crop",
+      "geometry": false,
+      "input_pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+      "system_input_sent": false,
+      "live_interaction_accuracy": "not_measured"
+    }
+  },
+  "source_sha256": {
+    "demo_rgb.py": "003e719f32c507e56070529dfc27ef7bfb80e7caa048b134b57df2cea48a1e4a",
+    "preview_crop_rgb.py": "05b2e14c6a1d96fec0afc22f9375f1cee7bbd20ac58eab5edd55887298a43c00",
+    "tests/test_rgb_preview.py": "f81b1df54d51331983c53d6913b298889cfa69163faa64c2f780964cb41268d6",
+    "rgb_model.py": "c6c02cd7971b99bbc74fa31a71d11cf828736788777af7e14c5cdab055e2cd98",
+    "train_rgb.py": "ed908dcd0215513625e5ab89b960e2078efd5f64de4b6e4580a6074ed4d40f57"
+  },
+  "geometry_preview": {
+    "checkpoint_sha256": "f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7",
+    "source": "same 16 sampled training frames, no accuracy measurement",
+    "window_ready_only_after_16_samples": true,
+    "metrics": {
+      "frames": 16,
+      "predictions": 16,
+      "elapsed_seconds": 1.3258235999983299,
+      "pipeline_fps": 12.067970429867257,
+      "sample_ms": 100,
+      "device": "cpu",
+      "variant": "temporal",
+      "input_view": "hand_crop",
+      "geometry": true,
+      "input_pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+      "system_input_sent": false,
+      "live_interaction_accuracy": "not_measured"
+    }
+  }
+}

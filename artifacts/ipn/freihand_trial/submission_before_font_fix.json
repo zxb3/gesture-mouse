@@ -1,0 +1,9 @@
+{
+  "status": "submitted",
+  "job_id": "230994",
+  "remote_root": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_freihand_20261201",
+  "data_counts": {
+    "train": 8192,
+    "val": 1024
+  }
+}

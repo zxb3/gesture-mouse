@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "official_freihand_val_images": 1024,
+  "original_public_train_images_checked": 18188,
+  "exact_jpeg_duplicates": [],
+  "scope": "SHA-256 exact files only; no near-duplicate/person overlap claim",
+  "training_protocol_changed": false
+}

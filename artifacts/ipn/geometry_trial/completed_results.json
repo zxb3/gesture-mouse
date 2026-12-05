@@ -1,0 +1,72 @@
+{
+  "archive": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_rgb_geometry_20261130/geometry_results.tar.gz",
+  "sha256": "b3dcbfc9ef1a5c6d9d18afe1a8d5103d96ed8febc3a1568ecc2e9fa185a7c33a",
+  "bytes": 1212552,
+  "comparison": {
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_this_trial": false,
+    "new_model_ready_for_mouse": false,
+    "matched_settings": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "input_pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+      "labels": [
+        "D0X",
+        "B0A",
+        "B0B",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11"
+      ],
+      "imgsz": 160,
+      "seed": 42,
+      "batch": 16,
+      "epochs": 50,
+      "clip_length": 16,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0005
+    },
+    "extra_parameters": 512,
+    "evidence": [
+      {
+        "name": "crop_only",
+        "checkpoint_sha256": "26fc4937371972db9591c5e7455055d7871b1f1c5077eed67b56bae9bb5c05f7",
+        "selected_epoch": 37,
+        "parameters": 317342,
+        "validation_accuracy": 0.4731034482758621,
+        "validation_macro_f1": 0.39251988803448773,
+        "click_f1": {
+          "G01": 0.12244897959183672,
+          "G02": 0.2264150943396226
+        }
+      },
+      {
+        "name": "crop_and_geometry",
+        "checkpoint_sha256": "f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7",
+        "selected_epoch": 35,
+        "parameters": 317854,
+        "validation_accuracy": 0.5158620689655172,
+        "validation_macro_f1": 0.44022785079960736,
+        "click_f1": {
+          "G01": 0.22222222222222224,
+          "G02": 0.17391304347826086
+        }
+      }
+    ],
+    "validation_macro_f1_delta": 0.04770796276511963,
+    "click_f1_delta": {
+      "G01": 0.09977324263038552,
+      "G02": -0.052502050861361726
+    }
+  },
+  "status": "completed_and_verified",
+  "new_model_ready_for_mouse": false
+}

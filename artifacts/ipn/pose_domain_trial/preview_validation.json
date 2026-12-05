@@ -1,0 +1,23 @@
+{
+  "purpose": "software replay, not live camera accuracy",
+  "source": "16 sampled training frames encoded as video",
+  "tests_passed": 74,
+  "mediapipe_installed": false,
+  "metrics": {
+    "frames": 16,
+    "predictions": 16,
+    "elapsed_seconds": 1.5023297000007005,
+    "pipeline_fps": 10.650125601585684,
+    "variant": "temporal",
+    "classifier_device": "cpu",
+    "landmark_device": "cpu",
+    "sample_ms": 100,
+    "system_input_sent": false,
+    "live_interaction_accuracy": "not_measured",
+    "mediapipe_imported": false,
+    "deployment_requires_mediapipe": false
+  },
+  "pose_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+  "classifier_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+  "window_ready_only_after_16_samples": true
+}

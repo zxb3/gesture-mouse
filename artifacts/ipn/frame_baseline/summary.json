@@ -1,0 +1,12 @@
+{
+  "status": "completed_baseline_not_deployed",
+  "epochs": 50,
+  "selected_epoch": 44,
+  "validation_accuracy": 0.12689655172413794,
+  "validation_macro_f1": 0.06753577312902666,
+  "elapsed_training_seconds": 853.3996976999988,
+  "test_evaluated": false,
+  "left_click_validation_f1": 0.0,
+  "right_click_validation_f1": 0.07407407407407408,
+  "limitations": "Last-frame baseline for 14 whole-action classes; not per-frame button-state accuracy. Insufficient for mouse control."
+}

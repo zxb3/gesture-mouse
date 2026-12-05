@@ -1,0 +1,13 @@
+{
+  "python": "3.10.20 (main, Mar 11 2026, 17:46:40) [GCC 14.3.0]",
+  "platform": "Linux-6.8.0-53-generic-x86_64-with-glibc2.39",
+  "packages": {
+    "torch": "2.11.0",
+    "numpy": "2.2.6",
+    "opencv-python": "5.0.0.93"
+  },
+  "purpose": "RGB training environment metadata; version inspection only",
+  "job_id": "220943",
+  "device": "cuda:0",
+  "gpu_partition": "P107-RTX5090"
+}

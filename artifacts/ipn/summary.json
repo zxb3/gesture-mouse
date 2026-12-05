@@ -1,0 +1,129 @@
+{
+  "dataset": "Original IPN Hand",
+  "license": "CC-BY-4.0",
+  "timeline": "original_distributed_320x240_frames_1_based_inclusive",
+  "task": "isolated RGB action classification, NOT per-frame button-down labels",
+  "seed": 42,
+  "clip_length": 16,
+  "labels": [
+    "D0X",
+    "B0A",
+    "B0B",
+    "G01",
+    "G02",
+    "G03",
+    "G04",
+    "G05",
+    "G06",
+    "G07",
+    "G08",
+    "G09",
+    "G10",
+    "G11"
+  ],
+  "meanings": [
+    "non_gesture",
+    "point_one",
+    "point_two",
+    "left_click",
+    "right_click",
+    "throw_up",
+    "throw_down",
+    "throw_left",
+    "throw_right",
+    "open_twice",
+    "left_double_click",
+    "right_double_click",
+    "zoom_in",
+    "zoom_out"
+  ],
+  "inputs": {
+    "data\\ipn_audit\\original_Annot_List.txt": "40298deb8151fe6d4223cb31ffde040d73a729b6ed5c63f12e71fd9d3f753bb5",
+    "data\\ipn_audit\\original_metadata.csv": "aa32627e9066e6345e27969d605338be6bc45b0a2bb12b9f45e021d5416c8885"
+  },
+  "videos": 200,
+  "segments": 5649,
+  "metadata_frames": 800505,
+  "actual_jpeg_frames": 800491,
+  "source_annotated_frames": 800491,
+  "source_unannotated_frames": 14,
+  "jpeg_inventory_verified": true,
+  "tail_corrections": [],
+  "annotated_frames": 800491,
+  "unannotated_intervals": [],
+  "unannotated_frames": 0,
+  "split_counts": {
+    "train": {
+      "videos": 120,
+      "groups": 30,
+      "segments": 3314,
+      "classes": {
+        "D0X": 787,
+        "G11": 120,
+        "B0B": 602,
+        "G04": 121,
+        "G05": 120,
+        "G03": 120,
+        "B0A": 604,
+        "G02": 120,
+        "G08": 120,
+        "G06": 120,
+        "G10": 120,
+        "G09": 120,
+        "G07": 120,
+        "G01": 120
+      }
+    },
+    "val": {
+      "videos": 28,
+      "groups": 7,
+      "segments": 725,
+      "classes": {
+        "D0X": 135,
+        "G02": 28,
+        "B0B": 141,
+        "G08": 28,
+        "G09": 28,
+        "B0A": 141,
+        "G11": 28,
+        "G04": 28,
+        "G03": 28,
+        "G10": 28,
+        "G07": 28,
+        "G01": 28,
+        "G06": 28,
+        "G05": 28
+      }
+    },
+    "test": {
+      "videos": 52,
+      "groups": 13,
+      "segments": 1610,
+      "classes": {
+        "D0X": 509,
+        "G10": 52,
+        "B0A": 265,
+        "G07": 52,
+        "G11": 52,
+        "B0B": 264,
+        "G06": 52,
+        "G04": 52,
+        "G03": 52,
+        "G09": 52,
+        "G02": 52,
+        "G08": 52,
+        "G01": 52,
+        "G05": 52
+      }
+    }
+  },
+  "grouping": "scene prefix + local participant token from video ID; 50 groups of four videos in this release",
+  "group_disjoint": true,
+  "rgb_frames_verified": true,
+  "sampled_unique_frames": 90211,
+  "limitations": [
+    "Do not mix IPN HandS resampled frames with these indices.",
+    "A click segment contains extended, bent and transition frames.",
+    "Isolated action accuracy does not establish live click/drag performance."
+  ]
+}

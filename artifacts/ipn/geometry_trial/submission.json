@@ -1,0 +1,33 @@
+{
+  "job_id": "220943",
+  "remote_root": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_rgb_geometry_20261130",
+  "plan": {
+    "experiment": "crop temporal plus box geometry",
+    "date": "2026-11-30",
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_trial": false,
+    "epochs": 50,
+    "imgsz": 160,
+    "batch": 16,
+    "seed": 42,
+    "baseline": "gesture_mouse_rgb_crop_v2_20261129/runs/crop_temporal_seed42",
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "input_pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+    "geometry": "current crop-box centered cx/cy, log scale, observed mask; missing all zero",
+    "initialization": "same random RGB weights and RNG sequence; geometry projection initially zero",
+    "extra_parameters": 512,
+    "local_tests_passed": 51,
+    "source_sha256": {
+      "rgb_model.py": "c6c02cd7971b99bbc74fa31a71d11cf828736788777af7e14c5cdab055e2cd98",
+      "train_rgb.py": "ed908dcd0215513625e5ab89b960e2078efd5f64de4b6e4580a6074ed4d40f57",
+      "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+      "crop_rgb.py": "ce5c46997dfd627e00a9f370bcb655ee7d02c22eb42685c78e03ae1a1c3fc868",
+      "diagnose_rgb_fit.py": "79af261c33f6216288e82688a1ca7f104f9f99cf887cebb178125ca7f15c89ed",
+      "summarize_geometry_trial.py": "6e49f1fc04c378e9fc7478eb5e85950a2357d1ffbca1f4a8cfb18fb67b08f363",
+      "geometry_rgb.slurm": "2d0991a3b7c54388d6a05bb05f4a1d9d2d726bee564eb7fe3ff6850a6f2d2cbd",
+      "tests/test_geometry_rgb.py": "5ac110d27952f9496efee1a6969d97942dcb0bc7bab12d42d756b4249876f55d"
+    },
+    "code_archive_sha256": "b07bb923334bcdb1219c497404a9859ab4f1e94811fe598259f22ac83ce6ea5b"
+  },
+  "status": "submitted"
+}

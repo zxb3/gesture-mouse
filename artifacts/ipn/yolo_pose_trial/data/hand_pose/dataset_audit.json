@@ -1,0 +1,3086 @@
+{
+  "source": "https://github.com/ultralytics/assets/releases/download/v0.0.0/hand-keypoints.zip",
+  "archive_sha256": "8f383934dd6f63b04795f2b055151ba10552709c45adf043d47eea05d9cbf99f",
+  "archive_bytes": 386896293,
+  "annotation_origin": "MediaPipe predictions, not manually verified joint ground truth",
+  "license": "CC-BY-NC-SA-4.0, per official dataset documentation",
+  "raw_counts": {
+    "train": 18776,
+    "val": 7992
+  },
+  "clean_counts": {
+    "train": 18188,
+    "val": 7790
+  },
+  "split_protocol": "official image split, exact-image hash dedup; no subject-disjoint claim",
+  "duplicate_groups": [
+    {
+      "sha256": "038628896a74f8dca719aeb001ce11b3623f474641b7ec58142700fc3d87b59d",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "0792570fa6ae96489fcb0f2fcbd4840c1ed28c2db672b50ce47075fc794fbff1",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "0866eca4a0ad8f14862431df51f0cdfff12651d481d5fab788e5f32c8e31a4c8",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "144a9caddbe6600ccd093dbd48d3be6bb141202c354035b2581e2a4593c5dd16",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "1964d4f1804ca11722b1459581c974691eab9602f47af9969baba1ea544e22e0",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "1b26b83883fb5d43506a45f936d67197f3c0722ccad00f3ee00ef77982bc4c30",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "1ef48ecfc6e6902e45986aa0ff5a54cd039e8cf17e481861b7c3dc4bbaa34a70",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "213e19e9f2ecc7e0ed2ee073be30ba98e1d3d62a8e982d63eae16e1018a8cd17",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "34848424848c43384840ce3f20a83f0e01e464f2da12a7eb084f29cc468e37c0",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "4908759ac07ed90e5cf1740f9c8fa98b3b8b417187271ad06f2aee7091bdaae2",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "497b3efe298dbf8cb151f5275b99b84cac9ecd5bee64b3a5dd69f8004331690b",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "578e948e5aaa0ee774d63db0adb50d0103cc45dd9ba69f504eedfaaf78127931",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "6cb4628995063b87bd93f1d52e67432eeaf9d0d98d1513c9b4d20ea0ccb40877",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "6ee9bc3947a1c3c50c17d1ce654bfb29ae212cca043a4375c882bbaaab5d9084",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "72b23f42cea163ca9aa132159b2ee7086f0cd70a3eeb69bbadeae33c13093836",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "77e10762e4d0e3d7443a01771ae6ed42ff423a3f51a1c5258e39248434d6a5d2",
+      "copies": 4,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "7d6b8d748c5b7f0a7faa5bbf2940376526990f114c5a131becf46176049f7d37",
+      "copies": 3,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "84902edcb0001195c734c307b492eaa4f521b35e67a9849d61fc3a8bff3db93e",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "88f95e65ac25d68181dc23dca9b0f08fb54c10a6bb5cc0c831edd5dc676f7bb6",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "8b9712c9d8198fdb5cde54d853052de0c4bbd25321aea6326d725d44b7446d7f",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "8bc887329c2260654fa387d2d22c0a5c58ce843fef7b8b7191438da748d0f3f0",
+      "copies": 5,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "941be4cd8a6f9b39a6ecc90fd29ccbff97c6b24ddcd225bdaac2fec8911b1c34",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "944e90ecf7265f43016b2f86f0b905215edbab3958aa6bb66ba9079ff4673312",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "9a360e31f86508d0d2c9776e7dffd00ca6f979107047e33c57d0091f88e0df6f",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "9ac52cb6b94bd5079ac6d68db073fd8ce88469b0d876368cffeeea8edb0292bb",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "9cc96914b8b50020580907bc3f72663c1a28d454bb4df53fe8bd78ef4e286ebd",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "9d0ddf58c032528a62f74e46881c6c8c1f3a7d9208d820e69df4a16ee6e5c0f4",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "a0755feaefcf2046bb3069cbe709cc074bfbd3c7f8ca4c8ce605007d9d3eb736",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "a6217b033a374ea473f01d60da9247d90c82e1040ab9da41429673a143ac24fc",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "a76595b367ed79e25c6763d6a7798c647ed5e92279fae1fd2c557fb4158c6a55",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "a7f681d9308e087a7ec605a3d2b74802f3f18f5e2a8d88d39a31cbdf3a160187",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "a890418c172157bd045a220e2f9354805b7e2bf2ea0bfb12f1d8b591cc8a51c2",
+      "copies": 5,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "ab19f238d54d72e0269b4030aad20c9ae9b7a2e643fcafdb572712499409a466",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "ace86a10600ab2f494a07bfa8d9bdc5a6816064517acfbfbcec4b643ed2b9e0c",
+      "copies": 3,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "ae0e00229d60057d2182765c34483e11f433ece8eca27af151be2abd2ca2ff5b",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "b045f7e43af7b5f334ee6e4acd700809e4bd64832ec3208716c0b37afd99f67d",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "b491b63cde021bbd5226ccff9972f9add3f6b8fbacaa80911e5201d7fa530b57",
+      "copies": 4,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "c3a80856a7f287b7a5533b878d277c63b497eaea881278b3bbc469f88abc0e56",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "cc87b99a058f539432e58fed28e532541f839185f9e898386749a9d32e6090b8",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "ce01ec0a8aff579e85430c2ca835fc24b3e591352bb9e5495bb0d2d08212e912",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "d98e8a109d2a7a947613906c53c9ad5e2303aed37990d43f2fd7751f0080993f",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "dc4a281697c44eb5f028f4cbb2c6a3c0f33f2a94f5555ca3ef1455377a6e0e4b",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "e15f9eb09bd9ac790896dbe920f94d534f01815c72b28df4da37fa4d648a29c8",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "e43a228e6608b436d380f09e6834801cc96f0cfc5163b9a15c5536fb201be765",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "e89987f54a2c6ea0de2cc0998f5f780e8cdb67dd0ad6139e37c18070470c67ff",
+      "copies": 9,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "ea841f7216bdd0a3cc8e198bd10d94c6a6353ddebe5f8429a0f21db8f279f284",
+      "copies": 3,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "ee445302bd29fae1748debbc741fdb5b632d103c96876c2ab0f7e35f95129dac",
+      "copies": 3,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "ee505fffb7472ecdb50b23bb75db624c12675b574b57a56583108da19c0578a6",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "f3a84ebb064b4fac6eb7bdd3cb80aff53966a172c808861e0ab20bba23ce848b",
+      "copies": 2,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "f3fa72f7496d0a6df350a121feef4540893866a7f3dc11a4df1380a85ae1b864",
+      "copies": 2,
+      "chosen_split": "train"
+    },
+    {
+      "sha256": "f87f1c67733961f972a2c92f302e424dbae6d9f9602cd847dc33f1962de695ac",
+      "copies": 9,
+      "chosen_split": "val"
+    },
+    {
+      "sha256": "f932c4adf70da9b63579d81d36e87862facbe6a2b12630a84e08d8ffa0d895b9",
+      "copies": 4,
+      "chosen_split": "val"
+    }
+  ],
+  "conflicting_duplicate_groups": [],
+  "invalid": [
+    {
+      "image": "images/train/IMG_00001070.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00001796.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001800.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001801.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001886.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001887.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001888.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001994.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001998.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00001999.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002000.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002001.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002002.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002003.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002143.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002144.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002202.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002361.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00002451.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002454.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002545.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002744.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002745.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002746.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002747.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002749.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00002751.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00002752.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002754.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002760.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002761.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002991.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00002996.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003001.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003109.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003111.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003114.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003162.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003164.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003291.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00003294.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00003372.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003385.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003387.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003388.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003390.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003391.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003392.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003393.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003434.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003438.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00003439.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00003440.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00003442.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003444.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003491.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003492.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003592.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003593.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003653.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003654.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003737.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003738.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003739.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003852.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003853.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003854.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003855.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003856.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003857.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003859.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003861.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003862.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003863.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003864.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003923.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00003924.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004041.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004042.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004044.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004103.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004104.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004250.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004251.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004253.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004367.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004427.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004429.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004488.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004489.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004573.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004574.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004575.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004576.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004577.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004578.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004579.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004580.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004582.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004584.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004612.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00004613.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004704.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00004934.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005350.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005351.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005353.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005355.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005390.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005391.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005394.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00005628.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005720.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005903.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00005904.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006055.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006120.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006121.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006122.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006196.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006495.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006497.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006498.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006499.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006620.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006621.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00006650.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006652.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006750.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006751.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006752.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006753.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006754.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00006825.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007035.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007050.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007185.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007186.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007188.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007189.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007303.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007304.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007313.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007338.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007339.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007382.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007500.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007626.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007778.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007808.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007810.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007868.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007869.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007870.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007918.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007919.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00007920.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00008071.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008072.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008190.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008191.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008208.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008209.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008210.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008313.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008314.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008367.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008369.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008371.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008372.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008373.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008374.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008376.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008380.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008420.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008463.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008464.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008465.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008466.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008467.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008850.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008884.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008885.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00008886.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009187.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009188.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009189.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009394.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009646.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009667.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009670.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009785.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009786.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009787.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00009848.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00009849.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00009850.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00010179.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010180.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010205.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010206.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010207.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010209.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010210.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010623.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010626.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010627.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010628.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010833.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010834.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010835.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00010837.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011258.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011259.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011260.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011378.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011379.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011444.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00011445.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00011715.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011883.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011885.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011887.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011889.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011891.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011893.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011979.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00011980.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00012097.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00012098.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00012103.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00012104.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00012105.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013289.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013290.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013295.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013336.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013339.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013340.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013341.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013454.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013455.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00013505.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00013506.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00013508.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00013509.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00013510.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00013512.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00013514.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00014527.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014528.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014531.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014533.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014537.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014542.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014543.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014545.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014546.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00014548.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00015178.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00015930.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00016227.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016342.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016499.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016500.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016735.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016740.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016756.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016854.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016856.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016857.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016858.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00016860.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017302.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017303.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017304.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017305.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017307.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017308.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017309.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017310.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017370.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00017756.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018084.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00018085.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00018086.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00018509.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018539.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018540.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018647.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018648.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018649.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018651.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018653.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018654.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018655.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018657.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018658.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018740.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018741.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018742.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018744.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018942.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00018950.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00019282.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00019283.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00019284.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00019289.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00019466.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020013.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020014.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020223.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020314.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020611.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020612.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00020838.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00021091.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00021092.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00021093.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00021094.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00021303.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00021661.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022077.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022170.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022172.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022173.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022174.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022317.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022318.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022321.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00022322.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022323.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022324.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00022384.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022385.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022386.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00022387.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023745.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023747.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023750.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023751.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023752.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023754.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023755.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023756.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00023758.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024072.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024483.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024526.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024527.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024530.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00024531.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024558.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024569.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024648.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024671.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024672.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024673.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024716.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024718.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024723.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024724.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024734.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024735.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024736.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024737.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024820.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024835.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024836.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024845.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024914.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00024967.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025039.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025040.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025043.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025157.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025159.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025160.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025163.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025164.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025228.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025237.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025241.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025242.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025244.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025246.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025331.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025334.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025366.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025412.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025474.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025476.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025478.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025502.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025572.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025573.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025574.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025604.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025605.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025606.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025607.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025608.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025609.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025611.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025612.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025613.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025640.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025641.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025643.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025644.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025648.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025649.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025665.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025666.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025668.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025670.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025671.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00025672.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025761.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025772.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025825.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025856.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025857.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025858.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025958.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025959.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025960.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025961.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025963.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00025964.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026048.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026200.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00026217.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026218.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026253.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026505.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026772.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00026820.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026822.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026824.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026825.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026826.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00026827.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027074.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027076.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027077.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027078.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027079.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027346.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027347.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027348.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027702.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027706.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027707.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027708.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027709.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027710.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027711.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027712.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027713.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027714.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027715.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027716.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027717.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027718.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027974.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027975.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027977.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027978.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00027979.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027995.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00027996.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00033677.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034297.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034298.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034299.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034300.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034301.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034346.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00034347.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00034348.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00034416.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034417.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034418.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034419.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034422.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034469.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034526.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034528.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034529.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034829.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034947.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034948.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034949.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034950.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034951.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034952.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034960.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00034961.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035026.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035029.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035056.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035058.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035121.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035122.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00035124.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/train/IMG_00035126.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00035440.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/train/IMG_00035442.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00001798.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00001884.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00001885.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00001996.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00001997.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002004.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002142.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002145.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002452.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002743.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002748.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00002750.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002753.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00002759.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002990.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00002995.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003003.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003107.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003110.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003112.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003113.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003165.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003267.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003292.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00003293.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00003373.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003374.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003386.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003389.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003432.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003433.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003435.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003436.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00003437.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00003441.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00003493.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003594.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003851.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003858.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00003860.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004039.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004040.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004043.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004252.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004368.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004426.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004428.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004490.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004581.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004583.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00004937.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005124.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005349.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005352.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005354.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005361.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005362.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005364.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00005629.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006056.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006197.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006367.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006368.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006496.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006500.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006502.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006504.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006546.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006622.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00006623.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00006624.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00006649.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006651.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006755.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00006824.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00007187.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00007302.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00007809.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008070.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008073.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00008192.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008315.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008368.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008370.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008375.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008377.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008378.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00008379.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009392.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009641.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009648.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009668.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009669.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009783.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00009784.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010145.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010208.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010622.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010624.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010625.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010629.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010630.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010836.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00010839.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00011376.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00011443.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00012734.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00013507.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00013511.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00013513.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00014530.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00014544.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00015180.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00015227.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00015929.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00016736.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00016737.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00016738.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00016855.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00016859.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00017306.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00018650.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00018652.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00018940.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00019286.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00019288.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00019979.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00020313.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00020605.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00020610.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00021089.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00021090.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00021634.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00022171.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00022316.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00022319.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00022320.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00023069.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00023757.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00023759.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024545.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024568.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024667.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00024670.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024674.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024715.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024725.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024726.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024843.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00024915.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025165.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025227.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025240.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025243.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025367.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025405.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00025411.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00025492.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025493.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025501.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00025503.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025610.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00025669.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00025785.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025826.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00025962.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026254.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026255.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026506.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026507.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026508.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026821.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00026823.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00027075.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00027080.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00027704.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00027976.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00027994.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00034349.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00034421.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00034527.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00034962.jpg",
+      "reason": "Invalid normalized hand bounding box"
+    },
+    {
+      "image": "images/val/IMG_00035027.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035055.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035057.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035059.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035123.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035125.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035439.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    },
+    {
+      "image": "images/val/IMG_00035441.jpg",
+      "reason": "Invalid keypoint coordinate or visibility"
+    }
+  ],
+  "lists_sha256": {
+    "train": "1fa604c76388d5644a06e9580681c13ae26b4502f444dada3ebd0e6064a4aa37",
+    "val": "e898239e0b95c23fae8762f361a404dffbff0b06c73ff75e4446c0e581656368"
+  },
+  "kpt_shape": [
+    21,
+    3
+  ],
+  "third_channel": "visibility, NOT depth"
+}

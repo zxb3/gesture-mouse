@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-01",
+  "status": "capture_annotation_training_pipeline_ready_awaiting_target_recordings",
+  "tests": {
+    "passed": 90,
+    "new_workflow_tests": 16,
+    "failures": 0,
+    "errors": 0
+  },
+  "camera_inventory": "Windows Win32_PnPEntity query returned no Camera/Image devices",
+  "new_real_data_training_started": false,
+  "target_recordings_collected": 0,
+  "manual_reviews_of_real_recordings": 0,
+  "new_model_accuracy": "not_measured",
+  "annotation_smoke": {
+    "frames": 16,
+    "candidates": 1,
+    "accepted": 0,
+    "pending": 1,
+    "source_video_sha256": "ad60b23680acafd0f25360b8e41b6d91c4a192152613f097a3df894c08cf517e",
+    "source_scope": "existing 16-frame training replay; software test, no action semantics evaluation"
+  },
+  "portable_client": {
+    "path": "downloads/gesture_mouse_capture.zip",
+    "bytes": 5878960,
+    "sha256": "12425d22bf9154751ba471ffa7d0f538be2c32c1f9a9117304090815211a680b",
+    "files_verified": 12,
+    "extracted_client_annotation_and_summary_passed": true,
+    "clean_environment_pip_check_passed": true,
+    "torch_required_for_capture_annotation": false,
+    "raw_recordings_included": false
+  },
+  "student_preview": {
+    "frames": 16,
+    "predictions": 16,
+    "mediapipe_imported": false,
+    "system_input_sent": false,
+    "continuous_video_false_clicks": "not_measured",
+    "elapsed_seconds": 1.5205548999947496,
+    "purpose": "software integration only",
+    "classifier_random_initialized_software_fixture": true,
+    "pose_model": "existing trained YOLO domain model",
+    "source": "16 uniformly sampled IPN TRAIN frames encoded as video; not continuous original timing",
+    "recognition_accuracy": "not_measured"
+  },
+  "source_sha256": {
+    "mouse_pseudo.py": "74316501707fe0328e3f1495d0cb69939353598bee40eaf7bd16e36998fb0155",
+    "record_mouse.py": "65f56fb56b58af069622187bfe218da274df57312f0aa49d577642bb6085359f",
+    "annotate_mouse.py": "83393f93b24499961454233d3158630b2caa2bc84286c922133064fd0cdbea5d",
+    "review_mouse.py": "c68ae60a83712ad4ddd2eab05be0891a6dcef5e0929e313e3c84f34c35ce2e9a",
+    "prepare_mouse_dataset.py": "7131cb8345467d547a68a2854289aff381e43e40292b6f4ce541e5b2e49225f5",
+    "finetune_mouse_pose.py": "580838a0fd825a6f7b1a5111b0cab572bf01535d6d53b63ff00cd3fc3bdb6680",
+    "train_mouse.py": "e0a1ffdd3d0a1a77cd91e0dd075c6d89766a386da4835fb90103583f036758bd",
+    "demo_mouse_model.py": "339c3e46a4e4eec7b4fc75d32ce418c679e5b70bf17867cbd3e5f22c422cc70a",
+    "package_mouse_capture.py": "5cec4bb4cb6fb884f72c524e0241a1adb54edd5ae14c3690faadfdeeff401026",
+    "requirements-mouse-data.txt": "1df25daeb1ee9c7a6619d33c92c363af6f1427cdd193c33f39313aa0cea42147",
+    "start_mouse_capture.cmd": "1f065860b97d08120a38a7a5abcd605457356763246838d6d17123fa19ee0a0a",
+    "tests/test_mouse_data.py": "dff5a49c89dab2582bd02aa71e3c67b9116a1dfd1410fd9e8afb03a3fc219da3"
+  },
+  "existing_pose_model_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+  "existing_classifier_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+  "system_input_sent": false,
+  "test_set_opened": false,
+  "next_required_data": "Independent front-camera sessions covering neutral/left/right/other; annotation and explicit review"
+}

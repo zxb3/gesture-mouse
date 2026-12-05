@@ -1,0 +1,7 @@
+{
+  "reason": "Ultralytics 8.4.96 prefixes relative project with configured runs_dir/task",
+  "actual_training_directory": "/home/scc/pb24000230/dl/runs/pose/runs/pose_hand_seed42",
+  "pipeline_alias": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_yolopose_20261130/runs/pose_hand_seed42",
+  "training_restarted": false,
+  "source_code_unchanged_on_server": true
+}

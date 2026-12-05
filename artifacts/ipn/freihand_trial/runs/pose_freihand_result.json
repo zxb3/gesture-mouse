@@ -1,0 +1,26 @@
+{
+  "stage": "FreiHAND independent pose supervision",
+  "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+  "data_yaml_sha256": "226f80a4a74a5ac5b5fbd909e5b354de847fa277f6023aa683f2e37d8e1c7531",
+  "epochs": 15,
+  "lr": 0.0002,
+  "batch": 32,
+  "imgsz": 640,
+  "seed": 42,
+  "pose_map50": 0.23424140122074413,
+  "pose_map50_95": 0.07373133757180331,
+  "box_map50": 0.990198135453894,
+  "box_map50_95": 0.6466867613784498,
+  "checkpoint_sha256": "c1f74e8d9757c077f5d081fb3689c7c6b1fc83b07247ee3c1475a5799853e553",
+  "validation_scope": "1024 official FreiHAND evaluation samples used for pose selection",
+  "ipn_outer_validation_used_for_pose_training_or_selection": false,
+  "ipn_test_opened": false,
+  "new_model_ready_for_mouse": false,
+  "before": {
+    "pose_map50": 0.02644481618340602,
+    "pose_map50_95": 0.008873903790371469,
+    "box_map50": 0.8610546589906851,
+    "box_map50_95": 0.37139828133548164,
+    "checkpoint_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6"
+  }
+}

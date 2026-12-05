@@ -1,0 +1,33 @@
+{
+  "status": "complete",
+  "audit_only": false,
+  "pipeline": {
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "mediapipe": "0.10.35",
+    "running_mode": "IMAGE; independent sampled frames; no tracking state",
+    "num_hands": 2,
+    "confidence": 0.5,
+    "feature_dimensions": 72,
+    "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+    "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+    "hand_selection": "all predicted hands, up to two; independent of action labels",
+    "missing": "zero features and observed mask=0; keep all clips"
+  },
+  "pipeline_sha256": "37e422ac8939127534b64e89a8f3f1eb85d35da9264c730de010532ad8f82aed",
+  "frames_expected": 64547,
+  "splits": [
+    "train",
+    "val"
+  ],
+  "test_opened": false,
+  "frames": 64547,
+  "hand_counts": {
+    "0": 14034,
+    "1": 49582,
+    "2": 931
+  },
+  "data_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90",
+  "elapsed_seconds": 405.4325824999978
+}

@@ -1,0 +1,143 @@
+{"stage": "planned", "requested_frames": 121815, "prediction_origins": {"reused": 52961, "new": 68854}, "training_clips": 3314}
+Extracted 10749 / matched 18991 sampled frames from frames01.tgz
+{"stage": "extracting", "archives_complete": 1, "archives_total": 5}
+Extracted 8296 / matched 14907 sampled frames from frames02.tgz
+{"stage": "extracting", "archives_complete": 2, "archives_total": 5}
+Extracted 13345 / matched 23260 sampled frames from frames03.tgz
+{"stage": "extracting", "archives_complete": 3, "archives_total": 5}
+Extracted 18058 / matched 31848 sampled frames from frames04.tgz
+{"stage": "extracting", "archives_complete": 4, "archives_total": 5}
+Extracted 18406 / matched 32809 sampled frames from frames05.tgz
+{"stage": "extracting", "archives_complete": 5, "archives_total": 5}
+INFO: INFO: INFO: INFO: Created TensorFlow Lite XNNPACK delegate for CPU.Created TensorFlow Lite XNNPACK delegate for CPU.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+Created TensorFlow Lite XNNPACK delegate for CPU.
+
+W0000 00:00:1796127387.716675   15348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.716857   22384 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.717168    6412 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.717434   17464 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.725985   15348 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.726143   26736 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.727114   30320 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.728104   17464 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796127387.768558   25084 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796127387.777517   35804 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796127387.777534   25772 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796127387.777517   35552 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+{"stage": "labeling", "new_frames_done": 1024, "new_frames_total": 68854, "elapsed_seconds_this_run": 6.79820849999669}
+{"stage": "labeling", "new_frames_done": 2048, "new_frames_total": 68854, "elapsed_seconds_this_run": 11.756569899996975}
+{"stage": "labeling", "new_frames_done": 3072, "new_frames_total": 68854, "elapsed_seconds_this_run": 17.48681519999809}
+{"stage": "labeling", "new_frames_done": 4096, "new_frames_total": 68854, "elapsed_seconds_this_run": 23.521020799991675}
+{"stage": "labeling", "new_frames_done": 5120, "new_frames_total": 68854, "elapsed_seconds_this_run": 29.594096300003002}
+{"stage": "labeling", "new_frames_done": 6144, "new_frames_total": 68854, "elapsed_seconds_this_run": 36.0581044999999}
+{"stage": "labeling", "new_frames_done": 7168, "new_frames_total": 68854, "elapsed_seconds_this_run": 41.81890879999264}
+{"stage": "labeling", "new_frames_done": 8192, "new_frames_total": 68854, "elapsed_seconds_this_run": 47.48915959999431}
+{"stage": "labeling", "new_frames_done": 9216, "new_frames_total": 68854, "elapsed_seconds_this_run": 52.77535899999202}
+{"stage": "labeling", "new_frames_done": 10240, "new_frames_total": 68854, "elapsed_seconds_this_run": 58.20181159999629}
+{"stage": "labeling", "new_frames_done": 11264, "new_frames_total": 68854, "elapsed_seconds_this_run": 63.655350500004715}
+{"stage": "labeling", "new_frames_done": 12288, "new_frames_total": 68854, "elapsed_seconds_this_run": 69.00347899999178}
+{"stage": "labeling", "new_frames_done": 13312, "new_frames_total": 68854, "elapsed_seconds_this_run": 74.5624797999917}
+{"stage": "labeling", "new_frames_done": 14336, "new_frames_total": 68854, "elapsed_seconds_this_run": 80.20685059999232}
+{"stage": "labeling", "new_frames_done": 15360, "new_frames_total": 68854, "elapsed_seconds_this_run": 85.53097520000301}
+{"stage": "labeling", "new_frames_done": 16384, "new_frames_total": 68854, "elapsed_seconds_this_run": 90.54477209999459}
+{"stage": "labeling", "new_frames_done": 17408, "new_frames_total": 68854, "elapsed_seconds_this_run": 95.80463450000389}
+{"stage": "labeling", "new_frames_done": 18432, "new_frames_total": 68854, "elapsed_seconds_this_run": 101.67051070000161}
+{"stage": "labeling", "new_frames_done": 19456, "new_frames_total": 68854, "elapsed_seconds_this_run": 107.0130591999914}
+{"stage": "labeling", "new_frames_done": 20480, "new_frames_total": 68854, "elapsed_seconds_this_run": 112.2424447999947}
+{"stage": "labeling", "new_frames_done": 21504, "new_frames_total": 68854, "elapsed_seconds_this_run": 117.48317439999664}
+E0000 00:00:1796127508.439491   19648 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.432498373+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127508.597064   14180 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.595973848+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127508.643504   12816 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.628710999+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127508.707515   14860 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.696636812+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"stage": "labeling", "new_frames_done": 22528, "new_frames_total": 68854, "elapsed_seconds_this_run": 122.59583989999373}
+{"stage": "labeling", "new_frames_done": 23552, "new_frames_total": 68854, "elapsed_seconds_this_run": 128.09240149999096}
+{"stage": "labeling", "new_frames_done": 24576, "new_frames_total": 68854, "elapsed_seconds_this_run": 133.57391700000153}
+{"stage": "labeling", "new_frames_done": 25600, "new_frames_total": 68854, "elapsed_seconds_this_run": 139.32106139999814}
+{"stage": "labeling", "new_frames_done": 26624, "new_frames_total": 68854, "elapsed_seconds_this_run": 144.6689980999945}
+{"stage": "labeling", "new_frames_done": 27648, "new_frames_total": 68854, "elapsed_seconds_this_run": 149.9282014999917}
+{"stage": "labeling", "new_frames_done": 28672, "new_frames_total": 68854, "elapsed_seconds_this_run": 155.3730210999929}
+{"stage": "labeling", "new_frames_done": 29696, "new_frames_total": 68854, "elapsed_seconds_this_run": 161.27303719999327}
+{"stage": "labeling", "new_frames_done": 30720, "new_frames_total": 68854, "elapsed_seconds_this_run": 166.7699345000001}
+{"stage": "labeling", "new_frames_done": 31744, "new_frames_total": 68854, "elapsed_seconds_this_run": 172.12351269999635}
+{"stage": "labeling", "new_frames_done": 32768, "new_frames_total": 68854, "elapsed_seconds_this_run": 177.51636999999755}
+E0000 00:00:1796127568.439789   19648 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.432498373+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127568.597722   14180 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.595973848+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127568.644459   12816 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.628710999+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127568.708486   14860 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.696636812+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"stage": "labeling", "new_frames_done": 33792, "new_frames_total": 68854, "elapsed_seconds_this_run": 182.42478370000026}
+{"stage": "labeling", "new_frames_done": 34816, "new_frames_total": 68854, "elapsed_seconds_this_run": 187.46071929999744}
+{"stage": "labeling", "new_frames_done": 35840, "new_frames_total": 68854, "elapsed_seconds_this_run": 192.118750499998}
+{"stage": "labeling", "new_frames_done": 36864, "new_frames_total": 68854, "elapsed_seconds_this_run": 196.88252899999497}
+{"stage": "labeling", "new_frames_done": 37888, "new_frames_total": 68854, "elapsed_seconds_this_run": 201.86634659999982}
+{"stage": "labeling", "new_frames_done": 38912, "new_frames_total": 68854, "elapsed_seconds_this_run": 207.64869129999715}
+{"stage": "labeling", "new_frames_done": 39936, "new_frames_total": 68854, "elapsed_seconds_this_run": 213.00155449999147}
+{"stage": "labeling", "new_frames_done": 40960, "new_frames_total": 68854, "elapsed_seconds_this_run": 217.75908429999254}
+{"stage": "labeling", "new_frames_done": 41984, "new_frames_total": 68854, "elapsed_seconds_this_run": 222.50953270000173}
+{"stage": "labeling", "new_frames_done": 43008, "new_frames_total": 68854, "elapsed_seconds_this_run": 227.2680168999941}
+{"stage": "labeling", "new_frames_done": 44032, "new_frames_total": 68854, "elapsed_seconds_this_run": 232.59988719999092}
+{"stage": "labeling", "new_frames_done": 45056, "new_frames_total": 68854, "elapsed_seconds_this_run": 237.96309479999763}
+E0000 00:00:1796127628.452309   19648 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.432498373+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127628.610603   14180 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.595973848+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127628.658120   12816 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.628710999+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127628.721923   14860 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.696636812+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"stage": "labeling", "new_frames_done": 46080, "new_frames_total": 68854, "elapsed_seconds_this_run": 243.22118449999834}
+{"stage": "labeling", "new_frames_done": 47104, "new_frames_total": 68854, "elapsed_seconds_this_run": 248.4433541000035}
+{"stage": "labeling", "new_frames_done": 48128, "new_frames_total": 68854, "elapsed_seconds_this_run": 253.8239700999984}
+{"stage": "labeling", "new_frames_done": 49152, "new_frames_total": 68854, "elapsed_seconds_this_run": 259.2613163999922}
+{"stage": "labeling", "new_frames_done": 50176, "new_frames_total": 68854, "elapsed_seconds_this_run": 264.771619799998}
+{"stage": "labeling", "new_frames_done": 51200, "new_frames_total": 68854, "elapsed_seconds_this_run": 270.18131749999884}
+{"stage": "labeling", "new_frames_done": 52224, "new_frames_total": 68854, "elapsed_seconds_this_run": 275.51791650000087}
+{"stage": "labeling", "new_frames_done": 53248, "new_frames_total": 68854, "elapsed_seconds_this_run": 280.8566131999978}
+{"stage": "labeling", "new_frames_done": 54272, "new_frames_total": 68854, "elapsed_seconds_this_run": 286.5097332000005}
+{"stage": "labeling", "new_frames_done": 55296, "new_frames_total": 68854, "elapsed_seconds_this_run": 292.0428458999959}
+{"stage": "labeling", "new_frames_done": 56320, "new_frames_total": 68854, "elapsed_seconds_this_run": 297.5029840999923}
+E0000 00:00:1796127688.465985   19648 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.432498373+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127688.622319   14180 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.595973848+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127688.669823   12816 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.628710999+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796127688.731800   14860 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-12-01T12:32:28.696636812+00:00
+=== Source Location Trace: === 
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"stage": "labeling", "new_frames_done": 57344, "new_frames_total": 68854, "elapsed_seconds_this_run": 303.0098059000011}
+{"stage": "labeling", "new_frames_done": 58368, "new_frames_total": 68854, "elapsed_seconds_this_run": 308.10683509999944}
+{"stage": "labeling", "new_frames_done": 59392, "new_frames_total": 68854, "elapsed_seconds_this_run": 313.086346600001}
+{"stage": "labeling", "new_frames_done": 60416, "new_frames_total": 68854, "elapsed_seconds_this_run": 318.25739559999784}
+{"stage": "labeling", "new_frames_done": 61440, "new_frames_total": 68854, "elapsed_seconds_this_run": 323.51445689999673}
+{"stage": "labeling", "new_frames_done": 62464, "new_frames_total": 68854, "elapsed_seconds_this_run": 328.88189629999397}
+{"stage": "labeling", "new_frames_done": 63488, "new_frames_total": 68854, "elapsed_seconds_this_run": 334.10106000000087}
+{"stage": "labeling", "new_frames_done": 64512, "new_frames_total": 68854, "elapsed_seconds_this_run": 339.3748287000053}
+{"stage": "labeling", "new_frames_done": 65536, "new_frames_total": 68854, "elapsed_seconds_this_run": 344.5442308999918}
+{"stage": "labeling", "new_frames_done": 66560, "new_frames_total": 68854, "elapsed_seconds_this_run": 349.8515627000015}
+{"stage": "labeling", "new_frames_done": 67584, "new_frames_total": 68854, "elapsed_seconds_this_run": 355.13731520000147}
+{"stage": "labeling", "new_frames_done": 68608, "new_frames_total": 68854, "elapsed_seconds_this_run": 360.00236040000163}
+{"stage": "labeling", "new_frames_done": 68854, "new_frames_total": 68854, "elapsed_seconds_this_run": 361.2712811999954}

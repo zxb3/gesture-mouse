@@ -1,0 +1,38 @@
+{
+  "criterion": "validation macro-F1; fewer parameters break exact ties",
+  "test_used_for_selection": false,
+  "selected": {
+    "variant": "temporal",
+    "validation_macro_f1": 0.17779739099198083,
+    "parameters": 317342,
+    "checkpoint": "runs/rgb/temporal_seed42/best.pt",
+    "checkpoint_sha256": "fd176e9d46ff81fd532621240b8a6f577349bb23be49b3ee966280ab9ccbe2d5",
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb"
+  },
+  "candidates": [
+    {
+      "variant": "frame",
+      "validation_macro_f1": 0.07032832268202917,
+      "parameters": 168734,
+      "checkpoint": "runs/rgb/frame_seed42/best.pt",
+      "checkpoint_sha256": "1146c05a28b9a9324949d2137f68825304b74beb1d061bd729538a0e5d7d62fd",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb"
+    },
+    {
+      "variant": "mean",
+      "validation_macro_f1": 0.09795098471160349,
+      "parameters": 168734,
+      "checkpoint": "runs/rgb/mean_seed42/best.pt",
+      "checkpoint_sha256": "9a3075742b09f10815ec1e432fa1c8b6f705f92ee8d6c2083a3f6d490defe45b",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb"
+    },
+    {
+      "variant": "temporal",
+      "validation_macro_f1": 0.17779739099198083,
+      "parameters": 317342,
+      "checkpoint": "runs/rgb/temporal_seed42/best.pt",
+      "checkpoint_sha256": "fd176e9d46ff81fd532621240b8a6f577349bb23be49b3ee966280ab9ccbe2d5",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb"
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "date": "2026-11-24",
+  "project_page": "https://gibranbenitez.github.io/IPN_Hand/",
+  "data_license": "CC-BY-4.0",
+  "paper": "https://arxiv.org/abs/2005.02134",
+  "fixed_code_revision": "2b6972fd08592f949eb561f5c79ee0be708e4bc2",
+  "metadata": {
+    "original_Annot_List.txt": {
+      "sha256": "40298deb8151fe6d4223cb31ffde040d73a729b6ed5c63f12e71fd9d3f753bb5",
+      "bytes": 197443
+    },
+    "original_metadata.csv": {
+      "sha256": "aa32627e9066e6345e27969d605338be6bc45b0a2bb12b9f45e021d5416c8885",
+      "bytes": 12584
+    },
+    "original_Video_TestList.txt": {
+      "sha256": "1dcdca30132070776e5cd68ed5e300f4abf65cfec02d80894606f25827a60ffb",
+      "bytes": 1047
+    },
+    "original_Video_TrainList.txt": {
+      "sha256": "ce104d51fee138f1aefe9fade7245d874e2dcfa007a6057be37f077c002f5d01",
+      "bytes": 2958
+    }
+  },
+  "archives": [
+    {
+      "url": "https://drive.google.com/file/d/17yn_1n3LrMHLVSCT4zAbN6sbGXKy1GlA/view",
+      "sha256": "05e93811211ef7c39464b40b3f5ec8ece88fd651eed3af9e8bef04f12a6bc855",
+      "bytes": 1578962498,
+      "seconds": 286.0581019999954,
+      "upstream_checksum_available": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1OBlvjl-Z0Wr6xXnLaCGGwFUEXJQLCkDw/view",
+      "sha256": "c7611c3f4edb82d52b85a7affd05ff9347c0f9c262425daf4a3d62b68b3532e6",
+      "bytes": 1873001149,
+      "seconds": 136.76024199999665,
+      "upstream_checksum_available": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1YCDW763mlXQlfuydFHX_EHG_hyBWC48F/view",
+      "sha256": "b9bd1c3fdb28add719aba84b9b9a04c6c27120ee1e1f5ec6efb8c87e2c522efe",
+      "bytes": 2053343841,
+      "seconds": 92.8960608999987,
+      "upstream_checksum_available": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1I90cK_4gyyQQRkLjFn2p90CCIPV4q41Y/view",
+      "sha256": "d6c48613b5f53a99b40ff0f3096f72a847cca74174d07b93e577ca9d6717db0a",
+      "bytes": 1659001027,
+      "seconds": 123.10201339999912,
+      "upstream_checksum_available": false
+    },
+    {
+      "url": "https://drive.google.com/file/d/1SY_TEQX80MtjygS8RqASqRMDDPyiENlZ/view",
+      "sha256": "b98d394ba801d3478751c68c3c88cceb19bd96baded6e26d85ca33dd7e07a9a1",
+      "bytes": 1827928894,
+      "seconds": 117.79186969999864,
+      "upstream_checksum_available": false
+    }
+  ],
+  "inventories": [
+    {
+      "filename": "frames01.inventory.json",
+      "sha256": "00cec24142e85136b1fa072900bf0d0bcaf5d6dc320c2a6b6e83898e54090164",
+      "videos": 40
+    },
+    {
+      "filename": "frames02.inventory.json",
+      "sha256": "edb5e28ba6ed78e0d847884ecff502b985d87fdcb3bd6abb9c73825fe3c3356f",
+      "videos": 40
+    },
+    {
+      "filename": "frames03.inventory.json",
+      "sha256": "8a427daee718ae1cea05d32232c2b8561d26100e6b9f9e5818c65fe699dd5acb",
+      "videos": 40
+    },
+    {
+      "filename": "frames04.inventory.json",
+      "sha256": "19da72781d72008e0a32ada5729d10b447d7a170a2bc3737b9a1d3ed0c296114",
+      "videos": 40
+    },
+    {
+      "filename": "frames05.inventory.json",
+      "sha256": "e4e288a5e5cb72339948f7f76c6cb173ed6fa0a07352f0260a64d727ec750573",
+      "videos": 40
+    }
+  ],
+  "hand_distribution": {
+    "Right": 187,
+    "Left": 13
+  },
+  "unused_hands_archive": {
+    "observed_sha256": "520dfbf3d52ecab6535d8841bba55e94d6b512596ed1cff4505d2c1345bcbaec",
+    "published_sha256": "4686a2ebf70a6036166c261bc6992d050cfba08c3b18edcdd460b3fa9f30ec71",
+    "used_for_training": false,
+    "reason": "checksum mismatch; different 640x480 resampled timeline"
+  },
+  "preview_sources": [
+    {
+      "path": "c1.gif",
+      "url": "https://gibranbenitez.github.io/IPN_Hand/images/c1.gif",
+      "sha256": "de11e88afaa7fa4910b8b9ce70a12aea6421654aafbb443798d7e74dd9465216",
+      "bytes": 840779
+    },
+    {
+      "path": "c2.gif",
+      "url": "https://gibranbenitez.github.io/IPN_Hand/images/c2.gif",
+      "sha256": "be03c826bb1627644d4100b71a4577dd4f9624145e8ed3f1f5af02e006994d63",
+      "bytes": 866709
+    },
+    {
+      "path": "c3.gif",
+      "url": "https://gibranbenitez.github.io/IPN_Hand/images/c3.gif",
+      "sha256": "bf3fd1a013adee661c5ebaf7cd135a73d3efcced049ce7d07bddc0cd1df2d1dc",
+      "bytes": 439625
+    },
+    {
+      "path": "c4.gif",
+      "url": "https://gibranbenitez.github.io/IPN_Hand/images/c4.gif",
+      "sha256": "5ac631728c2f4001558f4a4d69877b1b5fc1417874bd09a70f97ab3ef55c7528",
+      "bytes": 398232
+    }
+  ],
+  "training_data_ready": true,
+  "mediapipe_used_in_rgb_pipeline": false,
+  "official_test_used_for_selection": false
+}

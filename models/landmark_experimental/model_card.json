@@ -1,0 +1,819 @@
+{
+  "status": "experimental_preview_only",
+  "system_mouse_input_enabled": false,
+  "selection_metric": "validation macro-F1",
+  "selected_variant": "temporal",
+  "selected_epoch": 20,
+  "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+  "configuration": {
+    "variant": "temporal",
+    "seed": 42,
+    "epochs": 50,
+    "batch": 16,
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "pipeline_sha256": "37e422ac8939127534b64e89a8f3f1eb85d35da9264c730de010532ad8f82aed",
+    "landmark_data_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90",
+    "labels": [
+      "D0X",
+      "B0A",
+      "B0B",
+      "G01",
+      "G02",
+      "G03",
+      "G04",
+      "G05",
+      "G06",
+      "G07",
+      "G08",
+      "G09",
+      "G10",
+      "G11"
+    ],
+    "meanings": [
+      "non_gesture",
+      "point_one",
+      "point_two",
+      "left_click",
+      "right_click",
+      "throw_up",
+      "throw_down",
+      "throw_left",
+      "throw_right",
+      "open_twice",
+      "left_double_click",
+      "right_double_click",
+      "zoom_in",
+      "zoom_out"
+    ],
+    "clip_length": 16,
+    "hands": 2,
+    "features_per_hand": 72,
+    "parameters": 176910,
+    "classifier_initialization": "random; no pretrained gesture classifier",
+    "landmark_estimator": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "mediapipe": "0.10.35",
+      "running_mode": "IMAGE; independent sampled frames; no tracking state",
+      "num_hands": 2,
+      "confidence": 0.5,
+      "feature_dimensions": 72,
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+      "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+      "hand_selection": "all predicted hands, up to two; independent of action labels",
+      "missing": "zero features and observed mask=0; keep all clips"
+    },
+    "optimizer": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.0005,
+    "augmentation": "clip-consistent mirror; swap G05/G06; preserve click identity",
+    "device": "cuda:0",
+    "torch": "2.11.0+cu130",
+    "test_opened": false
+  },
+  "validation": {
+    "name": "Landmarks temporal",
+    "checkpoint": "runs/temporal_seed42/best.pt",
+    "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+    "parameters": 176910,
+    "selected_epoch": 20,
+    "validation_accuracy": 0.8124137931034483,
+    "validation_macro_f1": 0.7315082113362382,
+    "validation_clips": 725,
+    "click_f1": {
+      "G01": 0.6153846153846154,
+      "G02": 0.5479452054794521
+    }
+  },
+  "fit_diagnostic": {
+    "selected_epoch": 20,
+    "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+    "test_opened": false,
+    "scores": {
+      "train": {
+        "accuracy": 0.9903439951719976,
+        "macro_f1": 0.9871730984835941,
+        "confusion_matrix": [
+          [
+            778,
+            0,
+            1,
+            0,
+            0,
+            2,
+            1,
+            1,
+            3,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            602,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            1,
+            597,
+            0,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            119,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            119,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            118,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            119,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            115,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            117,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            118,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            120
+          ]
+        ],
+        "per_class": {
+          "D0X": {
+            "precision": 0.9923469387755102,
+            "recall": 0.98856416772554,
+            "f1": 0.9904519414385742,
+            "support": 787
+          },
+          "B0A": {
+            "precision": 0.9983416252072969,
+            "recall": 0.9966887417218543,
+            "f1": 0.9975144987572493,
+            "support": 604
+          },
+          "B0B": {
+            "precision": 0.996661101836394,
+            "recall": 0.9916943521594684,
+            "f1": 0.9941715237302248,
+            "support": 602
+          },
+          "G01": {
+            "precision": 0.96,
+            "recall": 1.0,
+            "f1": 0.9795918367346939,
+            "support": 120
+          },
+          "G02": {
+            "precision": 0.9596774193548387,
+            "recall": 0.9916666666666667,
+            "f1": 0.9754098360655739,
+            "support": 120
+          },
+          "G03": {
+            "precision": 0.9834710743801653,
+            "recall": 0.9916666666666667,
+            "f1": 0.9875518672199171,
+            "support": 120
+          },
+          "G04": {
+            "precision": 0.9917355371900827,
+            "recall": 0.9917355371900827,
+            "f1": 0.9917355371900827,
+            "support": 121
+          },
+          "G05": {
+            "precision": 0.9833333333333333,
+            "recall": 0.9833333333333333,
+            "f1": 0.9833333333333333,
+            "support": 120
+          },
+          "G06": {
+            "precision": 0.9596774193548387,
+            "recall": 0.9916666666666667,
+            "f1": 0.9754098360655739,
+            "support": 120
+          },
+          "G07": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0,
+            "support": 120
+          },
+          "G08": {
+            "precision": 0.9829059829059829,
+            "recall": 0.9583333333333334,
+            "f1": 0.970464135021097,
+            "support": 120
+          },
+          "G09": {
+            "precision": 1.0,
+            "recall": 0.975,
+            "f1": 0.9873417721518987,
+            "support": 120
+          },
+          "G10": {
+            "precision": 1.0,
+            "recall": 0.9833333333333333,
+            "f1": 0.9915966386554621,
+            "support": 120
+          },
+          "G11": {
+            "precision": 0.9917355371900827,
+            "recall": 1.0,
+            "f1": 0.995850622406639,
+            "support": 120
+          }
+        }
+      },
+      "val": {
+        "accuracy": 0.8124137931034483,
+        "macro_f1": 0.7315082113362382,
+        "confusion_matrix": [
+          [
+            124,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            1,
+            8,
+            0,
+            0,
+            0,
+            1,
+            0
+          ],
+          [
+            5,
+            125,
+            0,
+            5,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            3,
+            125,
+            0,
+            6,
+            0,
+            1,
+            0,
+            0,
+            0,
+            0,
+            6,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            3,
+            1,
+            0,
+            1
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            20,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            8,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            24,
+            4,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            3,
+            0,
+            0,
+            0,
+            0,
+            0,
+            25,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            26,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            5,
+            0,
+            2,
+            0,
+            0,
+            1,
+            1,
+            0,
+            19,
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            0,
+            0,
+            0,
+            4,
+            1,
+            3,
+            5,
+            13,
+            1,
+            0,
+            1,
+            0
+          ],
+          [
+            0,
+            3,
+            0,
+            11,
+            2,
+            0,
+            0,
+            0,
+            0,
+            0,
+            12,
+            0,
+            0,
+            0
+          ],
+          [
+            0,
+            0,
+            1,
+            0,
+            16,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            11,
+            0,
+            0
+          ],
+          [
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            0,
+            0,
+            0,
+            1,
+            21,
+            4
+          ],
+          [
+            1,
+            0,
+            0,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0,
+            1,
+            24
+          ]
+        ],
+        "per_class": {
+          "D0X": {
+            "precision": 0.8611111111111112,
+            "recall": 0.9185185185185185,
+            "f1": 0.8888888888888888,
+            "support": 135
+          },
+          "B0A": {
+            "precision": 0.9541984732824428,
+            "recall": 0.8865248226950354,
+            "f1": 0.9191176470588235,
+            "support": 141
+          },
+          "B0B": {
+            "precision": 0.9765625,
+            "recall": 0.8865248226950354,
+            "f1": 0.929368029739777,
+            "support": 141
+          },
+          "G01": {
+            "precision": 0.5405405405405406,
+            "recall": 0.7142857142857143,
+            "f1": 0.6153846153846154,
+            "support": 28
+          },
+          "G02": {
+            "precision": 0.4444444444444444,
+            "recall": 0.7142857142857143,
+            "f1": 0.5479452054794521,
+            "support": 28
+          },
+          "G03": {
+            "precision": 0.8275862068965517,
+            "recall": 0.8571428571428571,
+            "f1": 0.8421052631578947,
+            "support": 28
+          },
+          "G04": {
+            "precision": 0.7575757575757576,
+            "recall": 0.8928571428571429,
+            "f1": 0.819672131147541,
+            "support": 28
+          },
+          "G05": {
+            "precision": 0.8387096774193549,
+            "recall": 0.9285714285714286,
+            "f1": 0.8813559322033899,
+            "support": 28
+          },
+          "G06": {
+            "precision": 0.59375,
+            "recall": 0.6785714285714286,
+            "f1": 0.6333333333333334,
+            "support": 28
+          },
+          "G07": {
+            "precision": 1.0,
+            "recall": 0.4642857142857143,
+            "f1": 0.6341463414634146,
+            "support": 28
+          },
+          "G08": {
+            "precision": 0.5454545454545454,
+            "recall": 0.42857142857142855,
+            "f1": 0.4799999999999999,
+            "support": 28
+          },
+          "G09": {
+            "precision": 0.4074074074074074,
+            "recall": 0.39285714285714285,
+            "f1": 0.39999999999999997,
+            "support": 28
+          },
+          "G10": {
+            "precision": 0.875,
+            "recall": 0.75,
+            "f1": 0.8076923076923077,
+            "support": 28
+          },
+          "G11": {
+            "precision": 0.8275862068965517,
+            "recall": 0.8571428571428571,
+            "f1": 0.8421052631578947,
+            "support": 28
+          }
+        }
+      }
+    }
+  },
+  "comparison": {
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_trial": false,
+    "new_model_ready_for_mouse": false,
+    "comparison_scope": "representation and classifier architecture both change; not a one-variable RGB ablation",
+    "landmark_estimator": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "mediapipe": "0.10.35",
+      "running_mode": "IMAGE; independent sampled frames; no tracking state",
+      "num_hands": 2,
+      "confidence": 0.5,
+      "feature_dimensions": 72,
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+      "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+      "hand_selection": "all predicted hands, up to two; independent of action labels",
+      "missing": "zero features and observed mask=0; keep all clips"
+    },
+    "evidence": [
+      {
+        "name": "RGB + box",
+        "checkpoint": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_rgb_geometry_20261130/runs/geometry_temporal_seed42/best.pt",
+        "checkpoint_sha256": "f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7",
+        "parameters": 317854,
+        "selected_epoch": 35,
+        "validation_accuracy": 0.5158620689655172,
+        "validation_macro_f1": 0.44022785079960736,
+        "validation_clips": 725,
+        "click_f1": {
+          "G01": 0.22222222222222224,
+          "G02": 0.17391304347826086
+        }
+      },
+      {
+        "name": "Landmarks mean",
+        "checkpoint": "runs/mean_seed42/best.pt",
+        "checkpoint_sha256": "79285a1eeb06d21f356196d4d5a32aa2e9c704ebd2ae99e6fab1967ee40df5d9",
+        "parameters": 28302,
+        "selected_epoch": 38,
+        "validation_accuracy": 0.7489655172413793,
+        "validation_macro_f1": 0.6417717921988854,
+        "validation_clips": 725,
+        "click_f1": {
+          "G01": 0.4799999999999999,
+          "G02": 0.4285714285714286
+        }
+      },
+      {
+        "name": "Landmarks temporal",
+        "checkpoint": "runs/temporal_seed42/best.pt",
+        "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+        "parameters": 176910,
+        "selected_epoch": 20,
+        "validation_accuracy": 0.8124137931034483,
+        "validation_macro_f1": 0.7315082113362382,
+        "validation_clips": 725,
+        "click_f1": {
+          "G01": 0.6153846153846154,
+          "G02": 0.5479452054794521
+        }
+      }
+    ],
+    "selected_landmark_model": {
+      "name": "Landmarks temporal",
+      "checkpoint": "runs/temporal_seed42/best.pt",
+      "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+      "parameters": 176910,
+      "selected_epoch": 20,
+      "validation_accuracy": 0.8124137931034483,
+      "validation_macro_f1": 0.7315082113362382,
+      "validation_clips": 725,
+      "click_f1": {
+        "G01": 0.6153846153846154,
+        "G02": 0.5479452054794521
+      }
+    },
+    "temporal_vs_rgb_macro_f1_delta": 0.29128036053663087,
+    "temporal_vs_mean_macro_f1_delta": 0.08973641913735286
+  },
+  "landmark_estimator_pretrained": true,
+  "gesture_classifier_random_initialization": true,
+  "dataset": "IPN Hand original RGB, CC-BY-4.0; https://gibranbenitez.github.io/IPN_Hand/",
+  "task_model_path": "models/hand_landmarker.task",
+  "limitations": [
+    "Offline isolated action labels do not specify mouse-down/up timestamps",
+    "Landmarks are model predictions, including inferred depth; not manual joint ground truth",
+    "Landmark failures and all clips are retained; validation has 725 clips",
+    "One seed, repeated development validation; live camera and event accuracy unmeasured",
+    "Original full-frame baselines previously used the official test set"
+  ]
+}

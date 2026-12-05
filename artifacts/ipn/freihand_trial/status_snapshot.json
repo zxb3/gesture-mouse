@@ -1,0 +1,193 @@
+{
+  "downloads": {
+    "stage": "downloading",
+    "archive": "FreiHAND_pub_v2_eval.zip",
+    "parts_done": 23,
+    "parts_total": 23,
+    "seconds_this_run": 49.80356735701207
+  },
+  "downloads_complete": true,
+  "dataset": {
+    "status": "complete",
+    "experiment": "bounded independent-supervision pilot",
+    "official_sources": [
+      {
+        "url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2.zip",
+        "bytes": 3881833583,
+        "validator": "\"e760146f-5956df1c048bb\"",
+        "sha256": "0e1ce30e75d12d0874b0d39a93dee0dad8cd0121ebabf72d3c9745b0f68dca96",
+        "upstream_checksum_available": false,
+        "download_seconds_this_run": 308.7253586750012,
+        "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+      },
+      {
+        "url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2_eval.zip",
+        "bytes": 758382230,
+        "validator": "\"2d33fe96-5d61201dd5e58\"",
+        "sha256": "7f1968695971479149e28c0fe9495fabee930c48d171cfba739cfd7eeca35712",
+        "upstream_checksum_available": false,
+        "download_seconds_this_run": 56.610937978024594,
+        "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+      }
+    ],
+    "freihand_counts": {
+      "train": 8192,
+      "val": 1024
+    },
+    "public_train_replay": 2048,
+    "train_total": 10240,
+    "sampling": "fixed hash of official base sample IDs; one fixed background version per training base ID",
+    "validation_scope": "1024 official evaluation samples used as pose validation, not an untouched final test",
+    "person_disjoint_claimed": false,
+    "all_background_versions_grouped": true,
+    "official_train_independent_of_mediapipe": true,
+    "public_replay_mediapipe_pseudo_labels": true,
+    "visibility": "in-frame mask, not manual occlusion truth",
+    "skipped": {},
+    "samples_sha256": "bccda4e6cfdfd9a6d2e64aceb7f24911865ccb6c2825b5d23dc509a0f9f4dc85",
+    "prepare_code_sha256": "74c8a030fa47b8f2029da090c2b40e2120017b026eccc968db9f9ac9e73b5750",
+    "replay_manifest_sha256": "59a3d453c957bc4bd6ae1f3c8a2b4044ac12d63994002d38094a48987a274cef",
+    "ipn_outer_validation_used_for_pose_training_or_selection": false,
+    "ipn_test_opened": false
+  },
+  "comparison_ready": true,
+  "job_id": "231004",
+  "queue_state": "",
+  "pose_freihand": {
+    "epochs": 15,
+    "latest": {
+      "epoch": "15",
+      "time": "686.124",
+      "train/box_loss": "1.00013",
+      "train/pose_loss": "4.30095",
+      "train/kobj_loss": "0.00871",
+      "train/cls_loss": "0.36425",
+      "train/dfl_loss": "1.2498",
+      "metrics/precision(B)": "0.98517",
+      "metrics/recall(B)": "0.98047",
+      "metrics/mAP50(B)": "0.99019",
+      "metrics/mAP50-95(B)": "0.64739",
+      "metrics/precision(P)": "0.41263",
+      "metrics/recall(P)": "0.30371",
+      "metrics/mAP50(P)": "0.23452",
+      "metrics/mAP50-95(P)": "0.07359",
+      "val/box_loss": "1.24599",
+      "val/pose_loss": "6.03507",
+      "val/kobj_loss": "0.00138",
+      "val/cls_loss": "0.4275",
+      "val/dfl_loss": "1.33019",
+      "lr/pg0": "2.19667e-05",
+      "lr/pg1": "2.19667e-05",
+      "lr/pg2": "2.19667e-05"
+    }
+  },
+  "pose_domain": {
+    "epochs": 15,
+    "latest": {
+      "epoch": "15",
+      "time": "393.16",
+      "train/box_loss": "0.71145",
+      "train/pose_loss": "2.81723",
+      "train/kobj_loss": "0.02587",
+      "train/cls_loss": "0.32678",
+      "train/dfl_loss": "0.97108",
+      "metrics/precision(B)": "0.98001",
+      "metrics/recall(B)": "0.9593",
+      "metrics/mAP50(B)": "0.97698",
+      "metrics/mAP50-95(B)": "0.63388",
+      "metrics/precision(P)": "0.62628",
+      "metrics/recall(P)": "0.54125",
+      "metrics/mAP50(P)": "0.46606",
+      "metrics/mAP50-95(P)": "0.13681",
+      "val/box_loss": "1.24506",
+      "val/pose_loss": "4.67244",
+      "val/kobj_loss": "0.01875",
+      "val/cls_loss": "0.46157",
+      "val/dfl_loss": "1.04885",
+      "lr/pg0": "2.19667e-05",
+      "lr/pg1": "2.19667e-05",
+      "lr/pg2": "2.19667e-05"
+    }
+  },
+  "ipn_fh_only": {
+    "status": "complete",
+    "audit_only": false,
+    "pipeline": {
+      "estimator": "fine-tuned YOLO11n-Pose",
+      "ultralytics": "8.4.96",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "c1f74e8d9757c077f5d081fb3689c7c6b1fc83b07247ee3c1475a5799853e553",
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "adapter_code_sha256": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+      "extract_code_sha256": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+      "imgsz": 640,
+      "box_confidence": 0.25,
+      "palm_confidence": 0.25,
+      "coordinate_mode": "2D XY only; all z entries explicitly zero; third YOLO channel is confidence",
+      "hand_selection": "up to two valid score-ranked hands; label-independent",
+      "missing": "zero features; retain all clips",
+      "feature_dimensions": 72
+    },
+    "pipeline_sha256": "69ffc6f7b8021fbdabaf949106653b66d565078756821f3a5770018a7af76482",
+    "frames_expected": 64547,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "test_opened": false,
+    "frames": 64547,
+    "hand_counts": {
+      "0": 13149,
+      "1": 49654,
+      "2": 1744
+    },
+    "data_sha256": "1c4caae7ee48c9ca6ab1845d91d82f3ad71e60709aa47619639586cc61a67310",
+    "elapsed_seconds": 389.11746716103517
+  },
+  "ipn_yolo_2d": {
+    "status": "complete",
+    "audit_only": false,
+    "pipeline": {
+      "estimator": "fine-tuned YOLO11n-Pose",
+      "ultralytics": "8.4.96",
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "adapter_code_sha256": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+      "extract_code_sha256": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+      "imgsz": 640,
+      "box_confidence": 0.25,
+      "palm_confidence": 0.25,
+      "coordinate_mode": "2D XY only; all z entries explicitly zero; third YOLO channel is confidence",
+      "hand_selection": "up to two valid score-ranked hands; label-independent",
+      "missing": "zero features; retain all clips",
+      "feature_dimensions": 72
+    },
+    "pipeline_sha256": "2d06481e3d0c443e06d4d208d3d1692b5977066f8c02a846b9c608f834113d5f",
+    "frames_expected": 64547,
+    "splits": [
+      "train",
+      "val"
+    ],
+    "test_opened": false,
+    "frames": 64547,
+    "hand_counts": {
+      "0": 9446,
+      "1": 53181,
+      "2": 1920
+    },
+    "data_sha256": "6eefa7183ae392d14b7615f2decb2460f5acc4b3453dafc9b649e9fce3a09f5c",
+    "elapsed_seconds": 186.08323596196715
+  },
+  "fh_only_tcn": {
+    "epochs": 50
+  },
+  "yolo_2d_tcn": {
+    "epochs": 50
+  },
+  "latest_log": "reference-231107.log",
+  "log_tail": [],
+  "observed_utc": "2026-12-01T14:38:20.646327+00:00",
+  "stage": "complete_and_verified",
+  "running_stage": null
+}

@@ -1,0 +1,76 @@
+{
+  "archive": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_yolopose_20261130/yolo_pose_results.tar.gz",
+  "sha256": "ed40c7c8a39c50480a809bbcf906c3a30d67ae70674a842ac5ec47088b466dd2",
+  "bytes": 7525475,
+  "comparison": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 3D",
+        "validation_accuracy": 0.8124137931034483,
+        "validation_macro_f1": 0.7315082113362382,
+        "validation_clips": 725,
+        "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+        "parameters": 176910,
+        "selected_epoch": 20,
+        "click_f1": {
+          "G01": 0.6153846153846154,
+          "G02": 0.5479452054794521
+        }
+      },
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose 2D",
+        "validation_accuracy": 0.6151724137931035,
+        "validation_macro_f1": 0.5928233177943512,
+        "validation_clips": 725,
+        "checkpoint_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af",
+        "parameters": 176910,
+        "selected_epoch": 19,
+        "click_f1": {
+          "G01": 0.28125000000000006,
+          "G02": 0.4727272727272727
+        }
+      }
+    ],
+    "new_model_ready_for_mouse": false,
+    "deployment_requires_mediapipe": false,
+    "yolo_vs_mp_2d_macro_f1_delta": -0.12997381904141048,
+    "pose_result": {
+      "task": "hand 2D keypoint estimation",
+      "epochs": 50,
+      "initial_weights_sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+      "checkpoint_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "ultralytics": "8.4.96",
+      "torch": "2.11.0+cu130",
+      "kpt_shape": [
+        21,
+        3
+      ],
+      "third_channel": "visibility/confidence, not depth",
+      "selection": "Ultralytics validation fitness = box fitness + pose fitness",
+      "pose_map50": 0.8931659507159291,
+      "pose_map50_95": 0.7210554263532865,
+      "box_map50": 0.9923012432571386,
+      "box_map50_95": 0.8740830355447479,
+      "label_quality": "agreement against public MediaPipe-generated pseudo labels; not manual joint ground truth",
+      "mouse_accuracy": "not_measured",
+      "new_model_ready_for_mouse": false
+    }
+  },
+  "status": "completed_and_verified",
+  "new_model_ready_for_mouse": false
+}

@@ -1,0 +1,9 @@
+{
+  "url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2_eval.zip",
+  "bytes": 758382230,
+  "validator": "\"2d33fe96-5d61201dd5e58\"",
+  "sha256": "7f1968695971479149e28c0fe9495fabee930c48d171cfba739cfd7eeca35712",
+  "upstream_checksum_available": false,
+  "download_seconds_this_run": 56.610937978024594,
+  "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+}

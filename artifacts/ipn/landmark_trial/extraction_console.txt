@@ -1,0 +1,330 @@
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+INFO: Created TensorFlow Lite XNNPACK delegate for CPU.
+W0000 00:00:1796032094.360176   36396 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.360929   36904 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.361144   36892 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.361317   36428 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.375908   36988 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.376557   36968 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.376833   36916 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.377448   36980 inference_feedback_manager.cc:121] Feedback manager requires a model with a single signature inference. Disabling support for feedback tensors.
+W0000 00:00:1796032094.393355   36396 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796032094.393351   37016 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796032094.400692   37064 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+W0000 00:00:1796032094.403035   37044 landmark_projection_calculator.cc:81] Using NORM_RECT without IMAGE_DIMENSIONS is only supported for the square ROI. Provide IMAGE_DIMENSIONS or use PROJECTION_MATRIX.
+{"frames": 256, "total": 64547, "hand_counts": {"0": 52, "1": 204}, "elapsed_seconds": 2.1877046000008704}
+{"frames": 512, "total": 64547, "hand_counts": {"0": 100, "1": 412}, "elapsed_seconds": 3.7101089999996475}
+{"frames": 768, "total": 64547, "hand_counts": {"0": 145, "1": 623}, "elapsed_seconds": 5.141724900000554}
+{"frames": 1024, "total": 64547, "hand_counts": {"0": 228, "1": 796}, "elapsed_seconds": 6.723253000000113}
+{"frames": 1280, "total": 64547, "hand_counts": {"0": 315, "1": 964, "2": 1}, "elapsed_seconds": 8.303308099999413}
+{"frames": 1536, "total": 64547, "hand_counts": {"0": 400, "1": 1133, "2": 3}, "elapsed_seconds": 9.775235599998268}
+{"frames": 1792, "total": 64547, "hand_counts": {"0": 457, "1": 1325, "2": 10}, "elapsed_seconds": 11.362150999997539}
+{"frames": 2048, "total": 64547, "hand_counts": {"0": 474, "1": 1554, "2": 20}, "elapsed_seconds": 13.235716799998045}
+{"frames": 2304, "total": 64547, "hand_counts": {"0": 529, "1": 1748, "2": 27}, "elapsed_seconds": 14.923538600000029}
+{"frames": 2560, "total": 64547, "hand_counts": {"0": 599, "1": 1932, "2": 29}, "elapsed_seconds": 16.59953669999959}
+{"frames": 2816, "total": 64547, "hand_counts": {"0": 605, "1": 2158, "2": 53}, "elapsed_seconds": 18.560007299998688}
+{"frames": 3072, "total": 64547, "hand_counts": {"0": 608, "1": 2404, "2": 60}, "elapsed_seconds": 20.363559699999314}
+{"frames": 3328, "total": 64547, "hand_counts": {"0": 617, "1": 2640, "2": 71}, "elapsed_seconds": 22.13378119999834}
+{"frames": 3584, "total": 64547, "hand_counts": {"0": 649, "1": 2864, "2": 71}, "elapsed_seconds": 23.7658248000007}
+{"frames": 3840, "total": 64547, "hand_counts": {"0": 672, "1": 3076, "2": 92}, "elapsed_seconds": 25.737248099998396}
+{"frames": 4096, "total": 64547, "hand_counts": {"0": 688, "1": 3227, "2": 181}, "elapsed_seconds": 27.70702379999784}
+{"frames": 4352, "total": 64547, "hand_counts": {"0": 700, "1": 3404, "2": 248}, "elapsed_seconds": 29.81847639999978}
+{"frames": 4608, "total": 64547, "hand_counts": {"0": 713, "1": 3583, "2": 312}, "elapsed_seconds": 31.602952499997627}
+{"frames": 4864, "total": 64547, "hand_counts": {"0": 726, "1": 3763, "2": 375}, "elapsed_seconds": 33.54881029999888}
+{"frames": 5120, "total": 64547, "hand_counts": {"0": 754, "1": 3990, "2": 376}, "elapsed_seconds": 35.233483799998794}
+{"frames": 5376, "total": 64547, "hand_counts": {"0": 799, "1": 4200, "2": 377}, "elapsed_seconds": 36.83371089999855}
+{"frames": 5632, "total": 64547, "hand_counts": {"0": 830, "1": 4416, "2": 386}, "elapsed_seconds": 38.406394999998156}
+{"frames": 5888, "total": 64547, "hand_counts": {"0": 865, "1": 4637, "2": 386}, "elapsed_seconds": 39.99900169999819}
+{"frames": 6144, "total": 64547, "hand_counts": {"0": 879, "1": 4866, "2": 399}, "elapsed_seconds": 41.71391049999875}
+{"frames": 6400, "total": 64547, "hand_counts": {"0": 926, "1": 5066, "2": 408}, "elapsed_seconds": 43.30812119999973}
+{"frames": 6656, "total": 64547, "hand_counts": {"0": 965, "1": 5272, "2": 419}, "elapsed_seconds": 44.799855199999}
+{"frames": 6912, "total": 64547, "hand_counts": {"0": 986, "1": 5501, "2": 425}, "elapsed_seconds": 46.49821859999793}
+{"frames": 7168, "total": 64547, "hand_counts": {"0": 1045, "1": 5696, "2": 427}, "elapsed_seconds": 48.09440170000016}
+{"frames": 7424, "total": 64547, "hand_counts": {"0": 1097, "1": 5894, "2": 433}, "elapsed_seconds": 49.69524829999864}
+{"frames": 7680, "total": 64547, "hand_counts": {"0": 1126, "1": 6119, "2": 435}, "elapsed_seconds": 51.304498199999216}
+{"frames": 7936, "total": 64547, "hand_counts": {"0": 1189, "1": 6311, "2": 436}, "elapsed_seconds": 52.915248900000734}
+{"frames": 8192, "total": 64547, "hand_counts": {"0": 1227, "1": 6527, "2": 438}, "elapsed_seconds": 54.47609190000003}
+{"frames": 8448, "total": 64547, "hand_counts": {"0": 1269, "1": 6740, "2": 439}, "elapsed_seconds": 55.98352800000066}
+{"frames": 8704, "total": 64547, "hand_counts": {"0": 1321, "1": 6943, "2": 440}, "elapsed_seconds": 57.62485109999761}
+{"frames": 8960, "total": 64547, "hand_counts": {"0": 1369, "1": 7150, "2": 441}, "elapsed_seconds": 59.26284119999764}
+{"frames": 9216, "total": 64547, "hand_counts": {"0": 1411, "1": 7364, "2": 441}, "elapsed_seconds": 60.90829010000016}
+{"frames": 9472, "total": 64547, "hand_counts": {"0": 1461, "1": 7569, "2": 442}, "elapsed_seconds": 62.406033299997944}
+{"frames": 9728, "total": 64547, "hand_counts": {"0": 1505, "1": 7781, "2": 442}, "elapsed_seconds": 63.97585020000042}
+{"frames": 9984, "total": 64547, "hand_counts": {"0": 1534, "1": 8006, "2": 444}, "elapsed_seconds": 65.54294060000029}
+{"frames": 10240, "total": 64547, "hand_counts": {"0": 1577, "1": 8213, "2": 450}, "elapsed_seconds": 67.17300079999768}
+{"frames": 10496, "total": 64547, "hand_counts": {"0": 1638, "1": 8405, "2": 453}, "elapsed_seconds": 68.77947999999742}
+{"frames": 10752, "total": 64547, "hand_counts": {"0": 1711, "1": 8584, "2": 457}, "elapsed_seconds": 70.23751070000071}
+{"frames": 11008, "total": 64547, "hand_counts": {"0": 1771, "1": 8775, "2": 462}, "elapsed_seconds": 71.82772929999919}
+{"frames": 11264, "total": 64547, "hand_counts": {"0": 1833, "1": 8969, "2": 462}, "elapsed_seconds": 73.4596218000006}
+{"frames": 11520, "total": 64547, "hand_counts": {"0": 1909, "1": 9149, "2": 462}, "elapsed_seconds": 74.99233449999883}
+{"frames": 11776, "total": 64547, "hand_counts": {"0": 1976, "1": 9336, "2": 464}, "elapsed_seconds": 76.63210189999882}
+{"frames": 12032, "total": 64547, "hand_counts": {"0": 2062, "1": 9506, "2": 464}, "elapsed_seconds": 78.43217580000055}
+{"frames": 12288, "total": 64547, "hand_counts": {"0": 2112, "1": 9711, "2": 465}, "elapsed_seconds": 80.18657189999794}
+{"frames": 12544, "total": 64547, "hand_counts": {"0": 2166, "1": 9913, "2": 465}, "elapsed_seconds": 81.80280990000028}
+{"frames": 12800, "total": 64547, "hand_counts": {"0": 2222, "1": 10113, "2": 465}, "elapsed_seconds": 83.50148730000001}
+{"frames": 13056, "total": 64547, "hand_counts": {"0": 2259, "1": 10330, "2": 467}, "elapsed_seconds": 85.1400864999996}
+{"frames": 13312, "total": 64547, "hand_counts": {"0": 2315, "1": 10530, "2": 467}, "elapsed_seconds": 86.77201629999763}
+{"frames": 13568, "total": 64547, "hand_counts": {"0": 2378, "1": 10722, "2": 468}, "elapsed_seconds": 88.32356499999878}
+{"frames": 13824, "total": 64547, "hand_counts": {"0": 2423, "1": 10933, "2": 468}, "elapsed_seconds": 89.89288929999748}
+{"frames": 14080, "total": 64547, "hand_counts": {"0": 2476, "1": 11135, "2": 469}, "elapsed_seconds": 91.46540399999867}
+{"frames": 14336, "total": 64547, "hand_counts": {"0": 2543, "1": 11323, "2": 470}, "elapsed_seconds": 92.98916339999778}
+{"frames": 14592, "total": 64547, "hand_counts": {"0": 2594, "1": 11528, "2": 470}, "elapsed_seconds": 94.71797599999991}
+{"frames": 14848, "total": 64547, "hand_counts": {"0": 2644, "1": 11733, "2": 471}, "elapsed_seconds": 96.28568610000002}
+{"frames": 15104, "total": 64547, "hand_counts": {"0": 2654, "1": 11976, "2": 474}, "elapsed_seconds": 97.92683659999966}
+{"frames": 15360, "total": 64547, "hand_counts": {"0": 2668, "1": 12218, "2": 474}, "elapsed_seconds": 99.68479549999756}
+{"frames": 15616, "total": 64547, "hand_counts": {"0": 2672, "1": 12465, "2": 479}, "elapsed_seconds": 101.37767779999922}
+{"frames": 15872, "total": 64547, "hand_counts": {"0": 2685, "1": 12706, "2": 481}, "elapsed_seconds": 102.98157340000034}
+{"frames": 16128, "total": 64547, "hand_counts": {"0": 2689, "1": 12957, "2": 482}, "elapsed_seconds": 104.65182119999736}
+{"frames": 16384, "total": 64547, "hand_counts": {"0": 2692, "1": 13208, "2": 484}, "elapsed_seconds": 106.33263319999969}
+{"frames": 16640, "total": 64547, "hand_counts": {"0": 2719, "1": 13437, "2": 484}, "elapsed_seconds": 107.88437949999934}
+{"frames": 16896, "total": 64547, "hand_counts": {"0": 2725, "1": 13687, "2": 484}, "elapsed_seconds": 109.53445549999742}
+{"frames": 17152, "total": 64547, "hand_counts": {"0": 2743, "1": 13925, "2": 484}, "elapsed_seconds": 111.22261869999784}
+{"frames": 17408, "total": 64547, "hand_counts": {"0": 2756, "1": 14168, "2": 484}, "elapsed_seconds": 112.9296073000005}
+{"frames": 17664, "total": 64547, "hand_counts": {"0": 2764, "1": 14415, "2": 485}, "elapsed_seconds": 114.65678990000015}
+{"frames": 17920, "total": 64547, "hand_counts": {"0": 2780, "1": 14655, "2": 485}, "elapsed_seconds": 116.26493489999848}
+{"frames": 18176, "total": 64547, "hand_counts": {"0": 2818, "1": 14872, "2": 486}, "elapsed_seconds": 117.88591579999775}
+{"frames": 18432, "total": 64547, "hand_counts": {"0": 2894, "1": 15049, "2": 489}, "elapsed_seconds": 119.5267832999998}
+E0000 00:00:1796032214.799438   36824 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.793082069+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 18688, "total": 64547, "hand_counts": {"0": 2979, "1": 15219, "2": 490}, "elapsed_seconds": 121.20345369999995}
+E0000 00:00:1796032214.972256   36840 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.968049825+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032215.203359   36848 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.187908551+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032215.894566   36828 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.893723808+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 18944, "total": 64547, "hand_counts": {"0": 3047, "1": 15406, "2": 491}, "elapsed_seconds": 122.82576859999972}
+{"frames": 19200, "total": 64547, "hand_counts": {"0": 3127, "1": 15581, "2": 492}, "elapsed_seconds": 124.5532275000005}
+{"frames": 19456, "total": 64547, "hand_counts": {"0": 3242, "1": 15722, "2": 492}, "elapsed_seconds": 126.06476140000086}
+{"frames": 19712, "total": 64547, "hand_counts": {"0": 3337, "1": 15881, "2": 494}, "elapsed_seconds": 127.74707909999779}
+{"frames": 19968, "total": 64547, "hand_counts": {"0": 3408, "1": 16065, "2": 495}, "elapsed_seconds": 129.32373089999965}
+{"frames": 20224, "total": 64547, "hand_counts": {"0": 3485, "1": 16244, "2": 495}, "elapsed_seconds": 130.86935209999865}
+{"frames": 20480, "total": 64547, "hand_counts": {"0": 3580, "1": 16404, "2": 496}, "elapsed_seconds": 132.33482809999987}
+{"frames": 20736, "total": 64547, "hand_counts": {"0": 3681, "1": 16559, "2": 496}, "elapsed_seconds": 133.84724859999915}
+{"frames": 20992, "total": 64547, "hand_counts": {"0": 3784, "1": 16712, "2": 496}, "elapsed_seconds": 135.32325370000035}
+{"frames": 21248, "total": 64547, "hand_counts": {"0": 3896, "1": 16855, "2": 497}, "elapsed_seconds": 136.83804640000017}
+{"frames": 21504, "total": 64547, "hand_counts": {"0": 3970, "1": 17036, "2": 498}, "elapsed_seconds": 138.42868819999785}
+{"frames": 21760, "total": 64547, "hand_counts": {"0": 3989, "1": 17258, "2": 513}, "elapsed_seconds": 140.09220239999922}
+{"frames": 22016, "total": 64547, "hand_counts": {"0": 3996, "1": 17504, "2": 516}, "elapsed_seconds": 141.80627939999977}
+{"frames": 22272, "total": 64547, "hand_counts": {"0": 4006, "1": 17720, "2": 546}, "elapsed_seconds": 143.52424450000035}
+{"frames": 22528, "total": 64547, "hand_counts": {"0": 4013, "1": 17954, "2": 561}, "elapsed_seconds": 145.1862207999984}
+{"frames": 22784, "total": 64547, "hand_counts": {"0": 4044, "1": 18156, "2": 584}, "elapsed_seconds": 146.90142539999943}
+{"frames": 23040, "total": 64547, "hand_counts": {"0": 4064, "1": 18387, "2": 589}, "elapsed_seconds": 148.55947340000057}
+{"frames": 23296, "total": 64547, "hand_counts": {"0": 4090, "1": 18616, "2": 590}, "elapsed_seconds": 150.28249610000057}
+{"frames": 23552, "total": 64547, "hand_counts": {"0": 4138, "1": 18824, "2": 590}, "elapsed_seconds": 151.90759999999864}
+{"frames": 23808, "total": 64547, "hand_counts": {"0": 4218, "1": 19000, "2": 590}, "elapsed_seconds": 153.34324899999774}
+{"frames": 24064, "total": 64547, "hand_counts": {"0": 4281, "1": 19191, "2": 592}, "elapsed_seconds": 154.98995930000092}
+{"frames": 24320, "total": 64547, "hand_counts": {"0": 4359, "1": 19364, "2": 597}, "elapsed_seconds": 156.59891069999867}
+{"frames": 24576, "total": 64547, "hand_counts": {"0": 4451, "1": 19528, "2": 597}, "elapsed_seconds": 158.09479250000004}
+{"frames": 24832, "total": 64547, "hand_counts": {"0": 4515, "1": 19719, "2": 598}, "elapsed_seconds": 159.63144359999933}
+{"frames": 25088, "total": 64547, "hand_counts": {"0": 4545, "1": 19945, "2": 598}, "elapsed_seconds": 161.1121729000006}
+{"frames": 25344, "total": 64547, "hand_counts": {"0": 4576, "1": 20170, "2": 598}, "elapsed_seconds": 162.76592080000046}
+{"frames": 25600, "total": 64547, "hand_counts": {"0": 4609, "1": 20393, "2": 598}, "elapsed_seconds": 164.2751451999975}
+{"frames": 25856, "total": 64547, "hand_counts": {"0": 4638, "1": 20620, "2": 598}, "elapsed_seconds": 165.96316039999874}
+{"frames": 26112, "total": 64547, "hand_counts": {"0": 4669, "1": 20845, "2": 598}, "elapsed_seconds": 167.55876490000082}
+{"frames": 26368, "total": 64547, "hand_counts": {"0": 4672, "1": 21095, "2": 601}, "elapsed_seconds": 169.2452803999986}
+{"frames": 26624, "total": 64547, "hand_counts": {"0": 4714, "1": 21306, "2": 604}, "elapsed_seconds": 170.97098229999756}
+{"frames": 26880, "total": 64547, "hand_counts": {"0": 4781, "1": 21495, "2": 604}, "elapsed_seconds": 172.46115819999977}
+{"frames": 27136, "total": 64547, "hand_counts": {"0": 4800, "1": 21647, "2": 689}, "elapsed_seconds": 174.31563539999843}
+{"frames": 27392, "total": 64547, "hand_counts": {"0": 4824, "1": 21878, "2": 690}, "elapsed_seconds": 175.9393295000009}
+{"frames": 27648, "total": 64547, "hand_counts": {"0": 4862, "1": 22094, "2": 692}, "elapsed_seconds": 177.6047843999986}
+{"frames": 27904, "total": 64547, "hand_counts": {"0": 4906, "1": 22303, "2": 695}, "elapsed_seconds": 179.18691939999917}
+{"frames": 28160, "total": 64547, "hand_counts": {"0": 4937, "1": 22526, "2": 697}, "elapsed_seconds": 180.87656689999858}
+E0000 00:00:1796032274.811238   36824 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.793082069+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032274.983003   36840 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.968049825+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032275.215284   36848 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.187908551+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032275.902130   36828 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.893723808+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 28416, "total": 64547, "hand_counts": {"0": 4978, "1": 22741, "2": 697}, "elapsed_seconds": 182.3945789999998}
+{"frames": 28672, "total": 64547, "hand_counts": {"0": 5039, "1": 22935, "2": 698}, "elapsed_seconds": 184.12020929999926}
+{"frames": 28928, "total": 64547, "hand_counts": {"0": 5084, "1": 23146, "2": 698}, "elapsed_seconds": 185.64415530000042}
+{"frames": 29184, "total": 64547, "hand_counts": {"0": 5144, "1": 23342, "2": 698}, "elapsed_seconds": 187.1838590999978}
+{"frames": 29440, "total": 64547, "hand_counts": {"0": 5198, "1": 23541, "2": 701}, "elapsed_seconds": 188.80820799999856}
+{"frames": 29696, "total": 64547, "hand_counts": {"0": 5249, "1": 23746, "2": 701}, "elapsed_seconds": 190.4602500000001}
+{"frames": 29952, "total": 64547, "hand_counts": {"0": 5301, "1": 23950, "2": 701}, "elapsed_seconds": 192.05472879999797}
+{"frames": 30208, "total": 64547, "hand_counts": {"0": 5371, "1": 24136, "2": 701}, "elapsed_seconds": 193.58466869999756}
+{"frames": 30464, "total": 64547, "hand_counts": {"0": 5406, "1": 24357, "2": 701}, "elapsed_seconds": 195.32714599999963}
+{"frames": 30720, "total": 64547, "hand_counts": {"0": 5474, "1": 24544, "2": 702}, "elapsed_seconds": 196.9198241999984}
+{"frames": 30976, "total": 64547, "hand_counts": {"0": 5523, "1": 24750, "2": 703}, "elapsed_seconds": 198.5606974000002}
+{"frames": 31232, "total": 64547, "hand_counts": {"0": 5584, "1": 24945, "2": 703}, "elapsed_seconds": 200.31990949999818}
+{"frames": 31488, "total": 64547, "hand_counts": {"0": 5637, "1": 25146, "2": 705}, "elapsed_seconds": 202.06823509999958}
+{"frames": 31744, "total": 64547, "hand_counts": {"0": 5645, "1": 25394, "2": 705}, "elapsed_seconds": 203.88274760000058}
+{"frames": 32000, "total": 64547, "hand_counts": {"0": 5671, "1": 25622, "2": 707}, "elapsed_seconds": 205.7568680000004}
+{"frames": 32256, "total": 64547, "hand_counts": {"0": 5709, "1": 25839, "2": 708}, "elapsed_seconds": 207.5456744999974}
+{"frames": 32512, "total": 64547, "hand_counts": {"0": 5717, "1": 26087, "2": 708}, "elapsed_seconds": 209.5696805000007}
+{"frames": 32768, "total": 64547, "hand_counts": {"0": 5749, "1": 26311, "2": 708}, "elapsed_seconds": 211.46678529999917}
+{"frames": 33024, "total": 64547, "hand_counts": {"0": 5762, "1": 26553, "2": 709}, "elapsed_seconds": 213.0971572999988}
+{"frames": 33280, "total": 64547, "hand_counts": {"0": 5790, "1": 26778, "2": 712}, "elapsed_seconds": 214.8235765999998}
+{"frames": 33536, "total": 64547, "hand_counts": {"0": 5816, "1": 27005, "2": 715}, "elapsed_seconds": 216.5170227999988}
+{"frames": 33792, "total": 64547, "hand_counts": {"0": 5833, "1": 27238, "2": 721}, "elapsed_seconds": 218.18368499999997}
+{"frames": 34048, "total": 64547, "hand_counts": {"0": 5861, "1": 27462, "2": 725}, "elapsed_seconds": 219.81384649999745}
+{"frames": 34304, "total": 64547, "hand_counts": {"0": 5913, "1": 27662, "2": 729}, "elapsed_seconds": 221.4254249000005}
+{"frames": 34560, "total": 64547, "hand_counts": {"0": 5927, "1": 27903, "2": 730}, "elapsed_seconds": 223.02107179999803}
+{"frames": 34816, "total": 64547, "hand_counts": {"0": 5971, "1": 28113, "2": 732}, "elapsed_seconds": 224.57523769999898}
+{"frames": 35072, "total": 64547, "hand_counts": {"0": 6066, "1": 28271, "2": 735}, "elapsed_seconds": 226.0289859000004}
+{"frames": 35328, "total": 64547, "hand_counts": {"0": 6170, "1": 28419, "2": 739}, "elapsed_seconds": 227.49682570000004}
+{"frames": 35584, "total": 64547, "hand_counts": {"0": 6295, "1": 28548, "2": 741}, "elapsed_seconds": 228.89215440000044}
+{"frames": 35840, "total": 64547, "hand_counts": {"0": 6428, "1": 28670, "2": 742}, "elapsed_seconds": 230.35911560000022}
+{"frames": 36096, "total": 64547, "hand_counts": {"0": 6530, "1": 28824, "2": 742}, "elapsed_seconds": 231.7587984999991}
+{"frames": 36352, "total": 64547, "hand_counts": {"0": 6629, "1": 28979, "2": 744}, "elapsed_seconds": 233.17519829999947}
+{"frames": 36608, "total": 64547, "hand_counts": {"0": 6734, "1": 29128, "2": 746}, "elapsed_seconds": 234.61932629999865}
+{"frames": 36864, "total": 64547, "hand_counts": {"0": 6837, "1": 29278, "2": 749}, "elapsed_seconds": 235.97207379999963}
+{"frames": 37120, "total": 64547, "hand_counts": {"0": 6961, "1": 29408, "2": 751}, "elapsed_seconds": 237.28484150000077}
+{"frames": 37376, "total": 64547, "hand_counts": {"0": 7081, "1": 29543, "2": 752}, "elapsed_seconds": 238.65169790000073}
+{"frames": 37632, "total": 64547, "hand_counts": {"0": 7188, "1": 29692, "2": 752}, "elapsed_seconds": 240.05670719999762}
+E0000 00:00:1796032334.814796   36824 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.793082069+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032334.985578   36840 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.968049825+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032335.219135   36848 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.187908551+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 37888, "total": 64547, "hand_counts": {"0": 7297, "1": 29835, "2": 756}, "elapsed_seconds": 241.58360800000082}
+E0000 00:00:1796032335.905672   36828 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.893723808+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 38144, "total": 64547, "hand_counts": {"0": 7413, "1": 29974, "2": 757}, "elapsed_seconds": 242.9484193999997}
+{"frames": 38400, "total": 64547, "hand_counts": {"0": 7531, "1": 30111, "2": 758}, "elapsed_seconds": 244.3505714999992}
+{"frames": 38656, "total": 64547, "hand_counts": {"0": 7658, "1": 30240, "2": 758}, "elapsed_seconds": 245.7700569999979}
+{"frames": 38912, "total": 64547, "hand_counts": {"0": 7776, "1": 30378, "2": 758}, "elapsed_seconds": 247.2362968999987}
+{"frames": 39168, "total": 64547, "hand_counts": {"0": 7905, "1": 30505, "2": 758}, "elapsed_seconds": 248.7377959000005}
+{"frames": 39424, "total": 64547, "hand_counts": {"0": 7976, "1": 30689, "2": 759}, "elapsed_seconds": 250.4454528999995}
+{"frames": 39680, "total": 64547, "hand_counts": {"0": 8054, "1": 30867, "2": 759}, "elapsed_seconds": 252.09126950000064}
+{"frames": 39936, "total": 64547, "hand_counts": {"0": 8118, "1": 31058, "2": 760}, "elapsed_seconds": 253.7022326999977}
+{"frames": 40192, "total": 64547, "hand_counts": {"0": 8199, "1": 31232, "2": 761}, "elapsed_seconds": 255.21588580000025}
+{"frames": 40448, "total": 64547, "hand_counts": {"0": 8278, "1": 31408, "2": 762}, "elapsed_seconds": 256.8515504999996}
+{"frames": 40704, "total": 64547, "hand_counts": {"0": 8345, "1": 31597, "2": 762}, "elapsed_seconds": 258.4406640999987}
+{"frames": 40960, "total": 64547, "hand_counts": {"0": 8477, "1": 31721, "2": 762}, "elapsed_seconds": 259.74192199999743}
+{"frames": 41216, "total": 64547, "hand_counts": {"0": 8611, "1": 31843, "2": 762}, "elapsed_seconds": 261.0509020999998}
+{"frames": 41472, "total": 64547, "hand_counts": {"0": 8751, "1": 31959, "2": 762}, "elapsed_seconds": 262.3181541999984}
+{"frames": 41728, "total": 64547, "hand_counts": {"0": 8887, "1": 32079, "2": 762}, "elapsed_seconds": 263.61804330000086}
+{"frames": 41984, "total": 64547, "hand_counts": {"0": 9017, "1": 32203, "2": 764}, "elapsed_seconds": 264.98987439999837}
+{"frames": 42240, "total": 64547, "hand_counts": {"0": 9132, "1": 32344, "2": 764}, "elapsed_seconds": 266.44932379999955}
+{"frames": 42496, "total": 64547, "hand_counts": {"0": 9216, "1": 32516, "2": 764}, "elapsed_seconds": 267.9464912000003}
+{"frames": 42752, "total": 64547, "hand_counts": {"0": 9296, "1": 32690, "2": 766}, "elapsed_seconds": 269.3771521999988}
+{"frames": 43008, "total": 64547, "hand_counts": {"0": 9431, "1": 32809, "2": 768}, "elapsed_seconds": 270.58853779999845}
+{"frames": 43264, "total": 64547, "hand_counts": {"0": 9507, "1": 32988, "2": 769}, "elapsed_seconds": 272.03672299999744}
+{"frames": 43520, "total": 64547, "hand_counts": {"0": 9608, "1": 33142, "2": 770}, "elapsed_seconds": 273.4808950999977}
+{"frames": 43776, "total": 64547, "hand_counts": {"0": 9687, "1": 33318, "2": 771}, "elapsed_seconds": 275.0119804999995}
+{"frames": 44032, "total": 64547, "hand_counts": {"0": 9770, "1": 33489, "2": 773}, "elapsed_seconds": 276.5568179999973}
+{"frames": 44288, "total": 64547, "hand_counts": {"0": 9840, "1": 33671, "2": 777}, "elapsed_seconds": 278.02823100000023}
+{"frames": 44544, "total": 64547, "hand_counts": {"0": 9907, "1": 33859, "2": 778}, "elapsed_seconds": 279.6047056999996}
+{"frames": 44800, "total": 64547, "hand_counts": {"0": 9988, "1": 34030, "2": 782}, "elapsed_seconds": 281.1672197000007}
+{"frames": 45056, "total": 64547, "hand_counts": {"0": 10055, "1": 34216, "2": 785}, "elapsed_seconds": 282.6089346000008}
+{"frames": 45312, "total": 64547, "hand_counts": {"0": 10107, "1": 34418, "2": 787}, "elapsed_seconds": 284.1532507999982}
+{"frames": 45568, "total": 64547, "hand_counts": {"0": 10165, "1": 34616, "2": 787}, "elapsed_seconds": 285.6850158999987}
+{"frames": 45824, "total": 64547, "hand_counts": {"0": 10229, "1": 34808, "2": 787}, "elapsed_seconds": 287.28061610000077}
+{"frames": 46080, "total": 64547, "hand_counts": {"0": 10277, "1": 35016, "2": 787}, "elapsed_seconds": 288.8531046999997}
+{"frames": 46336, "total": 64547, "hand_counts": {"0": 10301, "1": 35247, "2": 788}, "elapsed_seconds": 290.4185847000008}
+{"frames": 46592, "total": 64547, "hand_counts": {"0": 10350, "1": 35454, "2": 788}, "elapsed_seconds": 292.04524169999786}
+{"frames": 46848, "total": 64547, "hand_counts": {"0": 10386, "1": 35674, "2": 788}, "elapsed_seconds": 293.6867220999993}
+{"frames": 47104, "total": 64547, "hand_counts": {"0": 10460, "1": 35856, "2": 788}, "elapsed_seconds": 295.24151039999924}
+{"frames": 47360, "total": 64547, "hand_counts": {"0": 10489, "1": 36082, "2": 789}, "elapsed_seconds": 296.88518939999994}
+{"frames": 47616, "total": 64547, "hand_counts": {"0": 10531, "1": 36296, "2": 789}, "elapsed_seconds": 298.61219809999966}
+{"frames": 47872, "total": 64547, "hand_counts": {"0": 10582, "1": 36501, "2": 789}, "elapsed_seconds": 300.1569328999976}
+E0000 00:00:1796032394.820564   36824 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.793082069+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032394.991042   36840 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.968049825+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032395.225386   36848 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.187908551+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 48128, "total": 64547, "hand_counts": {"0": 10638, "1": 36699, "2": 791}, "elapsed_seconds": 301.6844337000002}
+E0000 00:00:1796032395.907477   36828 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.893723808+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 48384, "total": 64547, "hand_counts": {"0": 10659, "1": 36934, "2": 791}, "elapsed_seconds": 303.4038718999982}
+{"frames": 48640, "total": 64547, "hand_counts": {"0": 10692, "1": 37156, "2": 792}, "elapsed_seconds": 304.9237175999988}
+{"frames": 48896, "total": 64547, "hand_counts": {"0": 10718, "1": 37384, "2": 794}, "elapsed_seconds": 306.59559439999794}
+{"frames": 49152, "total": 64547, "hand_counts": {"0": 10747, "1": 37611, "2": 794}, "elapsed_seconds": 308.05031919999965}
+{"frames": 49408, "total": 64547, "hand_counts": {"0": 10758, "1": 37856, "2": 794}, "elapsed_seconds": 309.7099731999988}
+{"frames": 49664, "total": 64547, "hand_counts": {"0": 10763, "1": 38106, "2": 795}, "elapsed_seconds": 311.36548799999946}
+{"frames": 49920, "total": 64547, "hand_counts": {"0": 10780, "1": 38344, "2": 796}, "elapsed_seconds": 312.97048559999894}
+{"frames": 50176, "total": 64547, "hand_counts": {"0": 10810, "1": 38567, "2": 799}, "elapsed_seconds": 314.6296053999977}
+{"frames": 50432, "total": 64547, "hand_counts": {"0": 10864, "1": 38764, "2": 804}, "elapsed_seconds": 316.1943691999986}
+{"frames": 50688, "total": 64547, "hand_counts": {"0": 10938, "1": 38944, "2": 806}, "elapsed_seconds": 317.8389681000008}
+{"frames": 50944, "total": 64547, "hand_counts": {"0": 11002, "1": 39132, "2": 810}, "elapsed_seconds": 319.48819739999817}
+{"frames": 51200, "total": 64547, "hand_counts": {"0": 11092, "1": 39295, "2": 813}, "elapsed_seconds": 321.0624678999993}
+{"frames": 51456, "total": 64547, "hand_counts": {"0": 11169, "1": 39473, "2": 814}, "elapsed_seconds": 322.67467860000033}
+{"frames": 51712, "total": 64547, "hand_counts": {"0": 11231, "1": 39664, "2": 817}, "elapsed_seconds": 324.30484309999883}
+{"frames": 51968, "total": 64547, "hand_counts": {"0": 11285, "1": 39865, "2": 818}, "elapsed_seconds": 325.8816117999995}
+{"frames": 52224, "total": 64547, "hand_counts": {"0": 11299, "1": 40098, "2": 827}, "elapsed_seconds": 327.5208930000008}
+{"frames": 52480, "total": 64547, "hand_counts": {"0": 11326, "1": 40322, "2": 832}, "elapsed_seconds": 329.13516959999833}
+{"frames": 52736, "total": 64547, "hand_counts": {"0": 11344, "1": 40559, "2": 833}, "elapsed_seconds": 330.7457878999994}
+{"frames": 52992, "total": 64547, "hand_counts": {"0": 11361, "1": 40788, "2": 843}, "elapsed_seconds": 332.4332127999987}
+{"frames": 53248, "total": 64547, "hand_counts": {"0": 11380, "1": 41021, "2": 847}, "elapsed_seconds": 334.1115073000001}
+{"frames": 53504, "total": 64547, "hand_counts": {"0": 11402, "1": 41252, "2": 850}, "elapsed_seconds": 335.76024829999733}
+{"frames": 53760, "total": 64547, "hand_counts": {"0": 11404, "1": 41506, "2": 850}, "elapsed_seconds": 337.3838333999993}
+{"frames": 54016, "total": 64547, "hand_counts": {"0": 11423, "1": 41735, "2": 858}, "elapsed_seconds": 339.0647723000002}
+{"frames": 54272, "total": 64547, "hand_counts": {"0": 11455, "1": 41954, "2": 863}, "elapsed_seconds": 340.6370511999994}
+{"frames": 54528, "total": 64547, "hand_counts": {"0": 11474, "1": 42184, "2": 870}, "elapsed_seconds": 342.2290346000009}
+{"frames": 54784, "total": 64547, "hand_counts": {"0": 11493, "1": 42416, "2": 875}, "elapsed_seconds": 343.8749199999984}
+{"frames": 55040, "total": 64547, "hand_counts": {"0": 11526, "1": 42633, "2": 881}, "elapsed_seconds": 345.4631079999999}
+{"frames": 55296, "total": 64547, "hand_counts": {"0": 11548, "1": 42866, "2": 882}, "elapsed_seconds": 347.0650229999992}
+{"frames": 55552, "total": 64547, "hand_counts": {"0": 11585, "1": 43085, "2": 882}, "elapsed_seconds": 348.6756652999975}
+{"frames": 55808, "total": 64547, "hand_counts": {"0": 11604, "1": 43320, "2": 884}, "elapsed_seconds": 350.32571019999887}
+{"frames": 56064, "total": 64547, "hand_counts": {"0": 11638, "1": 43540, "2": 886}, "elapsed_seconds": 351.93608999999924}
+{"frames": 56320, "total": 64547, "hand_counts": {"0": 11722, "1": 43712, "2": 886}, "elapsed_seconds": 353.58704170000055}
+{"frames": 56576, "total": 64547, "hand_counts": {"0": 11856, "1": 43831, "2": 889}, "elapsed_seconds": 355.05325470000025}
+{"frames": 56832, "total": 64547, "hand_counts": {"0": 11983, "1": 43960, "2": 889}, "elapsed_seconds": 356.5779705999994}
+{"frames": 57088, "total": 64547, "hand_counts": {"0": 12118, "1": 44080, "2": 890}, "elapsed_seconds": 358.2054965999996}
+{"frames": 57344, "total": 64547, "hand_counts": {"0": 12249, "1": 44205, "2": 890}, "elapsed_seconds": 359.6150340999993}
+E0000 00:00:1796032454.833919   36824 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.793082069+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 57600, "total": 64547, "hand_counts": {"0": 12390, "1": 44320, "2": 890}, "elapsed_seconds": 361.21366569999736}
+E0000 00:00:1796032455.004575   36840 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:14.968049825+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032455.238800   36848 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.187908551+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+E0000 00:00:1796032455.914824   36828 portable_clearcut_uploader.cc:90] Failed to send to clearcut: FAILED_PRECONDITION: Not valid for uploading until: 2026-11-30T10:04:15.893723808+00:00
+=== Source Location Trace: ===
+wireless/android/play/playlog/cplusplus/portable_clearcut_uploader.cc:180
+{"frames": 57856, "total": 64547, "hand_counts": {"0": 12530, "1": 44436, "2": 890}, "elapsed_seconds": 362.75183319999996}
+{"frames": 58112, "total": 64547, "hand_counts": {"0": 12565, "1": 44653, "2": 894}, "elapsed_seconds": 364.3390717999973}
+{"frames": 58368, "total": 64547, "hand_counts": {"0": 12620, "1": 44850, "2": 898}, "elapsed_seconds": 366.0752347999987}
+{"frames": 58624, "total": 64547, "hand_counts": {"0": 12671, "1": 45050, "2": 903}, "elapsed_seconds": 367.7596479999993}
+{"frames": 58880, "total": 64547, "hand_counts": {"0": 12728, "1": 45249, "2": 903}, "elapsed_seconds": 369.38009989999773}
+{"frames": 59136, "total": 64547, "hand_counts": {"0": 12776, "1": 45456, "2": 904}, "elapsed_seconds": 371.0598322000005}
+{"frames": 59392, "total": 64547, "hand_counts": {"0": 12832, "1": 45655, "2": 905}, "elapsed_seconds": 372.67025269999795}
+{"frames": 59648, "total": 64547, "hand_counts": {"0": 12886, "1": 45855, "2": 907}, "elapsed_seconds": 374.31298999999854}
+{"frames": 59904, "total": 64547, "hand_counts": {"0": 12901, "1": 46093, "2": 910}, "elapsed_seconds": 376.0132655999987}
+{"frames": 60160, "total": 64547, "hand_counts": {"0": 12943, "1": 46307, "2": 910}, "elapsed_seconds": 377.6470076000005}
+{"frames": 60416, "total": 64547, "hand_counts": {"0": 13004, "1": 46500, "2": 912}, "elapsed_seconds": 379.12624399999913}
+{"frames": 60672, "total": 64547, "hand_counts": {"0": 13032, "1": 46728, "2": 912}, "elapsed_seconds": 380.74752810000064}
+{"frames": 60928, "total": 64547, "hand_counts": {"0": 13080, "1": 46936, "2": 912}, "elapsed_seconds": 382.3562901999976}
+{"frames": 61184, "total": 64547, "hand_counts": {"0": 13111, "1": 47161, "2": 912}, "elapsed_seconds": 383.974209}
+{"frames": 61440, "total": 64547, "hand_counts": {"0": 13261, "1": 47267, "2": 912}, "elapsed_seconds": 385.377218499998}
+{"frames": 61696, "total": 64547, "hand_counts": {"0": 13353, "1": 47431, "2": 912}, "elapsed_seconds": 386.8847277999994}
+{"frames": 61952, "total": 64547, "hand_counts": {"0": 13375, "1": 47665, "2": 912}, "elapsed_seconds": 388.4887982}
+{"frames": 62208, "total": 64547, "hand_counts": {"0": 13437, "1": 47859, "2": 912}, "elapsed_seconds": 390.04453979999744}
+{"frames": 62464, "total": 64547, "hand_counts": {"0": 13459, "1": 48093, "2": 912}, "elapsed_seconds": 391.6931633999993}
+{"frames": 62720, "total": 64547, "hand_counts": {"0": 13496, "1": 48312, "2": 912}, "elapsed_seconds": 393.3832005999975}
+{"frames": 62976, "total": 64547, "hand_counts": {"0": 13549, "1": 48514, "2": 913}, "elapsed_seconds": 394.9371976000002}
+{"frames": 63232, "total": 64547, "hand_counts": {"0": 13612, "1": 48701, "2": 919}, "elapsed_seconds": 396.4545876999982}
+{"frames": 63488, "total": 64547, "hand_counts": {"0": 13669, "1": 48897, "2": 922}, "elapsed_seconds": 397.93690849999984}
+{"frames": 63744, "total": 64547, "hand_counts": {"0": 13733, "1": 49087, "2": 924}, "elapsed_seconds": 399.52021239999885}
+{"frames": 64000, "total": 64547, "hand_counts": {"0": 13840, "1": 49235, "2": 925}, "elapsed_seconds": 400.92193549999865}
+{"frames": 64256, "total": 64547, "hand_counts": {"0": 13937, "1": 49394, "2": 925}, "elapsed_seconds": 402.37751969999954}
+{"frames": 64512, "total": 64547, "hand_counts": {"0": 14016, "1": 49565, "2": 931}, "elapsed_seconds": 404.03656299999784}
+{"frames": 64547, "total": 64547, "hand_counts": {"0": 14034, "1": 49582, "2": 931}, "elapsed_seconds": 404.13114889999997}
+{"status": "complete", "audit_only": false, "pipeline": {"manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb", "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1", "mediapipe": "0.10.35", "running_mode": "IMAGE; independent sampled frames; no tracking state", "num_hands": 2, "confidence": 0.5, "feature_dimensions": 72, "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c", "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3", "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px", "hand_selection": "all predicted hands, up to two; independent of action labels", "missing": "zero features and observed mask=0; keep all clips"}, "pipeline_sha256": "37e422ac8939127534b64e89a8f3f1eb85d35da9264c730de010532ad8f82aed", "frames_expected": 64547, "splits": ["train", "val"], "test_opened": false, "frames": 64547, "hand_counts": {"0": 14034, "1": 49582, "2": 931}, "data_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90", "elapsed_seconds": 405.4325824999978}

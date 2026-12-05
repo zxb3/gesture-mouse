@@ -1,0 +1,13 @@
+{
+  "frames": 16,
+  "predictions": 16,
+  "mediapipe_imported": false,
+  "system_input_sent": false,
+  "continuous_video_false_clicks": "not_measured",
+  "elapsed_seconds": 1.5205548999947496,
+  "purpose": "software integration only",
+  "classifier_random_initialized_software_fixture": true,
+  "pose_model": "existing trained YOLO domain model",
+  "source": "16 uniformly sampled IPN TRAIN frames encoded as video; not continuous original timing",
+  "recognition_accuracy": "not_measured"
+}

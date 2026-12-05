@@ -1,0 +1,35 @@
+{
+  "status": "complete",
+  "audit_only": false,
+  "pipeline": {
+    "estimator": "fine-tuned YOLO11n-Pose",
+    "ultralytics": "8.4.96",
+    "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+    "model_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+    "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "adapter_code_sha256": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+    "extract_code_sha256": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+    "imgsz": 640,
+    "box_confidence": 0.25,
+    "palm_confidence": 0.25,
+    "coordinate_mode": "2D XY only; all z entries explicitly zero; third YOLO channel is confidence",
+    "hand_selection": "up to two valid score-ranked hands; label-independent",
+    "missing": "zero features; retain all clips",
+    "feature_dimensions": 72
+  },
+  "pipeline_sha256": "2d06481e3d0c443e06d4d208d3d1692b5977066f8c02a846b9c608f834113d5f",
+  "frames_expected": 64547,
+  "splits": [
+    "train",
+    "val"
+  ],
+  "test_opened": false,
+  "frames": 64547,
+  "hand_counts": {
+    "0": 9446,
+    "1": 53181,
+    "2": 1920
+  },
+  "data_sha256": "6eefa7183ae392d14b7615f2decb2460f5acc4b3453dafc9b649e9fce3a09f5c",
+  "elapsed_seconds": 186.08323596196715
+}

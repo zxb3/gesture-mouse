@@ -1,0 +1,7 @@
+{
+  "previous_job": "230994",
+  "current_job": "231004",
+  "reason": "Initial validation was waiting for a missing plotting font download; copied existing Arial.ttf locally and restarted before first training epoch",
+  "font_sha256": "525979822591a3447cfc49d943d6f7683508e25543407871c0ed8fed05fd2bd9",
+  "training_protocol_changed": false
+}

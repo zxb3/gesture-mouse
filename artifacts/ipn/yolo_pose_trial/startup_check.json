@@ -1,0 +1,39 @@
+{
+  "job_id": "225094",
+  "epochs_recorded": 3,
+  "latest": {
+    "epoch": "3",
+    "time": "318.553",
+    "train/box_loss": "1.01629",
+    "train/pose_loss": "5.06933",
+    "train/kobj_loss": "0.30669",
+    "train/cls_loss": "0.67074",
+    "train/dfl_loss": "1.41345",
+    "metrics/precision(B)": "0.90949",
+    "metrics/recall(B)": "0.89521",
+    "metrics/mAP50(B)": "0.95671",
+    "metrics/mAP50-95(B)": "0.6982",
+    "metrics/precision(P)": "0.81104",
+    "metrics/recall(P)": "0.55041",
+    "metrics/mAP50(P)": "0.56087",
+    "metrics/mAP50-95(P)": "0.28052",
+    "val/box_loss": "1.02543",
+    "val/pose_loss": "4.27775",
+    "val/kobj_loss": "0.10413",
+    "val/cls_loss": "0.60129",
+    "val/dfl_loss": "1.36525",
+    "lr/pg0": "0.000995513",
+    "lr/pg1": "0.000995513",
+    "lr/pg2": "0.0010541"
+  },
+  "initialization_evidence": [
+    "Ultralytics 8.4.96 \ud83d\ude80 Python-3.10.20 torch-2.11.0+cu130 CUDA:0 (NVIDIA GeForce RTX 5090, 32109MiB)",
+    "Overriding model.yaml kpt_shape=[17, 3] with kpt_shape=[21, 3]",
+    "Overriding model.yaml nc=80 with nc=1",
+    "Transferred 505/541 items from pretrained weights"
+  ],
+  "dataset_audit": {
+    "train": 18188,
+    "val": 7790
+  }
+}

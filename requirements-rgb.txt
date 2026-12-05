@@ -1,0 +1,6 @@
+# Experimental RGB classifiers and optional YOLO hand cropping; no MediaPipe.
+# For laptop CPU inference, install torch from the CPU index before this file.
+torch==2.11.0
+numpy>=2,<3
+opencv-python>=4.13,<6
+ultralytics==8.4.96

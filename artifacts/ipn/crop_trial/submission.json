@@ -1,0 +1,38 @@
+{
+  "job_id": "217205",
+  "status": "submitted",
+  "test_opened": false,
+  "plan": {
+    "experiment": "hand crop ablation",
+    "date": "2026-11-29",
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_trial": false,
+    "epochs": 50,
+    "variants": [
+      "frame",
+      "temporal"
+    ],
+    "imgsz": 160,
+    "batch": 16,
+    "seed": 42,
+    "existing_baseline": "gpu_20261129 full frame",
+    "source_sha256": {
+      "crop_rgb.py": "a2bbdd55012aed68e9edd5a0c970a850ae125d47fd1643e15ec28aebd08965fe",
+      "train_rgb.py": "f352cfc4af9834f4ff5a72f696f4711304384071bac59584c280d421627f41bc",
+      "rgb_model.py": "9ef6c6a45bd96a1b03980a2bcb151f1b7a879ed7f351ad2fba4d68bd51e99680",
+      "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+      "diagnose_rgb_fit.py": "cc8d147e132caa5fd954d95a8e348f1eacbdcb84d5944137d4bcd9f4a535bf6e",
+      "summarize_crop_trial.py": "d73ede517d40a696bb2de3bcddd1e951efe5629a49cf98ac1423d0fdb6e9ac5e",
+      "crop_rgb.slurm": "0c10e0d248a90a0d120ea72f3b79b07966afaf926008e9f107857f0043ceec25"
+    },
+    "code_archive_sha256": "63016ab54e53297ea050a09058439be7ad6975e5231325951c1e21adb8c74b2a",
+    "pilot_frames": 60,
+    "pilot_modes": {
+      "detected": 56,
+      "held": 2,
+      "full_frame": 2
+    },
+    "local_tests_passed": 46,
+    "visual_audit": "artifacts/ipn/crop_trial/audit_examples.png"
+  }
+}

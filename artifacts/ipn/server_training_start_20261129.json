@@ -1,0 +1,64 @@
+{
+  "observed_unix": 1795937597.8460562,
+  "purpose": "Confirm GPU startup and sequential experiment handoff; not final model evaluation",
+  "launcher": {
+    "status": "submitted",
+    "pid": 3353157,
+    "started_unix": 1795934580.8588092,
+    "uploaded_bytes": 1039743837,
+    "expected_bytes": 1039743837,
+    "updated_unix": 1795937240.0017648,
+    "verified_frames": 90211,
+    "clips": 5649,
+    "data_sha256": "7d60771d673c0439cbc7bd56dd52c32088f98c63888d4e537a05085951be670b",
+    "code_sha256": {
+      "train_rgb.py": "5fd15b367fe0b5ac774ac276c081b95e3dc1a82415bd9e5c8cf35d62007971dd",
+      "rgb_model.py": "9ef6c6a45bd96a1b03980a2bcb151f1b7a879ed7f351ad2fba4d68bd51e99680",
+      "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+      "select_rgb_model.py": "0c926f6a4bd4e77477ae5a1ab4aa61a9cbe05ba78d6eddf5c34e006053817423",
+      "run_rgb_experiments.py": "49d3ed9a7c63ff0e57c7fc30f828a95b741b58324f0be7117b737dfae9b9546d",
+      "train_rgb.slurm": "a20dcabec7879586d2f63e3747f32a010b828145b7bbcbc5f8dc865369223868",
+      "evaluate_rgb.slurm": "7c8c4c521ddfa1ff203b231c28fda3e2902388e090cbf854617c9f0581b69979",
+      "RGB_README.md": "4a6d30989dece09b8c781039870f3ec73da9ffd60977f60dba019815c48e8e79"
+    },
+    "training_job": "215367",
+    "evaluation_job": "215368"
+  },
+  "runs": [
+    {
+      "variant": "frame",
+      "device": "cuda:0",
+      "epochs_recorded": 50,
+      "latest_epoch": {
+        "epoch": 50,
+        "train_loss": 2.2954685120389775,
+        "val_accuracy": 0.1296551724137931,
+        "val_macro_f1": 0.06553989397822513,
+        "elapsed_seconds": 117.27546312101185
+      },
+      "best_checkpoint_exists": true,
+      "last_checkpoint_exists": true
+    },
+    {
+      "variant": "mean",
+      "device": "cuda:0",
+      "epochs_recorded": 4,
+      "latest_epoch": {
+        "epoch": 4,
+        "train_loss": 2.6410020602058775,
+        "val_accuracy": 0.2082758620689655,
+        "val_macro_f1": 0.043123432707881285,
+        "elapsed_seconds": 127.65902159002144
+      },
+      "best_checkpoint_exists": true,
+      "last_checkpoint_exists": true
+    }
+  ],
+  "queue": "             JOBID      STATE       TIME             NODELIST(REASON)\n      215367_[2%1]    PENDING       0:00          (JobArrayTaskLimit)\n            215368    PENDING       0:00                 (Dependency)\n          215367_1    RUNNING       3:08                      anode12\n",
+  "errors": {
+    "rgb-215367_0.log": [],
+    "rgb-215367_1.log": []
+  },
+  "client_model_replaced": false,
+  "live_interaction": "not_measured"
+}

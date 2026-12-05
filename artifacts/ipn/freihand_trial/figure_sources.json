@@ -1,0 +1,64 @@
+{
+  "comparison_sha256": "afe00387493cd79b3897bfed5011735bce8d5cefc15bc7c06724370c37d4bcb0",
+  "row_names": [
+    "MediaPipe XY + TCN",
+    "Prior YOLO + IPN adaptation",
+    "FreiHAND pose + TCN",
+    "FreiHAND + IPN adaptation"
+  ],
+  "row_metrics": [
+    {
+      "name": "MediaPipe 2D",
+      "validation_accuracy": 0.8055172413793104,
+      "validation_macro_f1": 0.7227971368357616,
+      "validation_clips": 725,
+      "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+      "parameters": 176910,
+      "selected_epoch": 34,
+      "click_f1": {
+        "G01": 0.53125,
+        "G02": 0.5901639344262296
+      }
+    },
+    {
+      "name": "YOLO-Pose domain adapted",
+      "validation_accuracy": 0.7503448275862069,
+      "validation_macro_f1": 0.7061834477682046,
+      "validation_clips": 725,
+      "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+      "parameters": 176910,
+      "selected_epoch": 24,
+      "click_f1": {
+        "G01": 0.42857142857142855,
+        "G02": 0.6206896551724138
+      }
+    },
+    {
+      "name": "FreiHAND pose, without IPN adaptation",
+      "validation_accuracy": 0.5903448275862069,
+      "validation_macro_f1": 0.5473158767324321,
+      "validation_clips": 725,
+      "checkpoint_sha256": "c91cf088e2675325bbeb021eda75898d2981e7ca8e01bf32c1c42d14d5c1c1cf",
+      "parameters": 176910,
+      "selected_epoch": 38,
+      "click_f1": {
+        "G01": 0.2857142857142857,
+        "G02": 0.39999999999999997
+      }
+    },
+    {
+      "name": "FreiHAND pose + matched IPN adaptation",
+      "validation_accuracy": 0.7255172413793104,
+      "validation_macro_f1": 0.6987414537335389,
+      "validation_clips": 725,
+      "checkpoint_sha256": "c50024591d6e390ef63a7caa417ae737abecee4eb95948b0be27aed28e90c9ae",
+      "parameters": 176910,
+      "selected_epoch": 24,
+      "click_f1": {
+        "G01": 0.4814814814814815,
+        "G02": 0.6086956521739131
+      }
+    }
+  ],
+  "plot_source_sha256": "73244b5e9b8add0b850afb4f1ccc4914e8380131d62c46bbc4dc239c58d1e40e"
+}

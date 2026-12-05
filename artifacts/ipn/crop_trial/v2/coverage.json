@@ -1,0 +1,235 @@
+{
+  "purpose": "detector coverage audit, not ground-truth detection accuracy",
+  "test_opened": false,
+  "pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+  "frames": 64547,
+  "per_action_modes": {
+    "D0X": {
+      "full_frame": 9470,
+      "detected": 5224
+    },
+    "G11": {
+      "full_frame": 188,
+      "detected": 2180
+    },
+    "B0B": {
+      "detected": 8926,
+      "full_frame": 2961
+    },
+    "G04": {
+      "detected": 1838,
+      "full_frame": 543
+    },
+    "G05": {
+      "detected": 1943,
+      "full_frame": 425
+    },
+    "G03": {
+      "detected": 2041,
+      "full_frame": 326
+    },
+    "B0A": {
+      "detected": 8771,
+      "full_frame": 3141
+    },
+    "G02": {
+      "detected": 2094,
+      "full_frame": 274
+    },
+    "G08": {
+      "full_frame": 286,
+      "detected": 2082
+    },
+    "G06": {
+      "detected": 1883,
+      "full_frame": 485
+    },
+    "G10": {
+      "detected": 2163,
+      "full_frame": 205
+    },
+    "G09": {
+      "full_frame": 272,
+      "detected": 2096
+    },
+    "G07": {
+      "detected": 2183,
+      "full_frame": 185
+    },
+    "G01": {
+      "detected": 2021,
+      "full_frame": 341
+    }
+  },
+  "example_rule": "minimum SHA-256 of seed 42 + video + segment start for each split/class",
+  "examples": [
+    {
+      "split": "train",
+      "label": "B0A",
+      "video": "4CM11_1_R_#16",
+      "start": 529
+    },
+    {
+      "split": "train",
+      "label": "B0B",
+      "video": "4CM11_5_L_#11",
+      "start": 452
+    },
+    {
+      "split": "train",
+      "label": "D0X",
+      "video": "4CM11_23_R_#26",
+      "start": 886
+    },
+    {
+      "split": "train",
+      "label": "G01",
+      "video": "1CV12_8_R_#86",
+      "start": 857
+    },
+    {
+      "split": "train",
+      "label": "G02",
+      "video": "4CM11_15_R_#27",
+      "start": 70
+    },
+    {
+      "split": "train",
+      "label": "G03",
+      "video": "4CM11_5_L_#9",
+      "start": 1045
+    },
+    {
+      "split": "train",
+      "label": "G04",
+      "video": "4CM11_19_R_#17",
+      "start": 1524
+    },
+    {
+      "split": "train",
+      "label": "G05",
+      "video": "1CV12_13_R_#94",
+      "start": 489
+    },
+    {
+      "split": "train",
+      "label": "G06",
+      "video": "4CM11_15_R_#27",
+      "start": 2987
+    },
+    {
+      "split": "train",
+      "label": "G07",
+      "video": "4CM11_11_R_#2",
+      "start": 110
+    },
+    {
+      "split": "train",
+      "label": "G08",
+      "video": "1CM42_12_R_#157",
+      "start": 2015
+    },
+    {
+      "split": "train",
+      "label": "G09",
+      "video": "4CM11_29_R_#60",
+      "start": 2068
+    },
+    {
+      "split": "train",
+      "label": "G10",
+      "video": "1CV12_1_R_#67",
+      "start": 620
+    },
+    {
+      "split": "train",
+      "label": "G11",
+      "video": "4CM11_29_R_#57",
+      "start": 14
+    },
+    {
+      "split": "val",
+      "label": "B0A",
+      "video": "1CV12_22_R_#115",
+      "start": 2528
+    },
+    {
+      "split": "val",
+      "label": "B0B",
+      "video": "4CM11_14_R_#24",
+      "start": 2292
+    },
+    {
+      "split": "val",
+      "label": "D0X",
+      "video": "4CM11_14_R_#23",
+      "start": 1902
+    },
+    {
+      "split": "val",
+      "label": "G01",
+      "video": "1CM42_32_R_#170",
+      "start": 492
+    },
+    {
+      "split": "val",
+      "label": "G02",
+      "video": "1CM42_6_R_#161",
+      "start": 4032
+    },
+    {
+      "split": "val",
+      "label": "G03",
+      "video": "4CM11_14_R_#21",
+      "start": 3641
+    },
+    {
+      "split": "val",
+      "label": "G04",
+      "video": "1CV12_22_R_#113",
+      "start": 521
+    },
+    {
+      "split": "val",
+      "label": "G05",
+      "video": "4CM11_14_R_#21",
+      "start": 543
+    },
+    {
+      "split": "val",
+      "label": "G06",
+      "video": "1CM42_18_R_#178",
+      "start": 2821
+    },
+    {
+      "split": "val",
+      "label": "G07",
+      "video": "1CM42_18_R_#177",
+      "start": 2553
+    },
+    {
+      "split": "val",
+      "label": "G08",
+      "video": "4CM11_14_R_#21",
+      "start": 976
+    },
+    {
+      "split": "val",
+      "label": "G09",
+      "video": "1CM42_3_R_#194",
+      "start": 962
+    },
+    {
+      "split": "val",
+      "label": "G10",
+      "video": "4CM11_14_R_#22",
+      "start": 2948
+    },
+    {
+      "split": "val",
+      "label": "G11",
+      "video": "1CM42_18_R_#177",
+      "start": 942
+    }
+  ]
+}

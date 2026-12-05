@@ -1,0 +1,19 @@
+{
+  "status": "complete",
+  "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html",
+  "archive_url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2.zip",
+  "full_archive_bytes": 3881833583,
+  "actual_bytes_received": 36019744,
+  "samples": 12,
+  "unique_sample_count": 32560,
+  "full_archive_downloaded": false,
+  "full_archive_checksum_verified": false,
+  "member_crc_checked_by_zipfile": true,
+  "annotation_source": "official FreiHAND annotations; not MediaPipe",
+  "training_xyz_member_sha256": "a81fa216a316cfeedd3d8fd3dc74f2bd935a5aeb01bdd09c3274a08efd69f57c",
+  "training_K_member_sha256": "4489ebaabfdb699225e659a99477fd908575a895b4dab5ccc7f32c59dcc9035b",
+  "projection": "uv = (K @ xyz)[:2] / (K @ xyz)[2]; image_id = unique_id + version*32560",
+  "projection_reference": "https://github.com/lmb-freiburg/freihand/blob/master/utils/fh_utils.py",
+  "terms": "Research only, non-commercial; cite Zimmermann et al., ICCV 2019",
+  "model_training_started": false
+}

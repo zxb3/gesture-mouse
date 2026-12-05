@@ -1,0 +1,6 @@
+Creating new Ultralytics Settings v0.0.6 file ✅ 
+View Ultralytics Settings with 'yolo settings' or at '/home/scc/pb24000230/dl/final_lab/gesture_mouse_freihand_20261201/.ultralytics/Ultralytics/settings.json'
+Update Settings with 'yolo settings key=value', i.e. 'yolo settings runs_dir=path/to/dir'. For help see https://docs.ultralytics.com/quickstart/#ultralytics-settings.
+Ultralytics 8.4.96 🚀 Python-3.10.20 torch-2.11.0+cu130 CUDA:0 (NVIDIA GeForce RTX 5090, 32109MiB)
+YOLO11n-pose summary (fused): 110 layers, 2,956,000 parameters, 0 gradients, 7.8 GFLOPs
+[2026-12-01T22:06:50.313] error: *** JOB 230994 ON anode07 CANCELLED AT 2026-12-01T22:06:50 DUE to SIGNAL Terminated ***

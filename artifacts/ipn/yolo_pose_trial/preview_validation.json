@@ -1,0 +1,20 @@
+{
+  "purpose": "software replay, not camera/click accuracy",
+  "source": "16 sampled training frames",
+  "metrics": {
+    "frames": 16,
+    "predictions": 16,
+    "elapsed_seconds": 3.5242453000100795,
+    "pipeline_fps": 4.539979098490743,
+    "variant": "temporal",
+    "classifier_device": "cpu",
+    "landmark_device": "cpu",
+    "sample_ms": 100,
+    "system_input_sent": false,
+    "live_interaction_accuracy": "not_measured",
+    "mediapipe_imported": false,
+    "deployment_requires_mediapipe": false
+  },
+  "pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+  "classifier_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af"
+}

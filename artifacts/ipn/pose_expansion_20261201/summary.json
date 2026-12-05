@@ -1,0 +1,45 @@
+{
+  "date": "2026-12-01",
+  "status": "complete_and_verified",
+  "local_dataset": "D:\\Code\\dl\\final_lab\\gesture_mouse\\data\\ipn_pose_expanded_20261201",
+  "local_preview": "D:\\Code\\dl\\final_lab\\gesture_mouse\\data\\ipn_pose_expanded_20261201\\preview\\index.html",
+  "counts": {
+    "train": 18432,
+    "val": 4608
+  },
+  "requested_frames": 121815,
+  "new_teacher_frames": 68854,
+  "teacher_cache_sha256": "7409fe071c45784f534f3857f4bc72bce79f529fc27268f8cfeb9b302f43d64c",
+  "sample_manifest_sha256": "26ad0d0533bf374e46901a222f3587197edd58ec43ecf834a03611064df3c606",
+  "new_tests_passed": 5,
+  "validation": {
+    "status": "passed",
+    "images_verified": 23040,
+    "hand_annotations_verified": 23435,
+    "all_image_and_label_hashes_checked": true,
+    "original_training_frame_provenance_checked": 121815,
+    "group_counts": {
+      "train": 24,
+      "val": 6
+    },
+    "exact_image_duplicates": 0,
+    "offline_gallery_javascript_syntax_checked": true,
+    "sample_manifest_sha256": "26ad0d0533bf374e46901a222f3587197edd58ec43ecf834a03611064df3c606",
+    "manual_keypoint_accuracy": "not_measured",
+    "model_training_started": false,
+    "validation_code_sha256": "7fe8ce3b517d9bfe171244ebe62ff94c099a5169733e92c5d43dbe223f00f296"
+  },
+  "source_sha256": {
+    "expand_ipn_pose.py": "924a8d4d0ad0c0d6e996f1402f30b817766e17122ca63e1e68b9a0a24fc2ffb5",
+    "export_expanded_pose.py": "173b968fe5afc81971baa31f25c38d035fde2a0855f202a67da0bc6d1f659083",
+    "validate_expanded_pose.py": "7fe8ce3b517d9bfe171244ebe62ff94c099a5169733e92c5d43dbe223f00f296",
+    "extract_landmarks.py": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+    "landmark_features.py": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "fetch_ipn.py": "9309ded0629371bb03ef2ac1813dd9629bc0f52d4b59365fd3d0e598ab12ea80",
+    "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+    "audit_landmarks.py": "41fc64390111662fd8ce776cf396372986c97418318148f04744cbbefdcb3e35",
+    "tests/test_pose_expansion.py": "e69d2dba4be00af9a04fe2ca632e98e402f4f0bd343481e42f4e505383488fe5"
+  },
+  "model_training_started": false,
+  "manual_keypoint_accuracy": "not_measured"
+}

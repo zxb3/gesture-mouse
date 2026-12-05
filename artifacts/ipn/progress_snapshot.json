@@ -1,0 +1,443 @@
+{
+  "captured_date": "2026-12-01",
+  "snapshot_only": true,
+  "server": "107-ustc",
+  "server_root": "~/dl/final_lab/gesture_mouse_rgb_20261129",
+  "server_connectivity": "SSH reachable",
+  "completed": [
+    "data SHA-256 and 90211 sampled frames verified",
+    "41 local checks",
+    "three GPU variants each 50 epochs",
+    "validation selection frozen before test",
+    "all three held-out test evaluations",
+    "result archive and checkpoint hashes verified",
+    "v2 crop frame and temporal: each 50 epochs, validation only",
+    "crop result archive and checkpoint SHA-256 verified",
+    "matching crop preview passed real RGB video smoke",
+    "box geometry temporal: 50 epochs and frozen train/val diagnostics",
+    "geometry result archive and selected checkpoint hashes verified",
+    "experimental model exported with model card and matching preprocessing",
+    "final geometry model real RGB CPU replay passed",
+    "64547 train/val landmark predictions cached and SHA-256 verified",
+    "landmark mean and temporal models each completed 50 GPU epochs",
+    "landmark results and classifier hashes verified",
+    "CPU landmark preview and frozen-cache consistency check passed",
+    "YOLO11n-Pose 50 public-data epochs and two matched XY TCNs completed",
+    "15-epoch original-TRAIN-only pose adaptation completed",
+    "adapted features and 50-epoch TCN completed",
+    "both YOLO pipelines replayed on CPU without MediaPipe; artifact hashes verified"
+  ],
+  "running_stage": null,
+  "device": "cuda:0",
+  "observed_runs": [
+    {
+      "variant": "frame",
+      "epochs": 50,
+      "test_accuracy": 0.14409937888198757,
+      "test_macro_f1": 0.06838232365465939,
+      "validation_macro_f1": 0.07032832268202917,
+      "click_test": {
+        "G01": {
+          "precision": 0.0,
+          "recall": 0.0,
+          "f1": 0.0,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.03614457831325301,
+          "recall": 0.11538461538461539,
+          "f1": 0.055045871559633024,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 117.27546312101185
+    },
+    {
+      "variant": "mean",
+      "epochs": 50,
+      "test_accuracy": 0.23229813664596274,
+      "test_macro_f1": 0.08187328335116291,
+      "validation_macro_f1": 0.09795098471160349,
+      "click_test": {
+        "G01": {
+          "precision": 0.03825136612021858,
+          "recall": 0.1346153846153846,
+          "f1": 0.05957446808510638,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.044444444444444446,
+          "recall": 0.038461538461538464,
+          "f1": 0.041237113402061855,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 1296.8265979859862
+    },
+    {
+      "variant": "temporal",
+      "epochs": 50,
+      "test_accuracy": 0.31614906832298134,
+      "test_macro_f1": 0.20115849216041495,
+      "validation_macro_f1": 0.17779739099198083,
+      "click_test": {
+        "G01": {
+          "precision": 0.03278688524590164,
+          "recall": 0.038461538461538464,
+          "f1": 0.035398230088495575,
+          "support": 52
+        },
+        "G02": {
+          "precision": 0.06306306306306306,
+          "recall": 0.1346153846153846,
+          "f1": 0.08588957055214723,
+          "support": 52
+        }
+      },
+      "test_majority_class_accuracy": 0.31614906832298134,
+      "elapsed_training_seconds": 1315.606322868989
+    }
+  ],
+  "training_array_job": "215367",
+  "evaluation_job": "215368",
+  "planned_remaining": [
+    "diagnose weak click recognition",
+    "validate improved recognition before mouse integration",
+    "live camera evaluation and personal demo"
+  ],
+  "startup_error_scan": {
+    "rgb-215367_0.log": [],
+    "rgb-215367_1.log": []
+  },
+  "client_model_replaced": false,
+  "new_live_mouse_accuracy": "not_measured",
+  "status": "pose_domain_completed_and_verified",
+  "new_model_ready_for_mouse": false,
+  "results_path": "artifacts/ipn/pose_domain_trial/completed_results.json",
+  "geometry_job": "220943",
+  "geometry_status_path": "artifacts/ipn/geometry_trial/status.json",
+  "local_tests_passed": 74,
+  "crop_result": {
+    "validation_macro_f1": 0.39251988803448773,
+    "validation_accuracy": 0.4731034482758621,
+    "click_f1": {
+      "G01": 0.12244897959183672,
+      "G02": 0.2264150943396226
+    },
+    "train_accuracy": 0.987929993964997,
+    "test_opened_in_trial": false
+  },
+  "geometry_result": {
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_this_trial": false,
+    "new_model_ready_for_mouse": false,
+    "matched_settings": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "input_pipeline_sha256": "86a8d548f63bb9db3c2d0d485cf180319e68a9b101f251a9ee0c69a716181eaf",
+      "labels": [
+        "D0X",
+        "B0A",
+        "B0B",
+        "G01",
+        "G02",
+        "G03",
+        "G04",
+        "G05",
+        "G06",
+        "G07",
+        "G08",
+        "G09",
+        "G10",
+        "G11"
+      ],
+      "imgsz": 160,
+      "seed": 42,
+      "batch": 16,
+      "epochs": 50,
+      "clip_length": 16,
+      "optimizer": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.0005
+    },
+    "extra_parameters": 512,
+    "evidence": [
+      {
+        "name": "crop_only",
+        "checkpoint_sha256": "26fc4937371972db9591c5e7455055d7871b1f1c5077eed67b56bae9bb5c05f7",
+        "selected_epoch": 37,
+        "parameters": 317342,
+        "validation_accuracy": 0.4731034482758621,
+        "validation_macro_f1": 0.39251988803448773,
+        "click_f1": {
+          "G01": 0.12244897959183672,
+          "G02": 0.2264150943396226
+        }
+      },
+      {
+        "name": "crop_and_geometry",
+        "checkpoint_sha256": "f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7",
+        "selected_epoch": 35,
+        "parameters": 317854,
+        "validation_accuracy": 0.5158620689655172,
+        "validation_macro_f1": 0.44022785079960736,
+        "click_f1": {
+          "G01": 0.22222222222222224,
+          "G02": 0.17391304347826086
+        }
+      }
+    ],
+    "validation_macro_f1_delta": 0.04770796276511963,
+    "click_f1_delta": {
+      "G01": 0.09977324263038552,
+      "G02": -0.052502050861361726
+    }
+  },
+  "preview_model_path": "models/yolo_pose_domain/classifier.pt",
+  "landmark_job": "222344",
+  "landmark_result": {
+    "primary_metric": "validation macro-F1",
+    "test_opened_in_trial": false,
+    "new_model_ready_for_mouse": false,
+    "comparison_scope": "representation and classifier architecture both change; not a one-variable RGB ablation",
+    "landmark_estimator": {
+      "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+      "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+      "mediapipe": "0.10.35",
+      "running_mode": "IMAGE; independent sampled frames; no tracking state",
+      "num_hands": 2,
+      "confidence": 0.5,
+      "feature_dimensions": 72,
+      "feature_code_sha256": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "extract_code_sha256": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+      "coordinates": "image xyz scaled by width/height/width; wrist origin; palm scale; min scale 4px",
+      "hand_selection": "all predicted hands, up to two; independent of action labels",
+      "missing": "zero features and observed mask=0; keep all clips"
+    },
+    "evidence": [
+      {
+        "name": "RGB + box",
+        "checkpoint": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_rgb_geometry_20261130/runs/geometry_temporal_seed42/best.pt",
+        "checkpoint_sha256": "f450132ecc1c55c61115a1b6953b7410dd1c547d0ff656d975c00447b4d8b0f7",
+        "parameters": 317854,
+        "selected_epoch": 35,
+        "validation_accuracy": 0.5158620689655172,
+        "validation_macro_f1": 0.44022785079960736,
+        "validation_clips": 725,
+        "click_f1": {
+          "G01": 0.22222222222222224,
+          "G02": 0.17391304347826086
+        }
+      },
+      {
+        "name": "Landmarks mean",
+        "checkpoint": "runs/mean_seed42/best.pt",
+        "checkpoint_sha256": "79285a1eeb06d21f356196d4d5a32aa2e9c704ebd2ae99e6fab1967ee40df5d9",
+        "parameters": 28302,
+        "selected_epoch": 38,
+        "validation_accuracy": 0.7489655172413793,
+        "validation_macro_f1": 0.6417717921988854,
+        "validation_clips": 725,
+        "click_f1": {
+          "G01": 0.4799999999999999,
+          "G02": 0.4285714285714286
+        }
+      },
+      {
+        "name": "Landmarks temporal",
+        "checkpoint": "runs/temporal_seed42/best.pt",
+        "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+        "parameters": 176910,
+        "selected_epoch": 20,
+        "validation_accuracy": 0.8124137931034483,
+        "validation_macro_f1": 0.7315082113362382,
+        "validation_clips": 725,
+        "click_f1": {
+          "G01": 0.6153846153846154,
+          "G02": 0.5479452054794521
+        }
+      }
+    ],
+    "selected_landmark_model": {
+      "name": "Landmarks temporal",
+      "checkpoint": "runs/temporal_seed42/best.pt",
+      "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+      "parameters": 176910,
+      "selected_epoch": 20,
+      "validation_accuracy": 0.8124137931034483,
+      "validation_macro_f1": 0.7315082113362382,
+      "validation_clips": 725,
+      "click_f1": {
+        "G01": 0.6153846153846154,
+        "G02": 0.5479452054794521
+      }
+    },
+    "temporal_vs_rgb_macro_f1_delta": 0.29128036053663087,
+    "temporal_vs_mean_macro_f1_delta": 0.08973641913735286
+  },
+  "yolo_pose_job": "225094",
+  "yolo_pose_status_snapshot": "artifacts/ipn/yolo_pose_trial/status_snapshot.json",
+  "yolo_pose_result": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 3D",
+        "validation_accuracy": 0.8124137931034483,
+        "validation_macro_f1": 0.7315082113362382,
+        "validation_clips": 725,
+        "checkpoint_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+        "parameters": 176910,
+        "selected_epoch": 20,
+        "click_f1": {
+          "G01": 0.6153846153846154,
+          "G02": 0.5479452054794521
+        }
+      },
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose 2D",
+        "validation_accuracy": 0.6151724137931035,
+        "validation_macro_f1": 0.5928233177943512,
+        "validation_clips": 725,
+        "checkpoint_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af",
+        "parameters": 176910,
+        "selected_epoch": 19,
+        "click_f1": {
+          "G01": 0.28125000000000006,
+          "G02": 0.4727272727272727
+        }
+      }
+    ],
+    "new_model_ready_for_mouse": false,
+    "deployment_requires_mediapipe": false,
+    "yolo_vs_mp_2d_macro_f1_delta": -0.12997381904141048,
+    "pose_result": {
+      "task": "hand 2D keypoint estimation",
+      "epochs": 50,
+      "initial_weights_sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+      "checkpoint_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "ultralytics": "8.4.96",
+      "torch": "2.11.0+cu130",
+      "kpt_shape": [
+        21,
+        3
+      ],
+      "third_channel": "visibility/confidence, not depth",
+      "selection": "Ultralytics validation fitness = box fitness + pose fitness",
+      "pose_map50": 0.8931659507159291,
+      "pose_map50_95": 0.7210554263532865,
+      "box_map50": 0.9923012432571386,
+      "box_map50_95": 0.8740830355447479,
+      "label_quality": "agreement against public MediaPipe-generated pseudo labels; not manual joint ground truth",
+      "mouse_accuracy": "not_measured",
+      "new_model_ready_for_mouse": false
+    }
+  },
+  "domain_job": "227186",
+  "domain_result": {
+    "primary_metric": "IPN validation macro-F1",
+    "test_opened": false,
+    "evidence": [
+      {
+        "name": "MediaPipe 2D",
+        "validation_accuracy": 0.8055172413793104,
+        "validation_macro_f1": 0.7227971368357616,
+        "validation_clips": 725,
+        "checkpoint_sha256": "141c4c0725e5e54c5500d9b363e09be0c3a64503430ea4674029274f52414f22",
+        "parameters": 176910,
+        "selected_epoch": 34,
+        "click_f1": {
+          "G01": 0.53125,
+          "G02": 0.5901639344262296
+        }
+      },
+      {
+        "name": "YOLO-Pose 2D",
+        "validation_accuracy": 0.6151724137931035,
+        "validation_macro_f1": 0.5928233177943512,
+        "validation_clips": 725,
+        "checkpoint_sha256": "4e5a13c8167b50ca100438107d5232dbe8177092eeef358ba0f15765a63556af",
+        "parameters": 176910,
+        "selected_epoch": 19,
+        "click_f1": {
+          "G01": 0.28125000000000006,
+          "G02": 0.4727272727272727
+        }
+      },
+      {
+        "name": "YOLO-Pose domain adapted",
+        "validation_accuracy": 0.7503448275862069,
+        "validation_macro_f1": 0.7061834477682046,
+        "validation_clips": 725,
+        "checkpoint_sha256": "cca4354c91bf3b2dfeef3e57d0fd55123e74dcab2ff7c58c9c3fbc50e1c32036",
+        "parameters": 176910,
+        "selected_epoch": 24,
+        "click_f1": {
+          "G01": 0.42857142857142855,
+          "G02": 0.6206896551724138
+        }
+      }
+    ],
+    "pose_result": {
+      "stage": "IPN training-domain pose adaptation",
+      "epochs": 15,
+      "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+      "checkpoint_sha256": "cf5880a06974bf7269a8955f72c613cd156b7226af5e70edcdc19b4204264825",
+      "pose_map50": 0.45278123380752233,
+      "pose_map50_95": 0.1320545902147667,
+      "validation_scope": "inner split from original IPN TRAIN people; pseudo-label agreement",
+      "outer_action_validation_used_for_pose_training_or_selection": false,
+      "test_opened": false,
+      "new_model_ready_for_mouse": false
+    },
+    "new_model_ready_for_mouse": false,
+    "deployment_requires_mediapipe": false,
+    "adaptation_macro_f1_delta": 0.11336012997385347,
+    "comparison_note": "original TRAIN-only pose adaptation plus fixed public replay; unchanged outer action validation"
+  },
+  "preview_entry": "demo_yolo_pose.py --model-dir models/yolo_pose_domain",
+  "mouse_data_workflow": {
+    "date": "2026-12-01",
+    "status": "capture_annotation_training_pipeline_ready_awaiting_target_recordings",
+    "validation": "artifacts/mouse_data/validation.json",
+    "capture_package": "downloads/gesture_mouse_capture.zip",
+    "new_real_data_training_started": false
+  },
+  "pose_data_expansion": {
+    "date": "2026-12-01",
+    "status": "complete_and_verified",
+    "artifact": "artifacts/ipn/pose_expansion_20261201",
+    "new_teacher_frames": 68854,
+    "exported_images": 23040,
+    "model_training_started": false
+  },
+  "freihand_trial": {
+    "date": "2026-12-01",
+    "status": "complete_and_verified",
+    "main_job": "231004",
+    "reference_job": "231107",
+    "artifact": "artifacts/ipn/freihand_trial",
+    "validation_macro_f1": 0.6987414537335389,
+    "click_f1": {
+      "G01": 0.4814814814814815,
+      "G02": 0.6086956521739131
+    },
+    "recommended_model": "models/yolo_pose_domain",
+    "experimental_model": "models/yolo_pose_freihand",
+    "live_mouse_ready": false
+  }
+}

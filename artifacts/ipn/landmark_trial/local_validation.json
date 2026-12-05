@@ -1,0 +1,33 @@
+{
+  "purpose": "software checks and frozen-cache/live-preprocessing consistency; not live camera accuracy",
+  "tests_passed": 66,
+  "failures": 0,
+  "errors": 0,
+  "preview_smoke": {
+    "frames": 16,
+    "predictions": 16,
+    "elapsed_seconds": 0.9423523000004934,
+    "pipeline_fps": 16.978788081688368,
+    "variant": "temporal",
+    "classifier_device": "cpu",
+    "landmark_device": "CPU",
+    "sample_ms": 100,
+    "system_input_sent": false,
+    "live_interaction_accuracy": "not_measured"
+  },
+  "source": "16 sampled training frames from 1CM1_4_R_#229",
+  "window_ready_only_after_16_samples": true,
+  "raw_frame_cache_consistency": {
+    "frames": 16,
+    "max_feature_absolute_error": 0.0,
+    "classification_probability_absolute_error": 0.0
+  },
+  "classifier_sha256": "de44e1989bfab6e399b49cd7e4a67733d35772ef0609a05d6a03bfcda6861b6b",
+  "source_sha256": {
+    "landmark_features.py": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "landmark_model.py": "ca867ca33a9385b8e5722bdcfa14ca18d39ff63ac03b947109b3c70b2b5c605c",
+    "extract_landmarks.py": "1c7ddd422b77dd8200855d000f131aa07ea499660d5bbc8a98e508840f370da3",
+    "train_landmarks.py": "fed26fc004e13b8ad21abbac023f72ffdeedd1603afd1984ab7ba04d458fb5df",
+    "demo_landmarks.py": "bef304b47d686f17e2eef045ba18e4dc203484c5d7907bc8332711e6db3c7dcf"
+  }
+}

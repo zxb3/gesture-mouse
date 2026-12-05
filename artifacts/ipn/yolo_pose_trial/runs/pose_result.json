@@ -1,0 +1,21 @@
+{
+  "task": "hand 2D keypoint estimation",
+  "epochs": 50,
+  "initial_weights_sha256": "869e83fcdffdc7371fa4e34cd8e51c838cc729571d1635e5141e3075e9319dc0",
+  "checkpoint_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+  "ultralytics": "8.4.96",
+  "torch": "2.11.0+cu130",
+  "kpt_shape": [
+    21,
+    3
+  ],
+  "third_channel": "visibility/confidence, not depth",
+  "selection": "Ultralytics validation fitness = box fitness + pose fitness",
+  "pose_map50": 0.8931659507159291,
+  "pose_map50_95": 0.7210554263532865,
+  "box_map50": 0.9923012432571386,
+  "box_map50_95": 0.8740830355447479,
+  "label_quality": "agreement against public MediaPipe-generated pseudo labels; not manual joint ground truth",
+  "mouse_accuracy": "not_measured",
+  "new_model_ready_for_mouse": false
+}

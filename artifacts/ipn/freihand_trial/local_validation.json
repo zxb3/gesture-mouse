@@ -1,0 +1,119 @@
+{
+  "status": "complete_and_verified",
+  "tests_passed": 100,
+  "result_archive_sha256": "0fd19a1650b0f96bccf30446feb08ab3df2f4adf3589d1b55684a0f992d782ba",
+  "source_and_pose_checkpoint_hashes_verified": true,
+  "both_action_checkpoint_hashes_verified": true,
+  "original_baseline_models_unchanged": true,
+  "primary_macro_f1_delta_percentage_points": -0.7441994034665722,
+  "single_click_f1_delta_percentage_points": 5.2910052910052965,
+  "single_click_correct_before": 12,
+  "single_click_correct_after": 13,
+  "single_click_support": 28,
+  "cpu_preview": {
+    "frames": 16,
+    "predictions": 16,
+    "elapsed_seconds": 1.5652101000014227,
+    "pipeline_fps": 10.222269840953274,
+    "variant": "temporal",
+    "classifier_device": "cpu",
+    "landmark_device": "cpu",
+    "sample_ms": 100,
+    "system_input_sent": false,
+    "live_interaction_accuracy": "not_measured",
+    "mediapipe_imported": false,
+    "deployment_requires_mediapipe": false
+  },
+  "preview_source": "16 sampled original IPN TRAIN frames; software check, not continuous webcam accuracy",
+  "promotion": "retain prior model as recommended baseline; new model experimental only",
+  "pose_model_sha256": "7bc27d9065ae4a22402ace3b7d52e09192796482d2119a9304cfb6e2984fc3be",
+  "classifier_sha256": "c50024591d6e390ef63a7caa417ae737abecee4eb95948b0be27aed28e90c9ae",
+  "ipn_test_opened": false,
+  "live_mouse_accuracy": "not_measured",
+  "verified_click_counts": {
+    "G01": {
+      "old": {
+        "true_positive": 12,
+        "false_positive": 16,
+        "precision": 0.42857142857142855,
+        "recall": 0.42857142857142855,
+        "most_common_confusions": [
+          [
+            "G08",
+            11
+          ],
+          [
+            "D0X",
+            2
+          ],
+          [
+            "B0A",
+            1
+          ]
+        ]
+      },
+      "new": {
+        "true_positive": 13,
+        "false_positive": 13,
+        "precision": 0.5,
+        "recall": 0.4642857142857143,
+        "most_common_confusions": [
+          [
+            "G08",
+            7
+          ],
+          [
+            "B0A",
+            3
+          ],
+          [
+            "G02",
+            2
+          ]
+        ]
+      }
+    },
+    "G02": {
+      "old": {
+        "true_positive": 18,
+        "false_positive": 12,
+        "precision": 0.6,
+        "recall": 0.6428571428571429,
+        "most_common_confusions": [
+          [
+            "G09",
+            7
+          ],
+          [
+            "D0X",
+            1
+          ],
+          [
+            "G10",
+            1
+          ]
+        ]
+      },
+      "new": {
+        "true_positive": 21,
+        "false_positive": 20,
+        "precision": 0.5121951219512195,
+        "recall": 0.75,
+        "most_common_confusions": [
+          [
+            "G09",
+            5
+          ],
+          [
+            "D0X",
+            1
+          ],
+          [
+            "G10",
+            1
+          ]
+        ]
+      }
+    }
+  }
+}

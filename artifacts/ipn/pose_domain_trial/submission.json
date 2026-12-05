@@ -1,0 +1,38 @@
+{
+  "job_id": "227186",
+  "remote_root": "/home/scc/pb24000230/dl/final_lab/gesture_mouse_pose_domain_20261201",
+  "status": "submitted",
+  "plan": {
+    "experiment": "IPN TRAIN-only pose adaptation with fixed public replay",
+    "date": "2026-12-01",
+    "pose_epochs": 15,
+    "pose_learning_rate": 0.0002,
+    "imgsz": 640,
+    "pose_batch": 32,
+    "action_epochs": 50,
+    "action_batch": 16,
+    "seed": 42,
+    "primary_metric": "outer action validation macro-F1",
+    "test_opened": false,
+    "original_action_validation_used_for_pose_fit": false,
+    "sampling": "first/middle/last per original TRAIN clip, hash caps 256/64 per class; 24/6 inner groups; 2048 public replay",
+    "initial_pose_sha256": "090a45aa7401cf62957b218926afb0c06329d86f950504d22106703acd90a8e6",
+    "teacher_cache_sha256": "a6aebb2a892f0d22769c8bd85b4eb1d834dd07128c3626c241e0473f3598415c",
+    "source_sha256": {
+      "prepare_pose_domain.py": "b52bbf499c42741ee481ce51ad1eb452e862ed26f96e45cc1a60ac3679b5a233",
+      "finetune_pose_domain.py": "056fa630ba65fdafafdcf5ace41906ce81bb7ff9cc2ec859002a8a0546ecfafe",
+      "summarize_pose_domain.py": "6175ebf50a34938efb63ebc9b719dadd1c9c87332e62529be4633ad6f6460f34",
+      "train_pose_domain.slurm": "3f942786e3dc3e50fb7952308b102d5307e2a30c7c4c44904ec9c852b4057e78",
+      "extract_yolo_pose.py": "dcfbe9a02e13084f0c31abbd9902f1b2f0b0155da3d303d9098b10564e39e479",
+      "yolo_pose_features.py": "40b6c86d1f3d57742aa23e374fc00c011f43afd238e499a41653f8fc1d901b8e",
+      "landmark_features.py": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+      "landmark_model.py": "ca867ca33a9385b8e5722bdcfa14ca18d39ff63ac03b947109b3c70b2b5c605c",
+      "train_landmarks.py": "fed26fc004e13b8ad21abbac023f72ffdeedd1603afd1984ab7ba04d458fb5df",
+      "train_rgb.py": "ed908dcd0215513625e5ab89b960e2078efd5f64de4b6e4580a6074ed4d40f57",
+      "rgb_model.py": "c6c02cd7971b99bbc74fa31a71d11cf828736788777af7e14c5cdab055e2cd98",
+      "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+      "crop_rgb.py": "ce5c46997dfd627e00a9f370bcb655ee7d02c22eb42685c78e03ae1a1c3fc868"
+    },
+    "archive_sha256": "a54aa3b8ae32a3d24b199cb521fe554b4950e2f67592bf6cae108a54dde8f211"
+  }
+}

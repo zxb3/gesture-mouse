@@ -1,0 +1,35 @@
+{
+  "schema": "mouse-annotation-v1",
+  "status": "complete",
+  "session_sha256": "117d0bb4ed151615debf92ece4ab051a0efa791eb42aa7491dd1edea7fec095c",
+  "pipeline": {
+    "rule_version": "index-or-two-finger-cycle-v1",
+    "rules": {
+      "bend": 110,
+      "release": 150,
+      "neutral_seconds": 0.12,
+      "minimum_bend_seconds": 0.06,
+      "sync_seconds": 0.15,
+      "maximum_cycle_seconds": 2.0,
+      "maximum_gap_seconds": 0.25
+    },
+    "mediapipe": "0.10.35",
+    "opencv": "4.13.0",
+    "numpy": "2.5.5",
+    "model_sha256": "fbc2a30080c3c557093b5ddfc334698132eb341044ccee322ccf8bcf3607cde1",
+    "running_mode": "VIDEO; reset per session",
+    "code_sha256": "83393f93b24499961454233d3158630b2caa2bc84286c922133064fd0cdbea5d",
+    "rule_code_sha256": "74316501707fe0328e3f1495d0cb69939353598bee40eaf7bd16e36998fb0155",
+    "quality": "single hand; finite geometry; in-bounds joints; palm size; wrist jumps; not per-joint confidence"
+  },
+  "pipeline_sha256": "206f9699f26e57dab92679136ded5cc80c4b8353f67e3b91b772d67b78358b0b",
+  "points_sha256": "12bde90aa50b6820a31faef70311acf53ba0ba5c2ef85d75ac04fef62acb86b2",
+  "frames_sha256": "8ea4c83e1037b8abbe4a4091459b7140b5876df7754abb000afc2ae9c1643b54",
+  "candidates_sha256": "d78246cb8c433701b6d834ea1f5d2b9244b0687c939a17aa8f9db2a59ff8e4e4",
+  "frames": 16,
+  "candidates": 1,
+  "events": 0,
+  "automatic_labels_are_ground_truth": false,
+  "manual_review_required": true,
+  "system_input_sent": false
+}

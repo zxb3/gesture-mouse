@@ -1,0 +1,8 @@
+{
+  "python": "3.13.12 (tags/v3.13.12:1cbe481, Feb  3 2026, 18:22:25) [MSC v.1944 64 bit (AMD64)]",
+  "mediapipe": "0.10.35",
+  "numpy": "2.4.6",
+  "opencv": "4.14.0",
+  "device": "CPU",
+  "mode": "IMAGE"
+}

@@ -1,0 +1,6 @@
+{
+  "split": "val",
+  "sources_sha256": {
+    "artifacts\\ipn\\yolo_pose_trial\\runs\\yolo_pose_comparison.json": "ec2c76650fe0995d6830734b6257b5f501e05cb1445812d154ff97383acfffac"
+  }
+}

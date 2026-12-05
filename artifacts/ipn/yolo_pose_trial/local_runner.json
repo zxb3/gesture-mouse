@@ -1,0 +1,11 @@
+{
+  "one_shot_runner_pid": 17328,
+  "entry": "finish_yolo_pose.py",
+  "stdout": "output/finish_yolo_pose.log",
+  "stderr": "output/finish_yolo_pose.err",
+  "automatic_git_push": false,
+  "observed_date": "2026-12-01",
+  "runner_alive": false,
+  "server_training_completed": true,
+  "results_collected_and_verified_this_turn": true
+}

@@ -1,0 +1,43 @@
+{
+  "status": "complete",
+  "experiment": "bounded independent-supervision pilot",
+  "official_sources": [
+    {
+      "url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2.zip",
+      "bytes": 3881833583,
+      "validator": "\"e760146f-5956df1c048bb\"",
+      "sha256": "0e1ce30e75d12d0874b0d39a93dee0dad8cd0121ebabf72d3c9745b0f68dca96",
+      "upstream_checksum_available": false,
+      "download_seconds_this_run": 308.7253586750012,
+      "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+    },
+    {
+      "url": "https://lmb.informatik.uni-freiburg.de/data/freihand/FreiHAND_pub_v2_eval.zip",
+      "bytes": 758382230,
+      "validator": "\"2d33fe96-5d61201dd5e58\"",
+      "sha256": "7f1968695971479149e28c0fe9495fabee930c48d171cfba739cfd7eeca35712",
+      "upstream_checksum_available": false,
+      "download_seconds_this_run": 56.610937978024594,
+      "source": "https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html"
+    }
+  ],
+  "freihand_counts": {
+    "train": 8192,
+    "val": 1024
+  },
+  "public_train_replay": 2048,
+  "train_total": 10240,
+  "sampling": "fixed hash of official base sample IDs; one fixed background version per training base ID",
+  "validation_scope": "1024 official evaluation samples used as pose validation, not an untouched final test",
+  "person_disjoint_claimed": false,
+  "all_background_versions_grouped": true,
+  "official_train_independent_of_mediapipe": true,
+  "public_replay_mediapipe_pseudo_labels": true,
+  "visibility": "in-frame mask, not manual occlusion truth",
+  "skipped": {},
+  "samples_sha256": "bccda4e6cfdfd9a6d2e64aceb7f24911865ccb6c2825b5d23dc509a0f9f4dc85",
+  "prepare_code_sha256": "74c8a030fa47b8f2029da090c2b40e2120017b026eccc968db9f9ac9e73b5750",
+  "replay_manifest_sha256": "59a3d453c957bc4bd6ae1f3c8a2b4044ac12d63994002d38094a48987a274cef",
+  "ipn_outer_validation_used_for_pose_training_or_selection": false,
+  "ipn_test_opened": false
+}
