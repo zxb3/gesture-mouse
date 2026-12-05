@@ -1,0 +1,29 @@
+{
+  "date": "2026-12-05",
+  "source_sha256": {
+    "train_mediapipe_ablation.slurm": "a2e995002d18ed1b8571ff9115f3178a01cca99c9964f399af9fa6700e109b78",
+    "summarize_mediapipe_ablation.py": "9ea4bf0ba7aacd46bee0bd930cede27e6697fa11eaf50f5ec8e3bdaa06df2d90",
+    "train_landmarks.py": "34ddfb7450f632510c15132c42933c4c11e25bbdb01409252bfeace719e90e83",
+    "landmark_features.py": "dbec065dbcbf8c74dd9f583de3b2d38c28733ae1b9967f8b34b1f5a3062f1f0c",
+    "landmark_model.py": "ca867ca33a9385b8e5722bdcfa14ca18d39ff63ac03b947109b3c70b2b5c605c",
+    "ipn_data.py": "7c5b56dead69b5ded7872c3cb48fa3e36f818f19b7c7329404cffb0525346f7b",
+    "train_rgb.py": "ed908dcd0215513625e5ab89b960e2078efd5f64de4b6e4580a6074ed4d40f57",
+    "rgb_model.py": "c6c02cd7971b99bbc74fa31a71d11cf828736788777af7e14c5cdab055e2cd98",
+    "crop_rgb.py": "ce5c46997dfd627e00a9f370bcb655ee7d02c22eb42685c78e03ae1a1c3fc868"
+  },
+  "source_archive_sha256": "29dc950d7b10f9d4ed7398e7abb1a25b85dc8a6c38bb13b066abff7d14d4d71d",
+  "manifest_sha256": "73f9018894b4504dd762e855400ca6d0f19c6198e15f61bdcb87ce742c1fe2eb",
+  "landmark_cache_sha256": "a41ad2de6730e82adc6d92b0a3725bfdd84dc184bd491c6a077dbe3b0ad4be90",
+  "views": [
+    "full",
+    "no-angles",
+    "shuffled-interior"
+  ],
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "epochs": 50,
+  "release_seed": 42
+}

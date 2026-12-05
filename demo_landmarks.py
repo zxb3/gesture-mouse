@@ -54,6 +54,8 @@ class LandmarkPredictor:
     def __init__(self, checkpoint, task=None, device="cpu", extractor=None):
         saved = torch.load(checkpoint, map_location="cpu", weights_only=True)
         self.config = saved["config"]
+        if self.config.get("input_ablation") is not None:
+            raise ValueError("Use a full-input checkpoint for the camera preview")
         if self.config["labels"] != list(LABELS):
             raise ValueError("Unknown landmark label order")
         pipeline = self.config["landmark_estimator"]

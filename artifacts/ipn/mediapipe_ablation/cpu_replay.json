@@ -1,0 +1,15 @@
+{
+  "frames": 16,
+  "predictions": 16,
+  "elapsed_seconds": 0.9233627999783494,
+  "pipeline_fps": 17.327966862402473,
+  "variant": "temporal",
+  "classifier_device": "cpu",
+  "landmark_device": "CPU",
+  "sample_ms": 100,
+  "system_input_sent": false,
+  "live_interaction_accuracy": "not_measured",
+  "source_video_sha256": "ad60b23680acafd0f25360b8e41b6d91c4a192152613f097a3df894c08cf517e",
+  "source_scope": "16 sampled IPN training images encoded as a software replay, not a real-time benchmark",
+  "pipeline_fps_includes_startup": true
+}
