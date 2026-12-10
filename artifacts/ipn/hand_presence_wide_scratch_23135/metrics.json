@@ -1,0 +1,183 @@
+{
+  "architecture": "presence_wide",
+  "device": "cuda:0",
+  "seed": 43,
+  "batch": 64,
+  "image_size": 224,
+  "parameters": 496970,
+  "train_images": 26305,
+  "ipn_train_images": 18113,
+  "freihand_train_images": 8192,
+  "val_images": 4532,
+  "train_no_hand_frames": 52,
+  "val_no_hand_frames": 23,
+  "ipn_manifest_sha256": "26ad0d0533bf374e46901a222f3587197edd58ec43ecf834a03611064df3c606",
+  "freihand_manifest_sha256": "bccda4e6cfdfd9a6d2e64aceb7f24911865ccb6c2825b5d23dc509a0f9f4dc85",
+  "combined_manifest_sha256": "7331ccba69a646fbbcbccc10faf3c5ecf02ddfa1c6ff045f80462adbe3d0081c",
+  "label_sources": {
+    "ipn": "Frozen MediaPipe pseudo-labels",
+    "freihand": "Official 3D joints projected to 2D"
+  },
+  "initialization": "random; no pretrained weights",
+  "pose_loss": "normalized Gaussian spatial target cross-entropy",
+  "gaussian_sigma_heatmap_cells": 1.5,
+  "checkpoint_selection": "IPN subject-held-out validation PCK@0.2",
+  "epochs_requested": 8,
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 5.442246520403519,
+      "mean_error_box_normalized": 0.3291013240814209,
+      "pck_at_0.1": 0.24696850776672363,
+      "pck_at_0.2": 0.5220481157302856,
+      "fingertip_pck_at_0.2": 0.468839168548584,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 13.94,
+      "presence_gate": {
+        "threshold": 0.40200573205947876,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4306,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 8
+      }
+    },
+    {
+      "epoch": 2,
+      "train_loss": 4.785808970627276,
+      "mean_error_box_normalized": 0.31203097105026245,
+      "pck_at_0.1": 0.29381683468818665,
+      "pck_at_0.2": 0.5672515034675598,
+      "fingertip_pck_at_0.2": 0.5010699033737183,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.71,
+      "presence_gate": {
+        "threshold": 0.9972013235092163,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4306,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 8
+      }
+    },
+    {
+      "epoch": 3,
+      "train_loss": 4.597022491751365,
+      "mean_error_box_normalized": 0.2857774496078491,
+      "pck_at_0.1": 0.353887677192688,
+      "pck_at_0.2": 0.6440140008926392,
+      "fingertip_pck_at_0.2": 0.5447129011154175,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.54,
+      "presence_gate": {
+        "threshold": 0.9999992847442627,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4323,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 3
+      }
+    },
+    {
+      "epoch": 4,
+      "train_loss": 4.537228778728004,
+      "mean_error_box_normalized": 0.2760753929615021,
+      "pck_at_0.1": 0.3648010194301605,
+      "pck_at_0.2": 0.643571138381958,
+      "fingertip_pck_at_0.2": 0.6068562865257263,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.57
+    },
+    {
+      "epoch": 5,
+      "train_loss": 4.534059098623331,
+      "mean_error_box_normalized": 0.1800403594970703,
+      "pck_at_0.1": 0.4439676105976105,
+      "pck_at_0.2": 0.7497838139533997,
+      "fingertip_pck_at_0.2": 0.695123016834259,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.75,
+      "presence_gate": {
+        "threshold": 0.999985933303833,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4306,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 3
+      }
+    },
+    {
+      "epoch": 6,
+      "train_loss": 4.401718584079187,
+      "mean_error_box_normalized": 0.1492154598236084,
+      "pck_at_0.1": 0.5206246376037598,
+      "pck_at_0.2": 0.8150213956832886,
+      "fingertip_pck_at_0.2": 0.7509361505508423,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.97,
+      "presence_gate": {
+        "threshold": 0.9999988079071045,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4312,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 1
+      }
+    },
+    {
+      "epoch": 7,
+      "train_loss": 4.354282712473453,
+      "mean_error_box_normalized": 0.14103063941001892,
+      "pck_at_0.1": 0.5225858688354492,
+      "pck_at_0.2": 0.817024827003479,
+      "fingertip_pck_at_0.2": 0.7549482583999634,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.6,
+      "presence_gate": {
+        "threshold": 0.9999935626983643,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4306,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 0
+      }
+    },
+    {
+      "epoch": 8,
+      "train_loss": 4.325625225178246,
+      "mean_error_box_normalized": 0.1391897052526474,
+      "pck_at_0.1": 0.537854015827179,
+      "pck_at_0.2": 0.8267993927001953,
+      "fingertip_pck_at_0.2": 0.7639532685279846,
+      "visible_joints": 94838,
+      "visible_fingertips": 22432,
+      "seconds": 6.55,
+      "presence_gate": {
+        "threshold": 0.9999994039535522,
+        "validation_positive_frames": 4532,
+        "validation_positive_accepted": 4309,
+        "validation_no_hand_frames": 23,
+        "validation_no_hand_false_positives": 0
+      }
+    }
+  ],
+  "best": {
+    "epoch": 8,
+    "train_loss": 4.325625225178246,
+    "mean_error_box_normalized": 0.1391897052526474,
+    "pck_at_0.1": 0.537854015827179,
+    "pck_at_0.2": 0.8267993927001953,
+    "fingertip_pck_at_0.2": 0.7639532685279846,
+    "visible_joints": 94838,
+    "visible_fingertips": 22432,
+    "seconds": 6.55,
+    "presence_gate": {
+      "threshold": 0.9999994039535522,
+      "validation_positive_frames": 4532,
+      "validation_positive_accepted": 4309,
+      "validation_no_hand_frames": 23,
+      "validation_no_hand_false_positives": 0
+    }
+  }
+}

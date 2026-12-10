@@ -8,6 +8,8 @@
 
 FreiHAND 独立关节监督试验已完成：单指点击 F1 从 42.86% 增到 48.15%，但整体 macro-F1 从 70.62% 略降到 69.87%，保留旧版作为推荐基线。新实验权重、完整对照与局限见 [FreiHAND 试验说明](FREIHAND_README.md)。
 
+另有一条不依赖 MediaPipe 的手部关节点定位实验：模型从随机初始化训练，接入了 IPN 伪标注和 FreiHAND 投影关节标注。最新权重、摄像头预览命令及外部评测见[手部关节点模型说明](HAND_KEYPOINT_README.md)。这条分支只输出骨架，目前不做手势识别或鼠标控制。
+
 不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
 
 2026-12-01 新增真实鼠标动作的数据流程：[采集工具下载](downloads/gesture_mouse_capture.zip?raw=true) · [前置摄像头采集与复核](MOUSE_CAPTURE_QUICKSTART.md) · [伪标注、骨架微调与 TCN 训练](MOUSE_DATA_README.md)。按单指左键／双指右键采集，MediaPipe 仅辅助标注，学生模型输入使用自己的 YOLO 预测；当前待目标电脑采集，尚无这批新数据的准确率结果。
