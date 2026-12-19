@@ -1,0 +1,56 @@
+{
+  "model": "models/hand_keypoint_gesture/seq_model.joblib",
+  "weights": "models/hand_keypoint_gesture/presence_xl.pt",
+  "kind": "tcn_sequence",
+  "window": 16,
+  "hidden": 48,
+  "train_frames": 1545,
+  "val_frames": 486,
+  "best_epoch": 13,
+  "latency_ms": 0.93,
+  "holdout_metrics": {
+    "accuracy": 0.9917695473251029,
+    "macro_f1": 0.9921824236517219,
+    "per_class_f1": {
+      "neutral": 0.993421052631579,
+      "left_click": 0.9753086419753086,
+      "right_click": 1.0,
+      "other": 1.0
+    },
+    "confusion_matrix": [
+      [
+        302,
+        2,
+        0,
+        0
+      ],
+      [
+        2,
+        79,
+        0,
+        0
+      ],
+      [
+        0,
+        0,
+        70,
+        0
+      ],
+      [
+        0,
+        0,
+        0,
+        31
+      ]
+    ]
+  },
+  "sessions": [
+    "round_01",
+    "round_02",
+    "round_03",
+    "round_04",
+    "round_05"
+  ],
+  "created_utc": "2026-12-19T08:51:11+00:00",
+  "seconds": 177.4
+}

@@ -19,6 +19,10 @@ __pycache__/
 !/models/yolo_pose_domain/pose.pt
 !/models/yolo_pose_freihand/classifier.pt
 !/models/yolo_pose_freihand/pose.pt
+!/models/hand_keypoint_gesture/presence_xl.pt
+*.joblib
+!/models/hand_keypoint_gesture/seq_model.joblib
+!/models/finger_ml_mediapipe/model.joblib
 *.onnx
 Ultralytics/
 diagnostics*.json
@@ -28,6 +32,8 @@ diagnostics*.json
 !artifacts/ipn/**/logs/*.log
 output/
 tmp/
+# Course assignment handout, not part of the project.
+/《深度学习实践》大作业.pdf
 # Live observer state changes during long training; Git stores a dated snapshot.
 /artifacts/ipn/yolo_pose_trial/status.json
 /artifacts/ipn/pose_domain_trial/status.json

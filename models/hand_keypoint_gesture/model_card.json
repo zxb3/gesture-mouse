@@ -1,0 +1,77 @@
+{
+  "name": "gesture-mouse final self-trained hand keypoint + finger-state TCN",
+  "status": "course_project_final",
+  "deployment_requires_mediapipe": false,
+  "files": {
+    "presence_xl.pt": {
+      "sha256": "0ebd78f61f2266abd5cc1ba41d6d8ce9a6128e2c286e739270fe3c77520401cf",
+      "bytes": 5539705,
+      "role": "21-point hand keypoint heatmap model with presence head (presence_xl)",
+      "architecture": "presence_xl",
+      "image_size": 288,
+      "heatmap_stride": 4,
+      "parameters": 1376102,
+      "source_run": "runs/hand_presence_crop_xl_target2_39503/best.pt",
+      "training": "crop + log-uniform scale jitter, initialized from hand_presence_crop_xl_target_39247/best.pt (target-domain MediaPipe distillation), 8 epochs lr 1.5e-4, best epoch 5"
+    },
+    "seq_model.joblib": {
+      "sha256": "981beb040d900d150205fb70b1f79ab7d203f79576445b3bcb8341f06d256173",
+      "bytes": 78363,
+      "role": "causal TCN finger-action classifier (16 frames x 32 geometric features -> 4 classes)",
+      "kind": "tcn_sequence",
+      "window": 16,
+      "hidden": 48,
+      "latency_ms": 0.93,
+      "source_run": "runs/selfkeypoint_ml/seq_model.joblib"
+    },
+    "seq_model.json": "training report for seq_model.joblib (holdout metrics on round_05)",
+    "metrics.json": "keypoint training history (presence_xl, 8 epochs)",
+    "eval_summary.json": "IPN validation / target-round validation protocol comparison"
+  },
+  "inference_defaults": {
+    "refine_factor": 2.2,
+    "smooth_alpha": 0.4,
+    "smooth_speed_gain": 0.5,
+    "fast_pixels": 30.0,
+    "presence_threshold": 0.999,
+    "smooth_frames": 3,
+    "min_confidence": 0.45,
+    "hold_probability": 0.30,
+    "switch_margin": 0.15,
+    "press_ms": 120,
+    "release_ms": 150
+  },
+  "gesture_mapping": {
+    "neutral": "index/middle extended -> move cursor",
+    "left_click": "index bent, middle extended -> left button / drag",
+    "right_click": "fist (all four fingers bent, PIP hysteresis 110/150 deg) -> right click",
+    "other": "index + middle bent -> release / stop"
+  },
+  "metrics": {
+    "keypoint_target_round_val_whole_frame": {
+      "pck_at_0.2": 0.9796,
+      "pck_at_0.1": 0.9555,
+      "fingertip_pck_at_0.2": 0.9467
+    },
+    "keypoint_ipn_val_whole_frame": {
+      "pck_at_0.2": 0.8996,
+      "pck_at_0.1": 0.7019,
+      "fingertip_pck_at_0.2": 0.8744
+    },
+    "keypoint_ipn_val_self_crop_x2.2": {
+      "pck_at_0.2": 0.9270,
+      "pck_at_0.1": 0.8137,
+      "fingertip_pck_at_0.2": 0.9088
+    },
+    "action_tcn_round_05_holdout": {
+      "accuracy": 0.9918,
+      "macro_f1": 0.9922,
+      "per_class_f1": {
+        "neutral": 0.9934,
+        "left_click": 0.9753,
+        "right_click": 1.0,
+        "other": 1.0
+      }
+    }
+  }
+}

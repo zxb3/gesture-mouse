@@ -31,15 +31,27 @@ class FingerMouse:
     def __init__(self, bend_angle=DEFAULT_BEND_ANGLE, release_angle=DEFAULT_RELEASE_ANGLE, press_seconds=0.07,
                  release_seconds=0.05, neutral_seconds=0.20, mode_seconds=0.18,
                  smoothing_seconds=0.075, scroll_step=0.055, button_source="angles",
-                 difference_press=20., difference_release=8.):
+                 difference_press=20., difference_release=8., index_bend_angle=None,
+                 middle_bend_angle=None, index_release_angle=None, middle_release_angle=None):
+        index_bend_angle = bend_angle if index_bend_angle is None else index_bend_angle
+        middle_bend_angle = bend_angle if middle_bend_angle is None else middle_bend_angle
+        index_release_angle = release_angle if index_release_angle is None else index_release_angle
+        middle_release_angle = release_angle if middle_release_angle is None else middle_release_angle
         if not (0 < bend_angle < release_angle < 180 and
                 min(press_seconds, release_seconds, neutral_seconds, mode_seconds,
                     smoothing_seconds, scroll_step) > 0):
             raise ValueError("Invalid finger controller thresholds")
+        if not (0 < index_bend_angle < index_release_angle < 180 and
+                0 < middle_bend_angle < middle_release_angle < 180):
+            raise ValueError("Each finger requires 0 < bend angle < release angle < 180")
         if button_source not in {"angles", "difference"} or not 0 <= difference_release < difference_press <= 180:
             raise ValueError("Require button source angles/difference and 0 <= difference_release < difference_press <= 180")
         self.bend_angle = bend_angle
         self.release_angle = release_angle
+        self.index_bend_angle = index_bend_angle
+        self.middle_bend_angle = middle_bend_angle
+        self.index_release_angle = index_release_angle
+        self.middle_release_angle = middle_release_angle
         self.press_seconds = press_seconds
         self.release_seconds = release_seconds
         self.neutral_seconds = neutral_seconds
@@ -151,7 +163,8 @@ class FingerMouse:
         if pose is None or not pose.valid():
             return self.release()
         self._current_angles = (pose.index_angle, pose.middle_angle)
-        straight = pose.index_angle >= self.release_angle and pose.middle_angle >= self.release_angle
+        straight = (pose.index_angle >= self.index_release_angle
+                    and pose.middle_angle >= self.middle_release_angle)
         thumb_open = pose.thumb_spread >= 0.75
         thumb_closed = pose.thumb_spread <= 0.45
         if not self.armed:
@@ -200,21 +213,22 @@ class FingerMouse:
                 return [MouseAction("scroll", steps=steps)]
             return []
 
-        index_bent = pose.index_angle <= self.bend_angle
-        middle_bent = pose.middle_angle <= self.bend_angle
+        index_bent = pose.index_angle <= self.index_bend_angle
+        middle_bent = pose.middle_angle <= self.middle_bend_angle
         if index_bent and middle_bent:
             return self.release()
         if self.button_source == "difference":
             desired = self._difference_button(thumb_open)
         elif self._pressed:
             angle = pose.index_angle if self._pressed == "left" else pose.middle_angle
+            release_angle = self.index_release_angle if self._pressed == "left" else self.middle_release_angle
             other_bent = middle_bent if self._pressed == "left" else index_bent
             if other_bent:
                 return self.release()
-            desired = None if angle >= self.release_angle else self._pressed
+            desired = None if angle >= release_angle else self._pressed
         else:
-            desired = ("left" if index_bent and pose.middle_angle >= self.release_angle else
-                       "right" if middle_bent and pose.index_angle >= self.release_angle else None)
+            desired = ("left" if index_bent and pose.middle_angle >= self.middle_release_angle else
+                       "right" if middle_bent and pose.index_angle >= self.index_release_angle else None)
             if not thumb_open:
                 desired = None
         if desired != self._candidate:

@@ -1,0 +1,43 @@
+{
+  "model": "models/finger_ml_mediapipe/model.joblib",
+  "classifier": "RandomForestClassifier(n_estimators=400)",
+  "classes": [
+    "neutral",
+    "left_click",
+    "right_click",
+    "other"
+  ],
+  "frame_features": 32,
+  "temporal_features": 102,
+  "sessions": [
+    "round_01",
+    "round_02",
+    "round_03"
+  ],
+  "final_train_frames": 4028,
+  "holdout_session": "round_03",
+  "holdout_metrics": {
+    "logistic_regression": {
+      "accuracy": 0.991044776119403,
+      "macro_f1": 0.9871752886685559,
+      "per_class_f1": {
+        "neutral": 0.9959239130434783,
+        "left_click": 0.9954545454545455,
+        "right_click": 0.9808917197452229,
+        "other": 0.9764309764309764
+      }
+    },
+    "random_forest": {
+      "accuracy": 0.996268656716418,
+      "macro_f1": 0.9931132433225291,
+      "per_class_f1": {
+        "neutral": 1.0,
+        "left_click": 1.0,
+        "right_click": 0.989517819706499,
+        "other": 0.9829351535836177
+      }
+    }
+  },
+  "labels": "MediaPipe index/middle PIP angles with 110/150 degree hysteresis (intervals)",
+  "created_utc": "2026-12-15T11:02:06+00:00"
+}

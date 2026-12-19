@@ -1,0 +1,19 @@
+{
+  "name": "MediaPipe hand landmarks + 102-dim geometric features -> RandomForest 400",
+  "status": "baseline_archive",
+  "deployment_requires_mediapipe": true,
+  "note": "旧版 / 对照基线：右键定义为“中指单独弯”，推理需要 MediaPipe HandLandmarker（models/hand_landmarker.task）。最终自训练方案见 models/hand_keypoint_gesture/。",
+  "files": {
+    "model.joblib": {
+      "sha256": "d7621b2452142879507051a2808b60953031bcafd7e767cc37b82059d6d000fc",
+      "bytes": 2248773,
+      "role": "RandomForestClassifier(n_estimators=400) on 102-dim temporal landmark features",
+      "source_run": "runs/finger_ml/model.joblib"
+    },
+    "model.json": "training report (holdout round_03 random forest accuracy 99.63%, macro-F1 0.9931)"
+  },
+  "used_by": [
+    "demo_finger_ml_mouse.py",
+    "serve_finger_ml_preview.py"
+  ]
+}

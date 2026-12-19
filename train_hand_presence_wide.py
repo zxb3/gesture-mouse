@@ -36,8 +36,8 @@ def read_freihand_train(root):
             "hands": [{"xy": target[:, :2].tolist(), "bbox": label[1:5].tolist(),
                        "visibility": (target[:, 2] > 0).astype(np.uint8).tolist()}],
         })
-    if len(rows) != 8192:
-        raise ValueError(f"Expected 8192 fixed FreiHAND training samples, got {len(rows)}")
+    if not rows:
+        raise ValueError("No FreiHAND training samples found")
     return rows, sha256(manifest)
 
 

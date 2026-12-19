@@ -1,14 +1,34 @@
 # 指间控 Gesture Mouse
 
-《深度学习实践》进阶题项目。使用普通摄像头探索手势鼠标控制。当前课程实验主线采用预训练 MediaPipe 提取手部关节，再用自行设计的关节特征训练因果 TCN 识别动态手势。该模型提供动作识别预览。实际桌面操控由下文的旧版客户端提供。
+《深度学习实践》进阶题项目。使用普通摄像头探索手势鼠标控制。当前主线（2026-12-19 定稿）是全链路自训练模型的手势鼠标：从随机初始化训练的手部 21 点关节点模型（presence_xl）+ 因果 TCN 指尖动作序列小模型 + FingerMouse 状态机 + 集成 Tk 演示面板，推理阶段完全不调用 MediaPipe。最终模型权重在 `models/hand_keypoint_gesture/`，课程大作业报告见 `report/PB24000230+周鑫博+基于目标检测的手势操控.pdf`，详细说明见[自训练骨架手势鼠标说明](SELF_KEYPOINT_MOUSE_README.md)。下方版本记录保留各阶段实验与 MediaPipe / YOLO 基线。
 
 代码仓库：https://github.com/zxb3/gesture-mouse
+
+2026-12-19 最终版自训练关键点手势鼠标与实验报告（右键改为握拳）：
+
+- 关键点模型 `models/hand_keypoint_gesture/presence_xl.pt`：288×288 输入、137.6 万参数，从随机初始化训练，采用标注手框裁剪 + log-uniform 尺度抖动 + 目标域 MediaPipe 教师伪标签蒸馏（8 轮续训）。目标手势留出集（round_03）整帧 PCK@0.2 97.96% / PCK@0.1 95.55% / 指尖 94.67%；IPN 留出整帧 89.96% / 自裁剪 ×2.2 92.70%；FreiHAND 官方 3,960 图 80.56%（接近教师 MediaPipe 81.75%）。完整对照见报告第 5 节及 `models/hand_keypoint_gesture/eval_summary.json`。
+- 动作序列小模型 `models/hand_keypoint_gesture/seq_model.joblib`：最近 16 帧 × 32 维关节几何特征 → 3 层因果 1D 卷积（48 通道，膨胀 1/2/4，约 1.9 万参数，0.93 ms/帧）→ neutral / left_click / right_click / other。右键定义为握拳（四指 PIP 关节角 110°/150° 滞回自动打标，round_04/05 补录），round_05 留出准确率 99.18%、macro-F1 0.9922，right_click F1 1.000。
+- 推理与演示：`demo_gesture_panel.py` 集成摄像头预览与交互面板（1340×800，左/右目标卡片、双色画板：左键绿色线 / 握拳右键橙色线、拖拽滑块；Space 启停鼠标、R 重置、Esc 退出），`demo_selfkeypoint_mouse.py` 仅摄像头窗口，`serve_hand_keypoint_preview.py` 浏览器骨架预览。默认参数：两阶段自裁剪 ×2.2、自适应 EMA（基准 0.4）、presence 0.999、3 帧概率平滑、点击态概率滞回、按下 120 ms / 释放 150 ms；CPU 实测约 17–19 帧/秒。
+- 报告与提交：`report/PB24000230+周鑫博+基于目标检测的手势操控.pdf`（另附同名 `.docx` 与 Markdown 源文件、`report/figures/` 图）。
+
+```powershell
+# 环境：D:\Conda\envs\gesture-mouse（或按 requirements-windows.txt 安装）
+# 集成演示窗口（摄像头 + 双色画板 + 左右键目标 + 滑块）
+python demo_gesture_panel.py --output runs/gesture_demo/demo
+# 无摄像头自测面板交互逻辑
+python demo_gesture_panel.py --selftest --output runs/gesture_demo/selftest
+# 备用 MediaPipe 基线（右键=中指单独弯）与自训练关键点独立预览
+python demo_finger_ml_mouse.py --mouse --output runs/finger_ml/live_demo
+python serve_hand_keypoint_preview.py
+```
 
 2026-12-05 完成 MediaPipe 骨架时序模型复训。相同规模 TCN 的三个种子对照中，原顺序组平均 macro-F1 为 72.28%，乱序组为 65.82%。权重、运行命令和关节角度对照见[关节点实验说明](LANDMARK_README.md)。
 
 FreiHAND 独立关节监督试验已完成：单指点击 F1 从 42.86% 增到 48.15%，但整体 macro-F1 从 70.62% 略降到 69.87%，保留旧版作为推荐基线。新实验权重、完整对照与局限见 [FreiHAND 试验说明](FREIHAND_README.md)。
 
-另有一条不依赖 MediaPipe 的手部关节点定位实验：模型从随机初始化训练，接入了 IPN 伪标注和 FreiHAND 投影关节标注。最新权重、摄像头预览命令及外部评测见[手部关节点模型说明](HAND_KEYPOINT_README.md)。这条分支只输出骨架，目前不做手势识别或鼠标控制。
+另有一条不依赖 MediaPipe 的手部关节点定位实验：模型从随机初始化训练，接入了 IPN 伪标注和 FreiHAND 投影关节标注。最新权重、摄像头预览命令及外部评测见[手部关节点模型说明](HAND_KEYPOINT_README.md)。该分支最初只输出骨架，后续已接入动作分类与鼠标控制（见上方 2026-12-19 条目）。
+
+2026-12-16 新增手指弯曲分类手势鼠标演示：MediaPipe 预训练 21 点 → 自设计几何特征（32 维 + 10 帧时序统计）→ 三轮个人校准录屏训练随机森林/逻辑回归（留出集 99.6% / 99.1%，macro-F1 0.993 / 0.987）→ 复用 `FingerMouse` 状态机控制鼠标。实时预览与鼠标入口、数据集偏差分析和对比实验见[手指分类演示说明](FINGER_ML_README.md)。
 
 不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
 

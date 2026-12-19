@@ -2,10 +2,12 @@
 *.ps1 text eol=crlf
 *.cmd text eol=crlf
 *.pt binary
+*.joblib binary
 *.task binary
 *.png binary
 *.jpg binary
 *.pdf binary
+*.docx binary
 *.zip binary
 artifacts/ipn/original_* binary
 artifacts/ipn/clips.jsonl binary

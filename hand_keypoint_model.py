@@ -98,6 +98,39 @@ class HandKeypointPresenceWideModel(nn.Module):
         return logits
 
 
+class HandKeypointPresenceXLModel(nn.Module):
+    """A larger residual-width heatmap model for more data and finer localization."""
+
+    image_size = 288
+
+    def __init__(self):
+        super().__init__()
+        self.stem = nn.Sequential(conv(3, 32, 2), conv(32, 48, 2), conv(48, 48), conv(48, 48))
+        self.mid = nn.Sequential(conv(48, 80, 2), conv(80, 80), conv(80, 80), conv(80, 80))
+        self.deep = nn.Sequential(
+            conv(80, 128, 2), conv(128, 160), conv(160, 160), conv(160, 160), conv(160, 160),
+        )
+        self.mid_projection = nn.Conv2d(80, 32, 1)
+        self.deep_projection = nn.Conv2d(160, 32, 1)
+        self.heatmaps = nn.Sequential(conv(112, 64), conv(64, 48), nn.Conv2d(48, NUM_JOINTS, 1))
+        self.presence = nn.Sequential(
+            nn.Linear(320, 128), nn.ReLU(inplace=True), nn.Dropout(.1), nn.Linear(128, 1),
+        )
+
+    def forward(self, image, return_presence=False):
+        local = self.stem(image)
+        mid = self.mid(local)
+        deep = self.deep(mid)
+        size = local.shape[-2:]
+        context = F.interpolate(self.mid_projection(mid), size=size, mode="bilinear", align_corners=False)
+        global_context = F.interpolate(self.deep_projection(deep), size=size, mode="bilinear", align_corners=False)
+        logits = self.heatmaps(torch.cat((local, context, global_context), dim=1))
+        if return_presence:
+            pooled = torch.cat((deep.mean(dim=(-2, -1)), deep.amax(dim=(-2, -1))), dim=1)
+            return logits, self.presence(pooled).squeeze(1)
+        return logits
+
+
 def letterbox(bgr, image_size=IMAGE_SIZE):
     """Return square RGB input and the affine map from source to model pixels."""
     height, width = bgr.shape[:2]

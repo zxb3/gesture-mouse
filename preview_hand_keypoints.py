@@ -5,10 +5,12 @@ import json
 from pathlib import Path
 
 import cv2
+import numpy as np
 import torch
 
 from hand_keypoint_model import (
     HandKeypointModel, HandKeypointPresenceModel, HandKeypointPresenceWideModel,
+    HandKeypointPresenceXLModel,
     decode_heatmaps, draw_skeleton, letterbox, model_input,
 )
 
@@ -17,13 +19,13 @@ def load_model(weights):
     checkpoint = torch.load(weights, map_location="cpu", weights_only=True)
     architecture = checkpoint.get("architecture", "baseline")
     models = {"baseline": HandKeypointModel, "presence": HandKeypointPresenceModel,
-              "presence_wide": HandKeypointPresenceWideModel}
+              "presence_wide": HandKeypointPresenceWideModel, "presence_xl": HandKeypointPresenceXLModel}
     model = models[architecture]()
     if checkpoint["image_size"] != model.image_size:
         raise ValueError("Checkpoint input resolution differs from the model")
     model.presence_threshold = (
         float(checkpoint["presence_threshold"])
-        if architecture in {"presence", "presence_wide"}
+        if architecture in {"presence", "presence_wide", "presence_xl"}
         else None
     )
     model.load_state_dict(checkpoint["model"])
@@ -49,6 +51,30 @@ def predict_with_presence(model, bgr):
             return None, score
     pixels = decode_heatmaps(logits)[0].numpy()
     return (pixels - offset) / scale, score
+
+
+@torch.inference_mode()
+def predict_refined(model, bgr, span_factor):
+    """Coarse whole-frame pass, then refine on a square crop around predicted keypoints."""
+    xy, score = predict_with_presence(model, bgr)
+    if xy is None:
+        return None, score
+    height, width = bgr.shape[:2]
+    low, high = xy.min(axis=0), xy.max(axis=0)
+    center = (low + high) / 2
+    length = int(round(min(max(float((high - low).max()) * span_factor, 16.0), float(min(height, width)))))
+    x0 = int(round(min(max(center[0] - length / 2, 0.0), width - length)))
+    y0 = int(round(min(max(center[1] - length / 2, 0.0), height - length)))
+    crop = bgr[y0:y0 + length, x0:x0 + length]
+    rgb, scale, offset = letterbox(crop, model.image_size)
+    inputs = model_input(torch.from_numpy(rgb[None]))
+    if model.presence_threshold is None:
+        logits = model(inputs)
+    else:
+        logits, _ = model(inputs, return_presence=True)
+    pixels = decode_heatmaps(logits)[0].numpy()
+    refined = (pixels - offset) / scale + np.array((x0, y0), np.float32)
+    return refined, score
 
 
 def show_camera(model, source):
