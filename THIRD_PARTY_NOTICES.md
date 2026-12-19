@@ -49,7 +49,7 @@
 
 - 作者：Christian Zimmermann、Duygu Ceylan、Jimei Yang、Bryan Russell、Max Argus、Thomas Brox；论文：*FreiHAND: A Dataset for Markerless Capture of Hand Pose and Shape from Single RGB Images*，ICCV 2019。
 - 官方数据与条款：https://lmb.informatik.uni-freiburg.de/resources/datasets/FreihandDataset.en.html ；官方工具：https://github.com/lmb-freiburg/freihand 。数据限研究用途、禁止商业使用，使用时需引用原论文。
-- 2026-12-01 先抽取少量官方样本检查，记录见 `artifacts/dataset_research_20261201/`；后续有界试验选 8,192 个官方训练原样本、每个一个背景版本用于骨架微调，另选 1,024 个官方 evaluation 样本用于姿态验证。原图片与坐标标注不随 Git 仓库分发；训练、来源和使用范围见 `artifacts/ipn/freihand_trial/` 与 `FREIHAND_README.md`。
+- 2026-12-01 先抽取少量官方样本检查，记录见 `artifacts/dataset_research_20261201/`；后续有界试验选 8,192 个官方训练原样本、每个一个背景版本用于骨架微调，另选 1,024 个官方 evaluation 样本用于姿态验证。原图片与坐标标注不随 Git 仓库分发；训练、来源和使用范围见 `artifacts/ipn/freihand_trial/` 与 `experiments/freihand/FREIHAND_README.md`。
 
 使用 PyTorch 进行张量运算，OpenCV 读取视频，PyAutoGUI 调用桌面输入，Hugging Face Hub 下载数据，Matplotlib 绘图，ReportLab 生成报告。各依赖使用其各自许可。
 

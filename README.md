@@ -22,23 +22,23 @@ python demo_finger_ml_mouse.py --mouse --output runs/finger_ml/live_demo
 python serve_hand_keypoint_preview.py
 ```
 
-2026-12-05 完成 MediaPipe 骨架时序模型复训。相同规模 TCN 的三个种子对照中，原顺序组平均 macro-F1 为 72.28%，乱序组为 65.82%。权重、运行命令和关节角度对照见[关节点实验说明](LANDMARK_README.md)。
+2026-12-05 完成 MediaPipe 骨架时序模型复训。相同规模 TCN 的三个种子对照中，原顺序组平均 macro-F1 为 72.28%，乱序组为 65.82%。权重、运行命令和关节角度对照见[关节点实验说明](experiments/landmarks/LANDMARK_README.md)。
 
-FreiHAND 独立关节监督试验已完成：单指点击 F1 从 42.86% 增到 48.15%，但整体 macro-F1 从 70.62% 略降到 69.87%，保留旧版作为推荐基线。新实验权重、完整对照与局限见 [FreiHAND 试验说明](FREIHAND_README.md)。
+FreiHAND 独立关节监督试验已完成：单指点击 F1 从 42.86% 增到 48.15%，但整体 macro-F1 从 70.62% 略降到 69.87%，保留旧版作为推荐基线。新实验权重、完整对照与局限见 [FreiHAND 试验说明](experiments/freihand/FREIHAND_README.md)。
 
 另有一条不依赖 MediaPipe 的手部关节点定位实验：模型从随机初始化训练，接入了 IPN 伪标注和 FreiHAND 投影关节标注。最新权重、摄像头预览命令及外部评测见[手部关节点模型说明](HAND_KEYPOINT_README.md)。该分支最初只输出骨架，后续已接入动作分类与鼠标控制（见上方 2026-12-19 条目）。
 
 2026-12-16 新增手指弯曲分类手势鼠标演示：MediaPipe 预训练 21 点 → 自设计几何特征（32 维 + 10 帧时序统计）→ 三轮个人校准录屏训练随机森林/逻辑回归（留出集 99.6% / 99.1%，macro-F1 0.993 / 0.987）→ 复用 `FingerMouse` 状态机控制鼠标。实时预览与鼠标入口、数据集偏差分析和对比实验见[手指分类演示说明](FINGER_ML_README.md)。
 
-不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
+不采集新视频的数据路线：[扩充现有 IPN 训练视频的关节伪标注](experiments/pose/POSE_DATA_EXPANSION.md)。完整数据在本地 `data/ipn_pose_expanded_20261201/`，可打开 `preview/index.html` 抽查图片、骨架及原动作类别。本轮仅整理数据，未启动新模型训练。
 
-2026-12-01 新增真实鼠标动作的数据流程：[采集工具下载](downloads/gesture_mouse_capture.zip?raw=true) · [前置摄像头采集与复核](MOUSE_CAPTURE_QUICKSTART.md) · [伪标注、骨架微调与 TCN 训练](MOUSE_DATA_README.md)。按单指左键／双指右键采集，MediaPipe 仅辅助标注，学生模型输入使用自己的 YOLO 预测；当前待目标电脑采集，尚无这批新数据的准确率结果。
+2026-12-01 新增真实鼠标动作的数据流程：[采集工具下载](downloads/gesture_mouse_capture.zip?raw=true) · [前置摄像头采集与复核](MOUSE_CAPTURE_QUICKSTART.md) · [伪标注、骨架微调与 TCN 训练](experiments/mouse_data/MOUSE_DATA_README.md)。按单指左键／双指右键采集，MediaPipe 仅辅助标注，学生模型输入使用自己的 YOLO 预测；当前待目标电脑采集，尚无这批新数据的准确率结果。
 
-项目新增了“单指点击左键、双指点击右键”的动作识别实验。整图、手部裁剪、检测框信息融合等 RGB 对照已完成；后两组将同一验证集的时序模型 macro-F1 从 17.78% 提高到 39.25%、44.02%，但点击 F1 仍低。实验权重、训练记录和对照图见 [RGB 分支说明](RGB_README.md)。下方下载客户端、报告及已有 YOLO 指标属于上一阶段基线。
+项目新增了“单指点击左键、双指点击右键”的动作识别实验。整图、手部裁剪、检测框信息融合等 RGB 对照已完成；后两组将同一验证集的时序模型 macro-F1 从 17.78% 提高到 39.25%、44.02%，但点击 F1 仍低。实验权重、训练记录和对照图见 [RGB 分支说明](experiments/rgb_model/RGB_README.md)。下方下载客户端、报告及已有 YOLO 指标属于上一阶段基线。
 
-2026-11-30 新增“预训练关节点定位＋自训练动作网络”对照，mean、TCN 均完成 50 轮。关节点＋TCN 在同一验证集上达到 accuracy 81.24%、macro-F1 73.15%，单／双指点击 F1 为 61.54%／54.79%。实验权重和新摄像头预览入口见 [关节点分支说明](LANDMARK_README.md)。关节点模型使用预训练 MediaPipe，动作分类器自行训练；真实连续操作效果尚未验证。
+2026-11-30 新增“预训练关节点定位＋自训练动作网络”对照，mean、TCN 均完成 50 轮。关节点＋TCN 在同一验证集上达到 accuracy 81.24%、macro-F1 73.15%，单／双指点击 F1 为 61.54%／54.79%。实验权重和新摄像头预览入口见 [关节点分支说明](experiments/landmarks/LANDMARK_README.md)。关节点模型使用预训练 MediaPipe，动作分类器自行训练；真实连续操作效果尚未验证。
 
-YOLO-Pose＋二维 TCN 已完成公开数据微调和训练场景适配：同一验证集 macro-F1 从 59.28% 提高到 **70.62%**，accuracy 为 **75.03%**，单／双指点击 F1 为 **42.86%／62.07%**。两版权重、无需 MediaPipe 的摄像头预览入口和完整记录见 [YOLO-Pose 分支说明](YOLO_POSE_README.md)。原训练人物的伪标注用于适配，原来的 7 组动作验证人物不参与姿态微调。
+YOLO-Pose＋二维 TCN 已完成公开数据微调和训练场景适配：同一验证集 macro-F1 从 59.28% 提高到 **70.62%**，accuracy 为 **75.03%**，单／双指点击 F1 为 **42.86%／62.07%**。两版权重、无需 MediaPipe 的摄像头预览入口和完整记录见 [YOLO-Pose 分支说明](experiments/pose/YOLO_POSE_README.md)。原训练人物的伪标注用于适配，原来的 7 组动作验证人物不参与姿态微调。
 
 旧版基线下载：[Windows 摄像头客户端](downloads/gesture_mouse_client.zip?raw=true) · [项目报告](docs/gesture_mouse_report.pdf)。该客户端使用 YOLO11n＋MediaPipe 和原食指／中指按键规则，仓库内 `best.pt` 属于该基线。MediaPipe＋TCN 的识别预览按关节点实验说明运行。
 
@@ -177,6 +177,10 @@ python package_submission.py
 可视化也使用选中的输入尺寸。PDF 位于 `output/pdf/gesture_mouse_report.pdf`，提交 ZIP 位于 `output/gesture_mouse_submission.zip`。报告脚本使用 Windows SimSun 与 SimHei 字体，其他系统需配置字体路径。交互成功率、误触次数和本人视频按 [演示指南](DEMO_GUIDE.md) 实测，未测记录保持空白。最终文件按课程要求命名为“学号+姓名+选题题目”。
 
 主要入口：数据下载和转换 `fetch_hagrid.py`、`prepare.py`；训练评估 `train.py`；跟踪与控制 `control.py`、`demo.py`；测速和样例 `benchmark.py`、`qualitative.py`；证据汇总、报告和打包 `collect_results.py`、`build_report.py`、`package_submission.py`。上游引用见 [来源说明](THIRD_PARTY_NOTICES.md)。
+
+## 仓库结构
+
+根目录只保留最终主线：数据下载与转换、检测训练与评估、关键点与动作序列模型、状态机与演示面板、报告与打包，以及被这些入口导入的共享模块和已训练权重（`best.pt`、`best_416.pt`、`best_320.pt`、`models/`）。各阶段未进入最终主线的尝试脚本（RGB 分支、关节点分支、YOLO-Pose、FreiHAND、鼠标数据、关键点变体）连同其 Slurm/CMD 提交脚本和分支说明归档在 `experiments/`，索引与使用约定见 [归档说明](experiments/README.md)。归档只调整路径，未重新运行实验，`artifacts/` 中的历史快照保持原始路径。
 
 ## 自动检查
 
