@@ -97,7 +97,7 @@ def main():
             if candidate["checkpoint_sha256"] != sha256(candidate["checkpoint"]):
                 raise ValueError("Frozen selection checkpoint has changed")
     if not selection.exists():
-        plans.append(("validation_selection", [sys.executable, "-X", "utf8", str(root / "select_rgb_model.py"),
+        plans.append(("validation_selection", [sys.executable, "-X", "utf8", str(root / "experiments/rgb_model/select_rgb_model.py"),
                                                 "--runs", str(args.runs), "--output", str(selection)]))
     for variant in ("frame", "mean", "temporal"):
         output = args.runs / f"{variant}_test"

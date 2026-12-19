@@ -1,4 +1,7 @@
 """Current-frame crop preprocessing shared with the frozen training cache."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
+
 from pathlib import Path
 
 import cv2
@@ -18,7 +21,7 @@ class PreviewCropper:
         self.pipeline = self.metadata["pipeline"]
         if sha256(weights) != self.pipeline["detector_sha256"]:
             raise ValueError("Detector weights differ from the trained crop pipeline")
-        if sha256(Path(__file__).with_name("crop_rgb.py")) != self.pipeline["crop_code_sha256"]:
+        if sha256(Path(__file__).resolve().parents[2] / "crop_rgb.py") != self.pipeline["crop_code_sha256"]:
             raise ValueError("Crop implementation differs from the trained crop pipeline")
         if self.pipeline["hold_frames"] != 0:
             raise ValueError("Preview supports only the audited no-hold crop pipeline")

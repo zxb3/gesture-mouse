@@ -14,6 +14,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/landmarks"))
 import demo_landmarks
 from audit_landmarks import EDGES
 from demo_yolo_pose import PoseOnlyPredictor, YOLOPoseExtractor

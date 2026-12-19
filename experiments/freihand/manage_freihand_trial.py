@@ -17,7 +17,7 @@ ARTIFACT = ROOT / "artifacts/ipn/freihand_trial"
 REMOTE = "dl/final_lab/gesture_mouse_freihand_20261201"
 FILES = ("fetch_freihand.py", "prepare_freihand_trial.py", "train_freihand_pose.py", "experiments/freihand/summarize_freihand_trial.py",
          "experiments/freihand/train_freihand.slurm", "extract_yolo_pose.py", "yolo_pose_features.py", "landmark_features.py",
-         "landmark_model.py", "train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py")
+         "landmark_model.py", "experiments/landmarks/train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py")
 
 
 def ssh(code):

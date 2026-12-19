@@ -30,7 +30,7 @@ for stage in freihand domain; do
   if [ "$stage" = freihand ]; then CACHE="data/ipn_fh_only"; ACTION="runs/fh_only_tcn"; else CACHE="data/ipn_yolo_2d"; ACTION="runs/yolo_2d_tcn"; fi
   "$POSE_PY" extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
     --weights "runs/pose_${stage}/weights/best.pt" --output "$CACHE" --imgsz 640 --batch 32 --device cuda:0
-  "$RGB_PY" train_landmarks.py --manifest "$MANIFEST" --cache "$CACHE" \
+  "$RGB_PY" experiments/landmarks/train_landmarks.py --manifest "$MANIFEST" --cache "$CACHE" \
     --variant temporal --epochs 50 --batch 16 --workers 0 --seed 42 --device cuda:0 --output "$ACTION"
 done
 "$POSE_PY" experiments/freihand/summarize_freihand_trial.py --previous "$DOMAIN/runs/domain_comparison.json" --runs runs

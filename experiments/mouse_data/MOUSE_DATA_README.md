@@ -19,7 +19,7 @@ MediaPipe 0.10.35 在 VIDEO 模式下逐录像重置，输出 21 点。规则使
 所有训练和验证录像完成复核后，在完整仓库运行：
 
 ```powershell
-python prepare_mouse_dataset.py --sessions data/mouse_sessions --output data/mouse_v1 --split-unit session --export-pose
+python experiments/mouse_data/prepare_mouse_dataset.py --sessions data/mouse_sessions --output data/mouse_v1 --split-unit session --export-pose
 python train_mouse.py --data data/mouse_v1 --output runs/mouse_v1 --device cpu
 python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v1/best.pt --camera 0
 ```
@@ -36,7 +36,7 @@ python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v1/best.p
 
 ```powershell
 python experiments/mouse_data/finetune_mouse_pose.py --data data/mouse_v1 --output runs/mouse_pose_v1 --device cpu
-python prepare_mouse_dataset.py --sessions data/mouse_sessions --output data/mouse_v2 --split-unit session --pose-weights runs/mouse_pose_v1/weights/best.pt
+python experiments/mouse_data/prepare_mouse_dataset.py --sessions data/mouse_sessions --output data/mouse_v2 --split-unit session --pose-weights runs/mouse_pose_v1/weights/best.pt
 python train_mouse.py --data data/mouse_v2 --output runs/mouse_v2 --device cpu
 python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v2/best.pt --pose-weights runs/mouse_pose_v1/weights/best.pt --camera 0
 ```

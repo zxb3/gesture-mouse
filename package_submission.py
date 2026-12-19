@@ -16,6 +16,8 @@ def package(root, output):
     files.add(root / ".gitignore")
     files.add(root / ".gitattributes")
     files.update(root.glob("tests/*.py"))
+    files.update(path for path in (root / "experiments").rglob("*")
+                 if path.is_file() and "__pycache__" not in path.parts)
     files.update(path for path in (root / "artifacts").rglob("*") if path.is_file())
     files.update(path for path in (root / "models").rglob("*") if path.is_file())
     files.update(required)

@@ -18,7 +18,7 @@ BASE="$HOME/dl/final_lab/gesture_mouse_rgb_20261129"
 PY="$BASE/.venv/bin/python"
 MANIFEST="$BASE/data/ipn_rgb_ready/clips.jsonl"
 for variant in mean temporal; do
-  "$PY" train_landmarks.py --manifest "$MANIFEST" --cache data/landmarks \
+  "$PY" experiments/landmarks/train_landmarks.py --manifest "$MANIFEST" --cache data/landmarks \
     --variant "$variant" --epochs 50 --batch 16 --workers 0 --seed 42 --device cuda:0 \
     --output "runs/${variant}_seed42"
 done

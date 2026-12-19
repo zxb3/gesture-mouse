@@ -19,7 +19,7 @@
 复训权重登记在 `models/landmark_mediapipe/`，导出使用实验前固定的完整输入 seed 42，验证宏平均 F1 为 72.84%。在项目根目录用现有 [MediaPipe 推理依赖](requirements-landmarks.txt) 运行：
 
 ```powershell
-python demo_landmarks.py --weights models/landmark_mediapipe/classifier.pt --camera 0
+python experiments/landmarks/demo_landmarks.py --weights models/landmark_mediapipe/classifier.pt --camera 0
 ```
 
 此入口显示动作分类，实机点击成功率仍需测量。两种消融输入只用于分析。服务器作业 `246110`，复现入口为 `experiments/landmarks/train_mediapipe_ablation.slurm`。详见[三种子结果](artifacts/ipn/mediapipe_ablation/runs/comparison.json)及[对照图](artifacts/ipn/mediapipe_ablation/validation_ablation.png)。
@@ -86,7 +86,7 @@ python -m venv .landmark-venv
 .landmark-venv\Scripts\python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
 .landmark-venv\Scripts\python -m pip install -r requirements-landmarks.txt
 .landmark-venv\Scripts\python extract_landmarks.py --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames --weights models/hand_landmarker.task --output data/ipn_landmarks --workers 4
-.landmark-venv\Scripts\python train_landmarks.py --manifest data/ipn_rgb_ready/clips.jsonl --cache data/ipn_landmarks --output runs/landmarks_temporal --variant temporal --device cpu
+.landmark-venv\Scripts\python experiments/landmarks/train_landmarks.py --manifest data/ipn_rgb_ready/clips.jsonl --cache data/ipn_landmarks --output runs/landmarks_temporal --variant temporal --device cpu
 ```
 
 服务器训练使用已有 CUDA PyTorch 环境与上传的特征缓存，入口为 `experiments/landmarks/train_landmarks.slurm`。缓存包含原始预测点、特征和逐图片索引，记录模型、代码、数据和流程指纹；校验失败或小样本审查缓存不能用于正式训练。
@@ -96,7 +96,7 @@ python -m venv .landmark-venv
 仓库已附带验证集选出的实验模型，可使用以下入口；它只预览，不发送鼠标输入。默认使用内置摄像头 0，Esc/Q 退出。无需连接训练服务器或安装 YOLO。
 
 ```powershell
-.landmark-venv\Scripts\python demo_landmarks.py --camera 0
+.landmark-venv\Scripts\python experiments/landmarks/demo_landmarks.py --camera 0
 ```
 
 模型输出是动作片段类别，不是逐帧按下／释放状态。每 100 ms 采样形成的在线窗口与离线均匀抽样仍不同，真实误触率、延迟、左右手效果和连续操作必须另行测试。旧下载 ZIP 的中指右键规则没有在本实验中沿用。

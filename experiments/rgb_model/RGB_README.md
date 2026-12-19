@@ -139,7 +139,7 @@ sbatch --dependency=afterok:$job experiments/rgb_model/evaluate_rgb.slurm
 
 如服务器无法直接下载 Google Drive，可在本机运行 `python experiments/pose/package_ipn.py`，将生成的数据包与代码转移到服务器，在项目根目录解压。数据包仅包含抽样 RGB、清单与来源元数据，不放入 Git 仓库。
 
-`experiments/rgb_model/evaluate_rgb.slurm` 先通过 `select_rgb_model.py` 冻结验证集选型，再分别报告三组的测试结果。单独评估示例：
+`experiments/rgb_model/evaluate_rgb.slurm` 先通过 `experiments/rgb_model/select_rgb_model.py` 冻结验证集选型，再分别报告三组的测试结果。单独评估示例：
 
 ```bash
 python train_rgb.py evaluate --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames \
@@ -161,17 +161,17 @@ python experiments/rgb_model/run_rgb_experiments.py --device cpu --workers 2 --t
 
 ## 仅预览的在线入口
 
-`demo_rgb.py` 可在不导入 MediaPipe、不发送鼠标输入的情况下检查模型输出。它缓存过去的 CNN 特征；时序窗口未填满或置信度不足时显示等待／不确定。
+`experiments/rgb_model/demo_rgb.py` 可在不导入 MediaPipe、不发送鼠标输入的情况下检查模型输出。它缓存过去的 CNN 特征；时序窗口未填满或置信度不足时显示等待／不确定。
 
 ```powershell
-python demo_rgb.py --weights runs/rgb/temporal_seed42/best.pt --camera 0 --events runs/rgb_preview.jsonl
-python demo_rgb.py --weights runs/rgb/temporal_seed42/best.pt --video sample.avi --headless --metrics runs/rgb_video.json
+python experiments/rgb_model/demo_rgb.py --weights runs/rgb/temporal_seed42/best.pt --camera 0 --events runs/rgb_preview.jsonl
+python experiments/rgb_model/demo_rgb.py --weights runs/rgb/temporal_seed42/best.pt --video sample.avi --headless --metrics runs/rgb_video.json
 ```
 
 裁剪模型必须显式传入匹配的检测权重和裁剪元数据；入口会核对权重、裁剪代码及流程指纹，单帧检测、合并框、填灰、JPEG-95 和缩放与缓存保持一致。含检测框分支的模型会自动缓存同步的几何特征。例子：
 
 ```powershell
-python demo_rgb.py --weights models/rgb_experimental/classifier.pt --crop-metadata models/rgb_experimental/crop_manifest.json --detector-weights best.pt --camera 0
+python experiments/rgb_model/demo_rgb.py --weights models/rgb_experimental/classifier.pt --crop-metadata models/rgb_experimental/crop_manifest.json --detector-weights best.pt --camera 0
 ```
 
 仓库附带 `models/rgb_experimental/classifier.pt` 和匹配的裁剪元数据，其他训练 checkpoint、原始图片与训练目录不提交。运行上面的入口可以在新电脑内置摄像头上预览这个实验模型；旧版下载 ZIP 仍属于 MediaPipe 基线。

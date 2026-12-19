@@ -12,9 +12,9 @@ from ipn_data import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = "dl/final_lab/gesture_mouse_pose_domain_20261201"
-FILES = ("prepare_pose_domain.py", "experiments/pose/finetune_pose_domain.py", "experiments/pose/summarize_pose_domain.py", "experiments/pose/train_pose_domain.slurm",
+FILES = ("experiments/pose/prepare_pose_domain.py", "experiments/pose/finetune_pose_domain.py", "experiments/pose/summarize_pose_domain.py", "experiments/pose/train_pose_domain.slurm",
          "extract_yolo_pose.py", "yolo_pose_features.py", "landmark_features.py", "landmark_model.py",
-         "train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py")
+         "experiments/landmarks/train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py")
 
 
 def main():

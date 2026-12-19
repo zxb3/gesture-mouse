@@ -4,6 +4,7 @@ import importlib.metadata
 import json
 from pathlib import Path
 import sys
+sys.path.insert(0, str(Path(__file__).resolve().parent / "experiments/landmarks"))
 
 import torch
 import numpy as np

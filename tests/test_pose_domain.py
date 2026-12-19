@@ -9,6 +9,7 @@ import numpy as np
 from PIL import Image
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/pose"))
 from ipn_data import LABELS, sha256
 from landmark_features import fingerprint
 from prepare_hand_pose import validate_label

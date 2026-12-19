@@ -16,7 +16,7 @@ from landmark_features import load_cache
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = "dl/final_lab/gesture_mouse_landmarks_20261130"
 FILES = ("landmark_features.py", "landmark_model.py", "extract_landmarks.py", "audit_landmarks.py",
-         "train_landmarks.py", "experiments/landmarks/summarize_landmark_trial.py", "experiments/landmarks/train_landmarks.slurm",
+         "experiments/landmarks/train_landmarks.py", "experiments/landmarks/summarize_landmark_trial.py", "experiments/landmarks/train_landmarks.slurm",
          "rgb_model.py", "train_rgb.py", "ipn_data.py", "crop_rgb.py", "tests/test_landmarks.py")
 
 

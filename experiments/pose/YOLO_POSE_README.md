@@ -75,7 +75,7 @@ YOLO-Pose 输出每只手的 21 组 `(x,y,confidence)`。第三项不是深度�
 依赖文件 `requirements-yolo-pose.txt` 不含 MediaPipe。数据准备和模型训练入口：
 
 ```bash
-python prepare_hand_pose.py --archive hand-keypoints.zip --output data/hand_pose
+python experiments/pose/prepare_hand_pose.py --archive hand-keypoints.zip --output data/hand_pose
 python experiments/pose/finetune_yolo_pose.py --data data/hand_pose/hand_pose.yaml --weights yolo11n-pose.pt
 ```
 

@@ -32,9 +32,9 @@ for seed in 42 43 44; do
       options+=(--resume)
     fi
     printf 'Training %s with seed %s\n' "$view" "$seed"
-    "$python" train_landmarks.py --manifest "$manifest" --cache "$cache" \
+    "$python" experiments/landmarks/train_landmarks.py --manifest "$manifest" --cache "$cache" \
       --variant temporal --epochs 50 --batch 16 --workers 0 --seed "$seed" \
       --device cuda:0 --output "$output" "${options[@]}"
   done
 done
-"$python" summarize_mediapipe_ablation.py runs
+"$python" experiments/landmarks/summarize_mediapipe_ablation.py runs

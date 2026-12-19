@@ -1,4 +1,7 @@
 """Pretrained landmarks + self-trained gesture preview; no operating-system input."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
+
 import argparse
 from collections import deque
 from datetime import datetime
@@ -25,7 +28,7 @@ class LandmarkExtractor:
         if importlib.metadata.version("mediapipe") != pipeline["mediapipe"]:
             raise ValueError("MediaPipe version differs from training")
         for name, key in (("landmark_features.py", "feature_code_sha256"), ("extract_landmarks.py", "extract_code_sha256")):
-            if sha256(Path(__file__).with_name(name)) != pipeline[key]:
+            if sha256(Path(__file__).resolve().parents[2] / name) != pipeline[key]:
                 raise ValueError("Landmark implementation differs from training")
         import mediapipe as mp
         self.mp = mp

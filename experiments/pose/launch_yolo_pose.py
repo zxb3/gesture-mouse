@@ -12,10 +12,10 @@ from ipn_data import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = "dl/final_lab/gesture_mouse_yolopose_20261130"
-FILES = ("prepare_hand_pose.py", "experiments/pose/finetune_yolo_pose.py", "yolo_pose_features.py", "extract_yolo_pose.py",
+FILES = ("experiments/pose/prepare_hand_pose.py", "experiments/pose/finetune_yolo_pose.py", "yolo_pose_features.py", "extract_yolo_pose.py",
          "experiments/pose/summarize_yolo_pose.py", "experiments/pose/train_yolo_pose.slurm", "landmark_features.py", "landmark_model.py",
-         "train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py",
-         "tests/test_yolo_pose.py", "build_2d_landmark_cache.py")
+         "experiments/landmarks/train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py",
+         "tests/test_yolo_pose.py", "experiments/pose/build_2d_landmark_cache.py")
 
 
 def ssh_python(script):
@@ -72,7 +72,7 @@ cache=root/"data/ipn_mp_2d/landmarks.npz"
 assert hashlib.sha256(cache.read_bytes()).hexdigest()==plan["mp_2d_cache"]["data_sha256"]
 env=root.parent/"gesture_mouse/.venv/bin/python"
 if not (root/"data/hand_pose/dataset_audit.json").exists():
- subprocess.run([str(env),"prepare_hand_pose.py","--archive","downloads/hand-keypoints.zip","--output","data/hand_pose"],cwd=root,check=True)
+ subprocess.run([str(env),"experiments/pose/prepare_hand_pose.py","--archive","downloads/hand-keypoints.zip","--output","data/hand_pose"],cwd=root,check=True)
 (root/"plan.json").write_text(json.dumps(plan,indent=2)+"\\n")
 subprocess.run(["bash","-n","experiments/pose/train_yolo_pose.slurm"],cwd=root,check=True)
 job=subprocess.check_output(["sbatch","--parsable","experiments/pose/train_yolo_pose.slurm"],cwd=root,text=True).strip()

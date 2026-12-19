@@ -19,6 +19,7 @@
 
 因分发或溯源原因保留在根目录的相关文件：
 
-- `extract_yolo_pose.py`、`demo_yolo_pose.py`：模型卡记录了 `extract_code_sha256`，移动并改写会破坏该校验。
-- `start_mouse_capture.cmd`、`start_angle_rules.cmd`、`MOUSE_CAPTURE_QUICKSTART.md`：随 `downloads/gesture_mouse_capture.zip` 扁平分发；采集包由 `python experiments/mouse_data/package_mouse_capture.py` 重新生成。
+- `extract_yolo_pose.py`、`yolo_pose_features.py`：模型卡记录了 `extract_code_sha256`、`adapter_code_sha256`，由根目录的 `demo_yolo_pose.py` 校验，移动并改写会破坏该校验；`demo_yolo_pose.py` 本身也被 `tests/test_pose_preview_runtime.py` 直接导入。
+- `train_mouse.py`：鼠标动作模型卡记录了 `model_code_sha256`，由 `experiments/mouse_data/demo_mouse_model.py` 校验。
+- `start_mouse_capture.cmd`、`MOUSE_CAPTURE_QUICKSTART.md`：随 `downloads/gesture_mouse_capture.zip` 扁平分发；采集包由 `python experiments/mouse_data/package_mouse_capture.py` 重新生成。
 - `package_client.py`、`setup_client.py`、`run_client.py`、`01_setup_windows.cmd`、`02_start_camera.cmd`、`CLIENT_README.md`：随 `downloads/gesture_mouse_client.zip` 扁平分发。

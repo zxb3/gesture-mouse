@@ -15,7 +15,7 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:?Submit from gesture_mouse}"
 export PATH="$PWD/.venv/bin:$PATH"
 export PYTHONUNBUFFERED=1
-python select_rgb_model.py
+python experiments/rgb_model/select_rgb_model.py
 for variant in frame mean temporal; do
   python train_rgb.py evaluate --manifest data/ipn_rgb_ready/clips.jsonl \
     --frames data/ipn_frames --checkpoint "runs/rgb/${variant}_seed42/best.pt" \

@@ -10,6 +10,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/landmarks"))
 from ipn_data import LABELS, sha256
 from landmark_features import encode_hand, fingerprint, load_cache, mirror_features
 from landmark_model import LandmarkGestureNet
@@ -112,7 +113,7 @@ class LandmarkTests(unittest.TestCase):
     def test_one_epoch_training_saves_reloadable_checkpoint_and_keeps_all_classes(self):
         with TemporaryDirectory() as folder:
             root = Path(folder);manifest, _ = self.fixture(root)
-            script = Path(__file__).resolve().parents[1] / "train_landmarks.py"
+            script = Path(__file__).resolve().parents[1] / "experiments/landmarks/train_landmarks.py"
             result = subprocess.run([sys.executable, str(script), "--manifest", str(manifest), "--cache", str(root),
                                      "--output", str(root / "run"), "--epochs", "1", "--batch", "14"],
                                     capture_output=True, text=True, timeout=60)

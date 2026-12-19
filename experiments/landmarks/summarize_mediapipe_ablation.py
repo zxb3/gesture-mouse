@@ -1,4 +1,7 @@
 """Verify the nine matched landmark runs and report paired validation results."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
+
 import argparse
 import json
 from pathlib import Path

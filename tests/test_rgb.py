@@ -11,6 +11,7 @@ import numpy as np
 import torch
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "experiments/rgb_model"))
 from rgb_model import CausalBlock, RGBGestureNet
 from train_rgb import RGBClips, scores
 from select_rgb_model import select
