@@ -1,6 +1,6 @@
 # 自训练骨架模型驱动的手势鼠标（不用 MediaPipe 推理）
 
-把原先 `demo_finger_ml_mouse.py` 里的 MediaPipe 关键点前端替换成自训练的手部关节点模型（目标域蒸馏版 `presence_xl`），实现推理阶段完全不调用 MediaPipe 的手指状态鼠标控制：
+把原先 `experiments/finger_ml/demo_finger_ml_mouse.py` 里的 MediaPipe 关键点前端替换成自训练的手部关节点模型（目标域蒸馏版 `presence_xl`），实现推理阶段完全不调用 MediaPipe 的手指状态鼠标控制：
 
     自训练 keypoint 模型（presence_xl，288px）→ 两阶段自裁剪 ×2.2 + 自适应 EMA → 21 点 2D 像素坐标
     → 归一化 21×3（z=0）→ 32 维关节几何特征
@@ -35,7 +35,7 @@ python demo_gesture_panel.py --output runs/gesture_demo/demo
 
 `train_selfkeypoint_sequence.py` 默认读取 `runs/finger_calibration_20261205-182650/recordings/round_01..05`（本地校准录屏，未纳入 Git），按文件夹排序取最后一轮（round_05）作留出验证，输出覆盖 `models/hand_keypoint_gesture/seq_model.joblib` 与 `.json`。`--weights` 默认 `models/hand_keypoint_gesture/presence_xl.pt`，可用 `--output runs/selfkeypoint_ml/xxx.joblib` 写到其它位置。
 
-默认参数：自裁剪 `--refine-factor 2.2`；关键点自适应 EMA（基准 `--smooth-alpha 0.4`，快速运动增益 `--smooth-speed-gain 0.5` / `--fast-pixels 30`，静止平滑、快速弯指跟得更紧）；presence 阈值覆盖 `--presence-threshold 0.999`；分类概率平滑 `--smooth-frames 3`；低置信度视为中立 `--min-confidence 0.45`；点击态概率滞回 `--hold-probability 0.30` / `--switch-margin 0.15`；按下确认 `--press-ms 120`、释放确认 `--release-ms 150`；`--threads 8`。相机画面是非镜像原始帧做推理、显示时水平翻转，因此送给光标控制器的掌心 x 坐标用 `1-x` 镜像，保证光标左右方向和显示一致。拇指门控沿用 `demo_finger_ml_mouse.py` 的修正（点击/中立态把拇指展开下限抬到 0.80，中立且真正收拢到 0.45 以下保留给滚动）。早期版本用 8 帧概率平滑 + 100/50ms 确认，手感切换明显偏慢；缩短平滑窗口、自适应 EMA、点击态滞回与释放确认加长后，切换更跟手且回放无抖动连点。
+默认参数：自裁剪 `--refine-factor 2.2`；关键点自适应 EMA（基准 `--smooth-alpha 0.4`，快速运动增益 `--smooth-speed-gain 0.5` / `--fast-pixels 30`，静止平滑、快速弯指跟得更紧）；presence 阈值覆盖 `--presence-threshold 0.999`；分类概率平滑 `--smooth-frames 3`；低置信度视为中立 `--min-confidence 0.45`；点击态概率滞回 `--hold-probability 0.30` / `--switch-margin 0.15`；按下确认 `--press-ms 120`、释放确认 `--release-ms 150`；`--threads 8`。相机画面是非镜像原始帧做推理、显示时水平翻转，因此送给光标控制器的掌心 x 坐标用 `1-x` 镜像，保证光标左右方向和显示一致。拇指门控沿用 `experiments/finger_ml/demo_finger_ml_mouse.py` 的修正（点击/中立态把拇指展开下限抬到 0.80，中立且真正收拢到 0.45 以下保留给滚动）。早期版本用 8 帧概率平滑 + 100/50ms 确认，手感切换明显偏慢；缩短平滑窗口、自适应 EMA、点击态滞回与释放确认加长后，切换更跟手且回放无抖动连点。
 
 `train_selfkeypoint_gesture.py` 是历史备用脚本（仍按旧“中指单独弯=右键”标签训练随机森林 60 树，round_03 留出 acc 87.9% / macro-F1 0.849），当前握拳定义不再使用。
 

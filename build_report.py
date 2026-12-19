@@ -247,11 +247,11 @@ def build(evidence, root, output, author="", student_id="", git_url=""):
     page()
     heading("八 复现与提交说明")
     p("项目目录包含数据下载与转换、训练评估、Slurm 提交、Windows 推理、测速、固定测试样例可视化及本报告生成脚本。数据划分清单、来源信息、实验参数、逐轮曲线、环境和模型选择均已保存，可核验结果来源。")
-    table([["步骤", "入口"], ["下载和人物划分", "fetch_hagrid.py；prepare.py"],
-           ["两组训练", "train.slurm；train.py"], ["验证集选型和测试", "select_model.py；evaluate.slurm"],
-           ["本地推理和录像", "demo.py；finger_control.py；hand_landmarks.py"], ["Windows 速度对比", "benchmark.py"],
-           ["证据汇总和报告", "collect_results.py；build_report.py"],
-           ["本人实机试验", "DEMO_GUIDE.md；interaction_trials.csv"]], [160, page_w - 160])
+    table([["步骤", "入口"], ["下载和人物划分", "experiments/server/fetch_hagrid.py；experiments/server/prepare.py"],
+           ["两组训练", "scripts/train.slurm；experiments/server/train.py"], ["验证集选型和测试", "experiments/server/select_model.py；scripts/evaluate.slurm"],
+           ["本地推理和录像", "client/demo.py；client/finger_control.py；client/hand_landmarks.py"], ["Windows 速度对比", "experiments/server/benchmark.py"],
+           ["证据汇总和报告", "experiments/server/collect_results.py；build_report.py"],
+           ["本人实机试验", "docs/DEMO_GUIDE.md；client/interaction_trials.csv"]], [160, page_w - 160])
     if git_url:
         p(f"代码 Git 仓库：{escape(git_url)}")
     else:

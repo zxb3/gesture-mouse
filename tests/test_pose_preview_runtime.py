@@ -1,3 +1,8 @@
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/legacy_pipeline"))
+
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "."))
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/landmarks"))
 from contextlib import redirect_stdout
 from io import StringIO
 from pathlib import Path

@@ -1,5 +1,8 @@
 """One-shot verified upload/submission after the local CPU extraction finishes."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -15,9 +18,9 @@ from landmark_features import load_cache
 
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = "dl/final_lab/gesture_mouse_landmarks_20261130"
-FILES = ("landmark_features.py", "landmark_model.py", "extract_landmarks.py", "audit_landmarks.py",
+FILES = ("experiments/legacy_pipeline/landmark_features.py", "experiments/legacy_pipeline/landmark_model.py", "experiments/legacy_pipeline/extract_landmarks.py", "experiments/legacy_pipeline/audit_landmarks.py",
          "experiments/landmarks/train_landmarks.py", "experiments/landmarks/summarize_landmark_trial.py", "experiments/landmarks/train_landmarks.slurm",
-         "rgb_model.py", "train_rgb.py", "ipn_data.py", "crop_rgb.py", "tests/test_landmarks.py")
+         "experiments/legacy_pipeline/rgb_model.py", "experiments/legacy_pipeline/train_rgb.py", "experiments/legacy_pipeline/ipn_data.py", "experiments/legacy_pipeline/crop_rgb.py", "tests/test_landmarks.py")
 
 
 def ssh_python(script):

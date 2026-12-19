@@ -1,4 +1,7 @@
 """Self-trained hand keypoint model driven mouse: keypoints -> 2D features -> classical classifier -> FingerMouse."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[0] / "client"))
+
 import argparse
 from collections import Counter, deque
 from dataclasses import asdict

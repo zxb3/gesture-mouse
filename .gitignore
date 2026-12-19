@@ -7,9 +7,8 @@ __pycache__/
 /data/
 /runs/
 *.pt
-!/best.pt
-!/best_320.pt
-!/best_416.pt
+!/models/best_320.pt
+!/models/best_416.pt
 !/models/rgb_experimental/classifier.pt
 !/models/landmark_experimental/classifier.pt
 !/models/landmark_mediapipe/classifier.pt

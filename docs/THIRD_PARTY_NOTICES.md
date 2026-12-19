@@ -25,7 +25,7 @@
 - RGB 分支使用原始 320×240 帧、`Annot_List.txt`、`metadata.csv`；来源和校验值记录在 `artifacts/ipn/`。项目修改包括分组留出验证集、逐帧索引检查、片段抽样、RGB 增强和自训练网络。
 - 没有在 RGB 分支使用 MediaPipe 预测或 IPN HandS 关键点。旧客户端基线仍单独使用 MediaPipe。
 - 后续关节点实验使用固定的 MediaPipe Hand Landmarker 0.10.35 对原始 IPN train/val RGB 生成预测，作为自训练 MLP/TCN 的输入；这些关节点不是人工真值。没有改用 IPN HandS 标注或时间线，来源及校验值见 `artifacts/ipn/landmark_trial/`。
-- 时序卷积参考 Bai 等的通用 TCN 方法：https://arxiv.org/abs/1803.01271 。`rgb_model.py` 是本项目的小型实现，未复制上游网络代码，也不声明通用卷积方法为原创算法。
+- 时序卷积参考 Bai 等的通用 TCN 方法：https://arxiv.org/abs/1803.01271 。`experiments/legacy_pipeline/rgb_model.py` 是本项目的小型实现，未复制上游网络代码，也不声明通用卷积方法为原创算法。
 
 ## Ultralytics Hand Keypoints
 

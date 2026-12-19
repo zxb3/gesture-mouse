@@ -63,7 +63,7 @@ def collect(root):
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parent)
+    parser.add_argument("--root", type=Path, default=Path(__file__).resolve().parents[2])
     parser.add_argument("--output", type=Path, default=Path("artifacts/experiments.json"))
     args = parser.parse_args()
     result = collect(args.root.resolve())

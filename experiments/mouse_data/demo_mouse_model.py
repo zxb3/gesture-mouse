@@ -1,5 +1,8 @@
 """Preview a reviewed four-class mouse model; no MediaPipe and no OS mouse events."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -26,8 +29,8 @@ def preview(args):
     config = saved["config"]
     if config["labels"] != list(LABELS) or config["pose_pipeline_sha256"] != fingerprint(config["pose_pipeline"]):
         raise ValueError("Unknown labels or pose fingerprint")
-    for filename, key in (("train_mouse.py", "model_code_sha256"), ("landmark_model.py", "landmark_model_sha256"),
-                          ("rgb_model.py", "causal_block_sha256")):
+    for filename, key in (("experiments/legacy_pipeline/train_mouse.py", "model_code_sha256"), ("experiments/legacy_pipeline/landmark_model.py", "landmark_model_sha256"),
+                          ("experiments/legacy_pipeline/rgb_model.py", "causal_block_sha256")):
         if sha256(Path(__file__).resolve().parents[2] / filename) != config[key]:raise ValueError("Action model implementation changed")
     model = make_model(config["dropout"]).to(args.device).eval()
     model.load_state_dict(saved["model"])

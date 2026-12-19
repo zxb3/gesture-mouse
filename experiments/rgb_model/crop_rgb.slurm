@@ -21,18 +21,18 @@ RGB_PY="$BASE/.venv/bin/python"
 DETECT_PY="$HOME/dl/final_lab/gesture_mouse/.venv/bin/python"
 MANIFEST="$BASE/data/ipn_rgb_ready/clips.jsonl"
 FRAMES="$BASE/data/ipn_frames"
-WEIGHTS="$HOME/dl/final_lab/gesture_mouse/best.pt"
+WEIGHTS="$HOME/dl/final_lab/gesture_mouse/models/best_416.pt"
 
 if [ ! -f runs/full_temporal_fit.json ]; then
   "$RGB_PY" experiments/rgb_model/diagnose_rgb_fit.py --checkpoint "$BASE/runs/rgb/temporal_seed42/best.pt" \
     --manifest "$MANIFEST" --frames "$FRAMES" --device cuda:0 --output runs/full_temporal_fit.json
 fi
 
-"$DETECT_PY" crop_rgb.py --manifest "$MANIFEST" --frames "$FRAMES" --weights "$WEIGHTS" \
+"$DETECT_PY" experiments/legacy_pipeline/crop_rgb.py --manifest "$MANIFEST" --frames "$FRAMES" --weights "$WEIGHTS" \
   --output data/hand_crops --splits train val --device cuda:0 --batch 32 --conf 0.25 --scale 1.5 --hold-frames 0
 
 for variant in frame temporal; do
-  "$RGB_PY" train_rgb.py train --manifest "$MANIFEST" --frames data/hand_crops \
+  "$RGB_PY" experiments/legacy_pipeline/train_rgb.py train --manifest "$MANIFEST" --frames data/hand_crops \
     --input-view hand_crop --variant "$variant" --imgsz 160 --epochs 50 --batch 16 \
     --workers 4 --device cuda:0 --output "runs/crop_${variant}_seed42"
   "$RGB_PY" experiments/rgb_model/diagnose_rgb_fit.py --checkpoint "runs/crop_${variant}_seed42/best.pt" \

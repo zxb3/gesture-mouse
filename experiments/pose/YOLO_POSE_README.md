@@ -72,7 +72,7 @@ YOLO-Pose 输出每只手的 21 组 `(x,y,confidence)`。第三项不是深度�
 
 ## 复现与预览
 
-依赖文件 `requirements-yolo-pose.txt` 不含 MediaPipe。数据准备和模型训练入口：
+依赖文件 `requirements/requirements-yolo-pose.txt` 不含 MediaPipe。数据准备和模型训练入口：
 
 ```bash
 python experiments/pose/prepare_hand_pose.py --archive hand-keypoints.zip --output data/hand_pose
@@ -86,8 +86,8 @@ python experiments/pose/finetune_yolo_pose.py --data data/hand_pose/hand_pose.ya
 两版权重均已随项目提供。安装不含 MediaPipe 的依赖后，推荐先预览场景适配版本：
 
 ```powershell
-python -m pip install -r requirements-yolo-pose.txt
-python demo_yolo_pose.py --model-dir models/yolo_pose_domain --camera 0
+python -m pip install -r requirements/requirements-yolo-pose.txt
+python experiments/legacy_pipeline/demo_yolo_pose.py --model-dir models/yolo_pose_domain --camera 0
 ```
 
 默认使用内置摄像头 0，Esc/Q 退出。这个入口只预览，暂不发送鼠标输入。需要先检查手部定位、单击／双击混淆、动作起止、连续视频误触和目标电脑延迟，才能接入实际鼠标控制。
@@ -101,7 +101,7 @@ python demo_yolo_pose.py --model-dir models/yolo_pose_domain --camera 0
 在窗口按 **S**，可将当前未叠加骨架的原始 PNG 和同一帧预测 JSON 保存到 `--snapshot-dir`。快照包含摄像头原始画面，按指定路径保存到本机。示例：
 
 ```powershell
-python demo_yolo_pose.py --model-dir models/yolo_pose_domain --camera 0 --camera-backend dshow --events runs/pose_diagnosis/events.jsonl --snapshot-dir runs/pose_diagnosis/snapshots
+python experiments/legacy_pipeline/demo_yolo_pose.py --model-dir models/yolo_pose_domain --camera 0 --camera-backend dshow --events runs/pose_diagnosis/events.jsonl --snapshot-dir runs/pose_diagnosis/snapshots
 ```
 
 尚未配套训练 TCN 的新骨架权重可显式使用 `--pose-only --pose-weights 新权重路径` 检查定位。该模式不加载动作分类器，不将旧分类器套在新骨架上；正式动作预览仍校验训练时的模型及特征指纹。

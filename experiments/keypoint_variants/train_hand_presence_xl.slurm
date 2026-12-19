@@ -25,11 +25,11 @@ init="${HAND_KEYPOINT_INIT:-}"
 
 "$python" -c 'import cv2, torch; print(torch.cuda.get_device_name(0), flush=True)'
 if [ -n "$init" ]; then
-  "$python" train_hand_presence_xl.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
+  "$python" experiments/keypoint_variants/train_hand_presence_xl.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
     --output "$output" --device cuda:0 --epochs "$epochs" --batch 64 --threads 4 --workers 4 \
     --lr "$lr" --sigma-cells 1.5 --init-weights "$init"
 else
-  "$python" train_hand_presence_xl.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
+  "$python" experiments/keypoint_variants/train_hand_presence_xl.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
     --output "$output" --device cuda:0 --epochs "$epochs" --batch 64 --threads 4 --workers 4 \
     --lr "$lr" --sigma-cells 1.5
 fi

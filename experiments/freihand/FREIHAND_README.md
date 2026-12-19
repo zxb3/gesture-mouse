@@ -21,7 +21,7 @@
 完整结果、校验记录和对照图见 `artifacts/ipn/freihand_trial/`。新权重在 `models/yolo_pose_freihand/`，已完成无 MediaPipe 的 CPU 视频回放，仍不发送系统鼠标输入：
 
 ```powershell
-python demo_yolo_pose.py --model-dir models/yolo_pose_freihand --camera 0
+python experiments/legacy_pipeline/demo_yolo_pose.py --model-dir models/yolo_pose_freihand --camera 0
 ```
 
 ## 数据与划分

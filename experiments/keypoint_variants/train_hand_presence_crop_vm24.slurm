@@ -26,7 +26,7 @@ extra_args=""
 if [ -n "$extra" ]; then extra_args="--extra-data $extra --extra-repeat $extra_repeat --select-metric $select"; fi
 
 "$python" -c 'import torch; print(torch.cuda.get_device_name(0), torch.cuda.is_available(), flush=True)'
-"$python" train_hand_presence_crop.py \
+"$python" experiments/keypoint_variants/train_hand_presence_crop.py \
   --data data/ipn_pose_expanded_20261201 \
   --freihand data/freihand_pose \
   --negatives data/hand_keypoint_negatives/reviewed.json \

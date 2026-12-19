@@ -44,11 +44,11 @@ MediaPipe 预测仍是伪标注。通过几何检查不保证指尖定位正确�
 
 ## 复现
 
-在项目根目录，使用安装了 `requirements-mouse-data.txt` 的标注环境：
+在项目根目录，使用安装了 `requirements/requirements-mouse-data.txt` 的标注环境：
 
 ```powershell
-.\.capture-venv\Scripts\python.exe expand_ipn_pose.py run
-.\.capture-venv\Scripts\python.exe export_expanded_pose.py
+.\.capture-venv\Scripts\python.exe experiments/legacy_pipeline/expand_ipn_pose.py run
+.\.capture-venv\Scripts\python.exe experiments/legacy_pipeline/export_expanded_pose.py
 .\.capture-venv\Scripts\python.exe experiments/pose/validate_expanded_pose.py
 ```
 

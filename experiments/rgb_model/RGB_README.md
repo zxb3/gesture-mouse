@@ -22,7 +22,7 @@
 
 ### 手部裁剪对照（2026-11-29，已完成）
 
-针对全画面缩放可能损失手指细节的问题，新增 `crop_rgb.py`：使用已有自训练 YOLO 定位手部，合并当前帧所有手框，扩大为 1.5 倍正方形区域，边缘填灰，原生尺寸保存后由训练入口缩放到 160。正式 v2 设置 `hold_frames=0`，漏检立即回退整图；不使用未来帧或动作类别选择裁剪框。
+针对全画面缩放可能损失手指细节的问题，新增 `experiments/legacy_pipeline/crop_rgb.py`：使用已有自训练 YOLO 定位手部，合并当前帧所有手框，扩大为 1.5 倍正方形区域，边缘填灰，原生尺寸保存后由训练入口缩放到 160。正式 v2 设置 `hold_frames=0`，漏检立即回退整图；不使用未来帧或动作类别选择裁剪框。
 
 初版在 60 帧中有 56 帧检测裁剪、2 帧短时旧框、2 帧整图回退。扩大到每类固定样例后，发现旧框在快速运动时可能裁掉手，因此停止作业 217205，将 v1 标为预处理质量未通过，原记录保留。v2 同一小样本为 56 帧检测裁剪、4 帧整图回退，不沿用旧框。设置及源文件校验值见 `artifacts/ipn/crop_trial/plan_v2.json`。以上计数是覆盖情况，不是检测准确率。
 
@@ -82,7 +82,7 @@ v2 两组均完成 50 轮。以下全部是同一验证集的结果，不能与�
 
 ## 从零训练的网络与对比
 
-网络实现见 `rgb_model.py`，所有权重随机初始化，不下载预训练权重。空间部分是四级卷积、GroupNorm、SiLU、深度卷积及全局池化，得到 128 维特征。
+网络实现见 `experiments/legacy_pipeline/rgb_model.py`，所有权重随机初始化，不下载预训练权重。空间部分是四级卷积、GroupNorm、SiLU、深度卷积及全局池化，得到 128 维特征。
 
 | 方案 | 时间信息 | 参数量 |
 | --- | --- | ---: |
@@ -100,20 +100,20 @@ v2 两组均完成 50 轮。以下全部是同一验证集的结果，不能与�
 
 需要现有 PyTorch、NumPy、OpenCV 环境；本分支不导入 MediaPipe。下载及清单工具只使用 Python 标准库。
 
-新电脑可在独立 Python 环境中先安装 CPU 版 PyTorch，再安装 `requirements-rgb.txt`；该依赖文件不含 MediaPipe。仅整图分类训练不调用 YOLO，裁剪缓存及裁剪预览使用 YOLO 定位。服务器 CUDA 环境需使用与 GPU 驱动匹配的 PyTorch 构建。例子：
+新电脑可在独立 Python 环境中先安装 CPU 版 PyTorch，再安装 `requirements/requirements-rgb.txt`；该依赖文件不含 MediaPipe。仅整图分类训练不调用 YOLO，裁剪缓存及裁剪预览使用 YOLO 定位。服务器 CUDA 环境需使用与 GPU 驱动匹配的 PyTorch 构建。例子：
 
 ```powershell
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-python -m pip install -r requirements-rgb.txt
+python -m pip install -r requirements/requirements-rgb.txt
 ```
 
 本轮服务器实际环境为 Python 3.10.20、PyTorch 2.11.0、NumPy 2.2.6、OpenCV 5.0.0.93，记录见 `artifacts/ipn/geometry_trial/runtime.json`；Windows 预览已在 PyTorch 2.11.0（CPU 推理）、OpenCV 4.13.0.92 上通过回放检查。跨平台支持范围与固定实验环境分开记录，不承诺不同环境的逐位一致结果。
 
 ```powershell
-python fetch_ipn.py
-python ipn_data.py --output data/ipn_rgb
-python fetch_ipn.py --frames-part 1 2 3 4 5 --extract-to data/ipn_frames
-python ipn_data.py --inventory data/ipn_archives --frames data/ipn_frames --output data/ipn_rgb_ready
+python experiments/legacy_pipeline/fetch_ipn.py
+python experiments/legacy_pipeline/ipn_data.py --output data/ipn_rgb
+python experiments/legacy_pipeline/fetch_ipn.py --frames-part 1 2 3 4 5 --extract-to data/ipn_frames
+python experiments/legacy_pipeline/ipn_data.py --inventory data/ipn_archives --frames data/ipn_frames --output data/ipn_rgb_ready
 python -m unittest discover -s tests -v
 ```
 
@@ -124,7 +124,7 @@ python -m unittest discover -s tests -v
 ## GPU 正式实验
 
 ```bash
-python train_rgb.py train --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames \
+python experiments/legacy_pipeline/train_rgb.py train --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames \
   --variant temporal --imgsz 160 --epochs 50 --batch 16 --workers 4 --device cuda:0 \
   --output runs/rgb/temporal_seed42
 ```
@@ -142,7 +142,7 @@ sbatch --dependency=afterok:$job experiments/rgb_model/evaluate_rgb.slurm
 `experiments/rgb_model/evaluate_rgb.slurm` 先通过 `experiments/rgb_model/select_rgb_model.py` 冻结验证集选型，再分别报告三组的测试结果。单独评估示例：
 
 ```bash
-python train_rgb.py evaluate --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames \
+python experiments/legacy_pipeline/train_rgb.py evaluate --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames \
   --checkpoint runs/rgb/temporal_seed42/best.pt --split test --batch 16 --device cuda:0 \
   --output runs/rgb/temporal_test
 ```
@@ -171,7 +171,7 @@ python experiments/rgb_model/demo_rgb.py --weights runs/rgb/temporal_seed42/best
 裁剪模型必须显式传入匹配的检测权重和裁剪元数据；入口会核对权重、裁剪代码及流程指纹，单帧检测、合并框、填灰、JPEG-95 和缩放与缓存保持一致。含检测框分支的模型会自动缓存同步的几何特征。例子：
 
 ```powershell
-python experiments/rgb_model/demo_rgb.py --weights models/rgb_experimental/classifier.pt --crop-metadata models/rgb_experimental/crop_manifest.json --detector-weights best.pt --camera 0
+python experiments/rgb_model/demo_rgb.py --weights models/rgb_experimental/classifier.pt --crop-metadata models/rgb_experimental/crop_manifest.json --detector-weights models/best_416.pt --camera 0
 ```
 
 仓库附带 `models/rgb_experimental/classifier.pt` 和匹配的裁剪元数据，其他训练 checkpoint、原始图片与训练目录不提交。运行上面的入口可以在新电脑内置摄像头上预览这个实验模型；旧版下载 ZIP 仍属于 MediaPipe 基线。

@@ -1,5 +1,8 @@
 """Pack only sampled RGB frames and verified manifests for transfer to the GPU server."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -35,7 +38,7 @@ def package(root, output):
             archive.add(root / name, arcname=name, recursive=False)
     info = {"files": len(names), "bytes": output.stat().st_size, "sha256": sha256(output),
             "sampled_rgb_frames": summary["sampled_unique_frames"],
-            "license": "IPN Hand CC-BY-4.0; see THIRD_PARTY_NOTICES.md"}
+            "license": "IPN Hand CC-BY-4.0; see docs/THIRD_PARTY_NOTICES.md"}
     output.with_suffix(output.suffix + ".json").write_text(json.dumps(info, indent=2) + "\n")
     return info
 

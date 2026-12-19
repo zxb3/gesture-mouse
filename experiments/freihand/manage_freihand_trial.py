@@ -1,5 +1,8 @@
 """Freeze, prepare, submit, observe and retrieve the isolated FreiHAND experiment."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -15,9 +18,9 @@ from ipn_data import sha256
 ROOT = Path(__file__).resolve().parents[2]
 ARTIFACT = ROOT / "artifacts/ipn/freihand_trial"
 REMOTE = "dl/final_lab/gesture_mouse_freihand_20261201"
-FILES = ("fetch_freihand.py", "prepare_freihand_trial.py", "train_freihand_pose.py", "experiments/freihand/summarize_freihand_trial.py",
-         "experiments/freihand/train_freihand.slurm", "extract_yolo_pose.py", "yolo_pose_features.py", "landmark_features.py",
-         "landmark_model.py", "experiments/landmarks/train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py")
+FILES = ("experiments/legacy_pipeline/fetch_freihand.py", "experiments/legacy_pipeline/prepare_freihand_trial.py", "experiments/legacy_pipeline/train_freihand_pose.py", "experiments/freihand/summarize_freihand_trial.py",
+         "experiments/freihand/train_freihand.slurm", "experiments/legacy_pipeline/extract_yolo_pose.py", "experiments/legacy_pipeline/yolo_pose_features.py", "experiments/legacy_pipeline/landmark_features.py",
+         "experiments/legacy_pipeline/landmark_model.py", "experiments/landmarks/train_landmarks.py", "experiments/legacy_pipeline/train_rgb.py", "experiments/legacy_pipeline/rgb_model.py", "experiments/legacy_pipeline/ipn_data.py", "experiments/legacy_pipeline/crop_rgb.py")
 
 
 def ssh(code):
@@ -90,7 +93,7 @@ if p.exists(): print(p.read_text());raise SystemExit
 py=r.parent/'gesture_mouse/.venv/bin/python'
 replay=r.parent/'gesture_mouse_pose_domain_20261201/data/domain/lists/train.txt'
 with (r/'logs/prepare.log').open('ab') as log:
- process=subprocess.Popen([str(py),'prepare_freihand_trial.py','--replay-list',str(replay)],cwd=r,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
+ process=subprocess.Popen([str(py),'experiments/legacy_pipeline/prepare_freihand_trial.py','--replay-list',str(replay)],cwd=r,stdin=subprocess.DEVNULL,stdout=log,stderr=subprocess.STDOUT,start_new_session=True)
 result={'status':'preparing','pid':process.pid,'remote_root':str(r)}
 p.write_text(json.dumps(result,indent=2)+'\\n')
 print(json.dumps(result))
@@ -181,7 +184,7 @@ with tarfile.open(archive,'w:gz') as package:
   package.add(r/name,arcname='source/'+name)
  if (r/'reference_submission.json').exists():
   reference=json.loads((r/'reference_submission.json').read_text())
-  p=r/'evaluate_freihand_reference.py'
+  p=r/'experiments/legacy_pipeline/evaluate_freihand_reference.py'
   assert hashlib.sha256(p.read_bytes()).hexdigest()==reference['source_sha256']
   package.add(p,arcname='source/evaluate_freihand_reference.py')
 print(json.dumps({'archive':str(archive),'sha256':hashlib.sha256(archive.read_bytes()).hexdigest(),'comparison':comparison}))

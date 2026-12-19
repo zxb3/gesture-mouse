@@ -1,3 +1,6 @@
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "client"))
+
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -52,7 +55,7 @@ class VideoTests(unittest.TestCase):
             video = Path(directory) / "fixture.avi"
             self.make_video(video)
             output = StringIO()
-            with patch.object(sys, "argv", ["camera_preview.py", "--stream", str(video), "--probe"]), redirect_stdout(output):
+            with patch.object(sys, "argv", ["client/camera_preview.py", "--stream", str(video), "--probe"]), redirect_stdout(output):
                 camera_preview.main()
             result = json.loads(output.getvalue())
             self.assertTrue(result["ok"])

@@ -1,5 +1,8 @@
 """Build reviewed mouse clips using student pose features; export TRAIN-only pose data."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -38,7 +41,7 @@ def plan_sessions(root, split_unit="person"):
         if accepted:
             plans.append({"folder": folder, "metadata": metadata, "timing": timing, "video": video,
                           "annotation": annotation, "accepted": accepted, "group": identity})
-    if not plans:raise ValueError("No manually accepted clips; run review_mouse.py first")
+    if not plans:raise ValueError("No manually accepted clips; run experiments/legacy_pipeline/review_mouse.py first")
     return plans
 
 

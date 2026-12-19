@@ -1,3 +1,6 @@
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "client"))
+
 from dataclasses import replace
 from pathlib import Path
 import sys

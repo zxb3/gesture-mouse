@@ -31,6 +31,7 @@ def main():
     }
     if args.client:
         commands["hand_landmarks"] = (
+            "import sys; sys.path.insert(0,'client'); "
             "from pathlib import Path; import hashlib,json; from hand_landmarks import HandLandmarks; "
             "p=Path('models/hand_landmarker.task'); "
             "s=json.loads(p.with_suffix('.source.json').read_text()); "

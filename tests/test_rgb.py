@@ -1,3 +1,7 @@
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/legacy_pipeline"))
+
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/rgb_model"))
 from pathlib import Path
 import json
 import sys
@@ -104,7 +108,7 @@ class RGBModelTests(unittest.TestCase):
                     rows.append(dict(video=video, group=f"1CM1_{group}", split=split,
                                      label=label, label_id=index, frame_indices=[1, 1]))
             manifest.write_text("".join(json.dumps(row) + "\n" for row in rows))
-            script = Path(__file__).resolve().parents[1] / "train_rgb.py"
+            script = Path(__file__).resolve().parents[1] / "experiments/legacy_pipeline/train_rgb.py"
             common = [sys.executable, "-X", "utf8", str(script), "train", "--manifest", str(manifest),
                       "--frames", str(root), "--epochs", "2", "--batch", "14", "--imgsz", "32", "--threads", "2"]
             def run(output, extra=()):

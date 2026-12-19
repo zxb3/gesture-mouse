@@ -1,5 +1,8 @@
 """Export the validation-selected RGB checkpoint for preview, with its contract."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -50,7 +53,7 @@ def export(geometry, output):
             "validation": selected, "fit_diagnostic": fit, "comparison": comparison,
             "dataset": "IPN Hand original 320x240 RGB, CC-BY-4.0; https://gibranbenitez.github.io/IPN_Hand/",
             "architecture": "project CNN + causal TCN, random initialization; standard convolution methods",
-            "localizer": "existing YOLO hand detector; requires root best.pt with matching SHA-256",
+            "localizer": "existing YOLO hand detector; requires models/best_416.pt with matching SHA-256",
             "limitations": ["Offline isolated clips; live camera and mouse accuracy not measured",
                             "Weak click recognition; training/validation generalization gap",
                             "One seed and repeatedly used validation set; not evidence of statistical significance",

@@ -1,3 +1,7 @@
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/legacy_pipeline"))
+
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/rgb_model"))
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from types import SimpleNamespace
@@ -36,7 +40,7 @@ class PreviewTests(unittest.TestCase):
         weights = root / "detector.pt"
         weights.write_bytes(b"test detector; never loaded")
         pipeline = {"manifest_sha256": "fixture", "detector_sha256": sha256(weights),
-                    "crop_code_sha256": sha256(Path(__file__).resolve().parents[1] / "crop_rgb.py"),
+                    "crop_code_sha256": sha256(Path(__file__).resolve().parents[1] / "experiments/legacy_pipeline/crop_rgb.py"),
                     "hold_frames": 0, "scale": 1.5, "conf": .25, "detector_imgsz": 416}
         fingerprint = hashlib.sha256(json.dumps(pipeline, sort_keys=True).encode()).hexdigest()
         metadata = root / "crop_manifest.json"

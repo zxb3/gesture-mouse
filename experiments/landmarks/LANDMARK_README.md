@@ -16,7 +16,7 @@
 
 显式角度在这次实验中有取舍。保留角度有较高的平均单指 F1，去掉角度有较高的宏平均与双指 F1。两组都保留原关节坐标，因此对照衡量的是额外提供这五个角度的作用。原有的「时间平均与 TCN」比较同时改变了参数量，可与本次结果一起参考。
 
-复训权重登记在 `models/landmark_mediapipe/`，导出使用实验前固定的完整输入 seed 42，验证宏平均 F1 为 72.84%。在项目根目录用现有 [MediaPipe 推理依赖](requirements-landmarks.txt) 运行：
+复训权重登记在 `models/landmark_mediapipe/`，导出使用实验前固定的完整输入 seed 42，验证宏平均 F1 为 72.84%。在项目根目录用现有 [MediaPipe 推理依赖](requirements/requirements-landmarks.txt) 运行：
 
 ```powershell
 python experiments/landmarks/demo_landmarks.py --weights models/landmark_mediapipe/classifier.pt --camera 0
@@ -84,8 +84,8 @@ MediaPipe 固定为 0.10.35，模型为 `models/hand_landmarker.task`，SHA-256�
 ```powershell
 python -m venv .landmark-venv
 .landmark-venv\Scripts\python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cpu
-.landmark-venv\Scripts\python -m pip install -r requirements-landmarks.txt
-.landmark-venv\Scripts\python extract_landmarks.py --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames --weights models/hand_landmarker.task --output data/ipn_landmarks --workers 4
+.landmark-venv\Scripts\python -m pip install -r requirements/requirements-landmarks.txt
+.landmark-venv\Scripts\python experiments/legacy_pipeline/extract_landmarks.py --manifest data/ipn_rgb_ready/clips.jsonl --frames data/ipn_frames --weights models/hand_landmarker.task --output data/ipn_landmarks --workers 4
 .landmark-venv\Scripts\python experiments/landmarks/train_landmarks.py --manifest data/ipn_rgb_ready/clips.jsonl --cache data/ipn_landmarks --output runs/landmarks_temporal --variant temporal --device cpu
 ```
 
@@ -105,6 +105,6 @@ IPN 中的单／双指点击是其示范动作；与个人习惯的弯指操作�
 
 ## 来源
 
-- [MediaPipe Hand Landmarker 官方说明](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)。预训练模型与许可记录见 `models/hand_landmarker.source.json`、`THIRD_PARTY_NOTICES.md`。
+- [MediaPipe Hand Landmarker 官方说明](https://developers.google.com/edge/mediapipe/solutions/vision/hand_landmarker)。预训练模型与许可记录见 `models/hand_landmarker.source.json`、`docs/THIRD_PARTY_NOTICES.md`。
 - [IPN Hand 官方数据](https://gibranbenitez.github.io/IPN_Hand/)，CC-BY-4.0。数据时间线、划分及原始整图实验见 `experiments/rgb_model/RGB_README.md`。
 - TCN 使用项目已有的通用因果卷积模块；不声明通用结构为原创算法。

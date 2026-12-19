@@ -9,6 +9,7 @@ from time import perf_counter
 import cv2
 
 from control import CLASSES, Detection, GestureMouse, HandTracker, MouseAction, REQUIRED_GESTURES, ROI_MARGIN
+from client_paths import models_dir
 from finger_control import DEFAULT_BEND_ANGLE, DEFAULT_RELEASE_ANGLE, FingerMouse
 from hand_landmarks import HandLandmarks
 
@@ -319,7 +320,7 @@ def main():
     parser.add_argument("--control", choices=("fingers", "gestures"), default="fingers",
                         help="Finger buttons (default) or original static-gesture baseline")
     parser.add_argument("--landmark-model", type=Path,
-                        default=Path(__file__).resolve().parent / "models/hand_landmarker.task")
+                        default=models_dir() / "hand_landmarker.task")
     parser.add_argument("--bend-angle", type=float, default=DEFAULT_BEND_ANGLE)
     parser.add_argument("--release-angle", type=float, default=DEFAULT_RELEASE_ANGLE)
     parser.add_argument("--press-ms", type=float, default=70)

@@ -1,5 +1,9 @@
 """Train a wider scratch model on expanded IPN plus genuine FreiHAND labels."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "."))
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 

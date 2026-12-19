@@ -2,7 +2,7 @@
 
 面向“食指单独弯 / 中指单独弯 / 双指弯”这套个人鼠标手势：用预训练 MediaPipe 21 点做前端，自己设计手指几何特征，用个人三轮校准录屏训练随机森林 / 逻辑回归做四分类，再复用 `FingerMouse` 状态机操控鼠标。不需要自训练关节点模型，也不需要通用手势数据集。
 
-> 本说明是最终自训练方案之前的对照基线（右键=中指单独弯，推理仍依赖 MediaPipe）。最终方案（右键=握拳、推理全链路无 MediaPipe）见 [SELF_KEYPOINT_MOUSE_README.md](SELF_KEYPOINT_MOUSE_README.md)，模型在 `models/hand_keypoint_gesture/`。
+> 本说明是最终自训练方案之前的对照基线（右键=中指单独弯，推理仍依赖 MediaPipe）。最终方案（右键=握拳、推理全链路无 MediaPipe）见 [docs/SELF_KEYPOINT_MOUSE_README.md](docs/SELF_KEYPOINT_MOUSE_README.md)，模型在 `models/hand_keypoint_gesture/`。
 
 ## 为什么选这条路线
 
@@ -32,9 +32,9 @@
 
 对照：现有 `LandmarkGestureNet` TCN 在 79 个人工复核窗口上 macro-F1 0.457（窗口级协议不同，仅作量级参考）。留一法（RF）：留出 round_02 准确率 99.2% / macro-F1 0.988；留出 round_01 准确率 99.9%（该类 other 在训练集不存在，macro-F1 记为 0.749）。
 
-实时预览（`serve_finger_ml_preview.py`）：MediaPipe + 特征 + 随机森林，CPU 约 20–27 帧/秒；实测举手伸直时输出 `neutral 0.94`，食指 173°、中指 172°。
+实时预览（`experiments/finger_ml/serve_finger_ml_preview.py`）：MediaPipe + 特征 + 随机森林，CPU 约 20–27 帧/秒；实测举手伸直时输出 `neutral 0.94`，食指 173°、中指 172°。
 
-回放验证（`demo_finger_ml_mouse.py --video ...`，无鼠标输入）：round_03 全片 1439 帧（约 57 秒）预测 neutral 801 / left 236 / right 256 / other 146，产生 move 1227 次、button_down 9 次、button_up 9 次——4 段左手势和 4 段右手势全部触发按下/释放，另有 1 次在双指弯过渡阶段（先弯一根手指）产生的短促右键；round_01 全片 1441 帧产生 button_down 16 次（左 10 / 右 6，协议为 9 左 6 右，多出 1 次左键为同样的过渡误触发，片尾仍停在 Left held）。明细见 `runs/finger_ml/replay_round_01/` 与 `replay_round_03/`。
+回放验证（`experiments/finger_ml/demo_finger_ml_mouse.py --video ...`，无鼠标输入）：round_03 全片 1439 帧（约 57 秒）预测 neutral 801 / left 236 / right 256 / other 146，产生 move 1227 次、button_down 9 次、button_up 9 次——4 段左手势和 4 段右手势全部触发按下/释放，另有 1 次在双指弯过渡阶段（先弯一根手指）产生的短促右键；round_01 全片 1441 帧产生 button_down 16 次（左 10 / 右 6，协议为 9 左 6 右，多出 1 次左键为同样的过渡误触发，片尾仍停在 Left held）。明细见 `runs/finger_ml/replay_round_01/` 与 `replay_round_03/`。
 
 ## 使用
 
@@ -46,13 +46,13 @@ python -m pip install scikit-learn joblib
 python train_finger_calibration_ml.py
 
 # 2) 浏览器实时预览（只显示，不碰鼠标）
-python serve_finger_ml_preview.py --model models/finger_ml_mediapipe/model.joblib --port 8765
+python experiments/finger_ml/serve_finger_ml_preview.py --model models/finger_ml_mediapipe/model.joblib --port 8765
 
 # 3) 鼠标控制（Space 启用/暂停，Esc/Q 退出，光标移到屏幕左上角触发 PyAutoGUI 急停）
-python demo_finger_ml_mouse.py --mouse --output runs/finger_ml/live_demo
+python experiments/finger_ml/demo_finger_ml_mouse.py --mouse --output runs/finger_ml/live_demo
 
 # 4) 无鼠标回放验证
-python demo_finger_ml_mouse.py --video runs/finger_calibration_20261205-182650/recordings/round_03/video.avi --output runs/finger_ml/replay_test
+python experiments/finger_ml/demo_finger_ml_mouse.py --video runs/finger_calibration_20261205-182650/recordings/round_03/video.avi --output runs/finger_ml/replay_test
 ```
 
 手势约定（与 `FingerMouse` 一致）：两指伸直且拇指展开 → 确认中立后可移动光标（掌心位置映射屏幕）；食指弯 → 左键按下/按住拖拽；中指弯 → 右键；恢复到伸直 → 松开；两指同时弯 → 释放并停；两指伸直时拇指收拢 → 进入滚动模式。双击由系统按两次单击间隔判定。
@@ -62,4 +62,4 @@ python demo_finger_ml_mouse.py --video runs/finger_calibration_20261205-182650/r
 - 标签由 MediaPipe 角度规则自动生成，不是人工逐帧真值；分类器本质是在学习并平滑这套判决边界，上游 MediaPipe 在严重遮挡弯指时仍会出错；换人/换环境需要重新录一轮校准数据。
 - 当前只覆盖 neutral / 食指弯 / 中指弯 / 双指弯；滚动手势的拇指阈值沿用旧状态机（阈值 0.45 未按你的手型重新标定）；其他手指单独弯曲需要另录数据并重新打标签。
 - 回放中双指弯起始瞬间可能出现一次短促误触发（一根手指先弯），演示时手指尽量同步弯曲或可调大 `--press-ms`。
-- 相关文件：`finger_ml_features.py`、`train_finger_calibration_ml.py`、`serve_finger_ml_preview.py`、`demo_finger_ml_mouse.py`、`models/finger_ml_mediapipe/`。
+- 相关文件：`finger_ml_features.py`、`train_finger_calibration_ml.py`、`experiments/finger_ml/serve_finger_ml_preview.py`、`experiments/finger_ml/demo_finger_ml_mouse.py`、`models/finger_ml_mediapipe/`。

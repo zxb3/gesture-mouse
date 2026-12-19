@@ -11,7 +11,7 @@ import tarfile
 
 
 ROOT = Path(__file__).resolve().parents[2]
-FILES = ("rgb_model.py", "train_rgb.py", "ipn_data.py", "crop_rgb.py", "experiments/rgb_model/diagnose_rgb_fit.py",
+FILES = ("experiments/legacy_pipeline/rgb_model.py", "experiments/legacy_pipeline/train_rgb.py", "experiments/legacy_pipeline/ipn_data.py", "experiments/legacy_pipeline/crop_rgb.py", "experiments/rgb_model/diagnose_rgb_fit.py",
          "experiments/rgb_model/summarize_geometry_trial.py", "experiments/rgb_model/geometry_rgb.slurm", "tests/test_geometry_rgb.py")
 REMOTE = "dl/final_lab/gesture_mouse_rgb_geometry_20261130"
 

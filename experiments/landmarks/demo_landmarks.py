@@ -1,5 +1,9 @@
 """Pretrained landmarks + self-trained gesture preview; no operating-system input."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "."))
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -27,7 +31,7 @@ class LandmarkExtractor:
             raise ValueError("Hand landmark model differs from training")
         if importlib.metadata.version("mediapipe") != pipeline["mediapipe"]:
             raise ValueError("MediaPipe version differs from training")
-        for name, key in (("landmark_features.py", "feature_code_sha256"), ("extract_landmarks.py", "extract_code_sha256")):
+        for name, key in (("experiments/legacy_pipeline/landmark_features.py", "feature_code_sha256"), ("experiments/legacy_pipeline/extract_landmarks.py", "extract_code_sha256")):
             if sha256(Path(__file__).resolve().parents[2] / name) != pipeline[key]:
                 raise ValueError("Landmark implementation differs from training")
         import mediapipe as mp

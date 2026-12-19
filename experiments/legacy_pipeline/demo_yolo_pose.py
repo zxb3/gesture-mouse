@@ -1,10 +1,12 @@
 """YOLO hand pose + self-trained TCN preview; MediaPipe is not imported or needed."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/landmarks"))
+
 import argparse
 import importlib.metadata
 import json
-from pathlib import Path
 import sys
-sys.path.insert(0, str(Path(__file__).resolve().parent / "experiments/landmarks"))
+from pathlib import Path
 
 import torch
 import numpy as np

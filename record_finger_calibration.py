@@ -3,6 +3,9 @@
 Prompts describe intended actions, never verified ground truth. Each recording
 round belongs to one split; the final two rounds are reserved before capture.
 """
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[0] / "experiments/legacy_pipeline"))
+
 import argparse
 from datetime import datetime, timezone
 import json

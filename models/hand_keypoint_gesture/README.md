@@ -1,6 +1,6 @@
 # 自训练关键点手势鼠标模型（最终版）
 
-本目录是课程大作业的推理模型，运行时不需要 MediaPipe。训练脚本、数据集说明与完整实验见仓库根目录的 `SELF_KEYPOINT_MOUSE_README.md` 与 `report/PB24000230+周鑫博+基于目标检测的手势操控.pdf`。
+本目录是课程大作业的推理模型，运行时不需要 MediaPipe。训练脚本、数据集说明与完整实验见仓库根目录的 `docs/SELF_KEYPOINT_MOUSE_README.md` 与 `report/PB24000230+周鑫博+基于目标检测的手势操控.pdf`。
 
 | 文件 | 说明 |
 | --- | --- |
@@ -27,7 +27,7 @@ python serve_hand_keypoint_preview.py --weights models/hand_keypoint_gesture/pre
 ## 重新生成
 
 ```powershell
-# 关键点模型训练（集群）：见 train_hand_presence_crop.py / train_hand_presence_crop_vm24.slurm
+# 关键点模型训练（集群）：见 experiments/keypoint_variants/train_hand_presence_crop.py / experiments/keypoint_variants/train_hand_presence_crop_vm24.slurm
 # 用关键点模型自身预测重训序列模型（需要本地校准录屏 runs/finger_calibration_20261205-182650/recordings）
 python train_selfkeypoint_sequence.py --weights models/hand_keypoint_gesture/presence_xl.pt --output models/hand_keypoint_gesture/seq_model.joblib
 ```

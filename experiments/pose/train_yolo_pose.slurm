@@ -27,7 +27,7 @@ if [ ! -f runs/pose_result.json ]; then
     "$POSE_PY" experiments/pose/finetune_yolo_pose.py --data data/hand_pose/hand_pose.yaml --weights downloads/yolo11n-pose.pt
   fi
 fi
-"$POSE_PY" extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
+"$POSE_PY" experiments/legacy_pipeline/extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
   --weights runs/pose_hand_seed42/weights/best.pt --output data/ipn_yolo_2d --imgsz 640 --batch 32 --device cuda:0
 "$RGB_PY" experiments/landmarks/train_landmarks.py --manifest "$MANIFEST" --cache data/ipn_mp_2d \
   --variant temporal --epochs 50 --batch 16 --workers 0 --seed 42 --device cuda:0 --output runs/mp_2d_tcn

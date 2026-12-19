@@ -1,5 +1,8 @@
 """One-shot wait, verified collection, preview export and CPU replay validation."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import json
@@ -23,7 +26,7 @@ def main():
         assert sha256(export / "classifier.pt") == comparison["evidence"][2]["checkpoint_sha256"]
     video = root / "output/crop_preview_smoke.avi"
     if video.exists():
-        run(["demo_yolo_pose.py", "--video", str(video), "--headless", "--device", "cpu", "--pose-device", "cpu",
+        run(["experiments/legacy_pipeline/demo_yolo_pose.py", "--video", str(video), "--headless", "--device", "cpu", "--pose-device", "cpu",
              "--events", "output/yolo_pose_preview_smoke.jsonl", "--metrics", "output/yolo_pose_preview_smoke_metrics.json"])
         events = [json.loads(line) for line in (root / "output/yolo_pose_preview_smoke.jsonl").read_text().splitlines()]
         assert len(events) == 16 and all(not row["window_ready"] for row in events[:-1]) and events[-1]["window_ready"]

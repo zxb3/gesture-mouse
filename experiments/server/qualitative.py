@@ -1,4 +1,7 @@
 """Render a fixed, auditable set of test examples with ground truth and predictions."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "client"))
+
 import argparse
 import json
 from pathlib import Path

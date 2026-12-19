@@ -1,5 +1,8 @@
 """Freeze and submit the hand-pose fine-tuning and matched action experiment."""
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import json
@@ -12,9 +15,9 @@ from ipn_data import sha256
 
 ROOT = Path(__file__).resolve().parents[2]
 REMOTE = "dl/final_lab/gesture_mouse_yolopose_20261130"
-FILES = ("experiments/pose/prepare_hand_pose.py", "experiments/pose/finetune_yolo_pose.py", "yolo_pose_features.py", "extract_yolo_pose.py",
-         "experiments/pose/summarize_yolo_pose.py", "experiments/pose/train_yolo_pose.slurm", "landmark_features.py", "landmark_model.py",
-         "experiments/landmarks/train_landmarks.py", "train_rgb.py", "rgb_model.py", "ipn_data.py", "crop_rgb.py",
+FILES = ("experiments/pose/prepare_hand_pose.py", "experiments/pose/finetune_yolo_pose.py", "experiments/legacy_pipeline/yolo_pose_features.py", "experiments/legacy_pipeline/extract_yolo_pose.py",
+         "experiments/pose/summarize_yolo_pose.py", "experiments/pose/train_yolo_pose.slurm", "experiments/legacy_pipeline/landmark_features.py", "experiments/legacy_pipeline/landmark_model.py",
+         "experiments/landmarks/train_landmarks.py", "experiments/legacy_pipeline/train_rgb.py", "experiments/legacy_pipeline/rgb_model.py", "experiments/legacy_pipeline/ipn_data.py", "experiments/legacy_pipeline/crop_rgb.py",
          "tests/test_yolo_pose.py", "experiments/pose/build_2d_landmark_cache.py")
 
 

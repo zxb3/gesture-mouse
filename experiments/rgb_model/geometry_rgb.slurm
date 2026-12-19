@@ -20,7 +20,7 @@ RGB_PY="$BASE/.venv/bin/python"
 MANIFEST="$BASE/data/ipn_rgb_ready/clips.jsonl"
 FRAMES="$CROP/data/hand_crops"
 
-"$RGB_PY" train_rgb.py train --manifest "$MANIFEST" --frames "$FRAMES" \
+"$RGB_PY" experiments/legacy_pipeline/train_rgb.py train --manifest "$MANIFEST" --frames "$FRAMES" \
   --input-view hand_crop --geometry --variant temporal --imgsz 160 --epochs 50 \
   --batch 16 --workers 4 --device cuda:0 --seed 42 --output runs/geometry_temporal_seed42
 "$RGB_PY" experiments/rgb_model/diagnose_rgb_fit.py --checkpoint runs/geometry_temporal_seed42/best.pt \

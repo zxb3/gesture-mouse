@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Submit with --dependency=afterok:<training-array-id> after train.slurm.
+# Submit with --dependency=afterok:<training-array-id> after scripts/train.slurm.
 #SBATCH --account=competition
 #SBATCH --partition=P107-RTX5090
 #SBATCH --qos=qos_p107-rtx5090
@@ -18,8 +18,8 @@ export PYTHONUNBUFFERED=1 MPLBACKEND=Agg OMP_NUM_THREADS=4
 export YOLO_CONFIG_DIR="$PWD/.ultralytics"
 export YOLO_OFFLINE=true
 mkdir -p "$YOLO_CONFIG_DIR/Ultralytics"
-python select_model.py --project runs/gesture_mouse
+python experiments/server/select_model.py --project runs/gesture_mouse
 for size in 416 320; do
-    IMGSZ="$size" RUN_NAME="yolo11n_${size}" bash server_pipeline.sh evaluate
+    IMGSZ="$size" RUN_NAME="yolo11n_${size}" bash scripts/server_pipeline.sh evaluate
 done
 echo "EXPERIMENTS_COMPLETE"

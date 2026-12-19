@@ -32,12 +32,12 @@ if [ -n "$extra" ]; then extra_args="--extra-data $extra --extra-repeat $extra_r
 
 "$python" -c 'import cv2, torch; print(torch.cuda.get_device_name(0), flush=True)'
 if [ -n "$init" ]; then
-  "$python" train_hand_presence_crop.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
+  "$python" experiments/keypoint_variants/train_hand_presence_crop.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
     --output "$output" --baseline-weights "$baseline" --init-weights "$init" \
     --device cuda:0 --epochs "$epochs" --batch 64 --threads 4 --workers 4 \
     --lr "$lr" --sigma-cells 1.5 $extra_args
 else
-  "$python" train_hand_presence_crop.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
+  "$python" experiments/keypoint_variants/train_hand_presence_crop.py --data "$data" --freihand "$freihand" --negatives "$negatives" \
     --output "$output" --baseline-weights "$baseline" \
     --device cuda:0 --epochs "$epochs" --batch 64 --threads 4 --workers 4 \
     --lr "$lr" --sigma-cells 1.5 $extra_args

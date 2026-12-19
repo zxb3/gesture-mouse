@@ -21,14 +21,14 @@ DOMAIN="$HOME/dl/final_lab/gesture_mouse_pose_domain_20261201"
 POSE_PY="$HOME/dl/final_lab/gesture_mouse/.venv/bin/python"
 RGB_PY="$BASE/.venv/bin/python"
 MANIFEST="$BASE/data/ipn_rgb_ready/clips.jsonl"
-"$POSE_PY" train_freihand_pose.py --data data/freihand_pose/hand_pose.yaml --weights downloads/initial_pose.pt \
+"$POSE_PY" experiments/legacy_pipeline/train_freihand_pose.py --data data/freihand_pose/hand_pose.yaml --weights downloads/initial_pose.pt \
   --stage freihand --output runs/pose_freihand
-"$POSE_PY" train_freihand_pose.py --data "$DOMAIN/data/domain/hand_pose.yaml" --weights runs/pose_freihand/weights/best.pt \
+"$POSE_PY" experiments/legacy_pipeline/train_freihand_pose.py --data "$DOMAIN/data/domain/hand_pose.yaml" --weights runs/pose_freihand/weights/best.pt \
   --stage domain --output runs/pose_domain
 "$POSE_PY" -c 'import json;from ultralytics import YOLO;from train_freihand_pose import metric_row;from fetch_freihand import atomic_json;from pathlib import Path; m=YOLO("runs/pose_domain/weights/best.pt",task="pose").val(data=str(Path("data/freihand_pose/hand_pose.yaml").resolve()),imgsz=640,batch=32,workers=4,device=0,plots=False);atomic_json(Path("runs/freihand_after_domain.json"),metric_row(m))'
 for stage in freihand domain; do
   if [ "$stage" = freihand ]; then CACHE="data/ipn_fh_only"; ACTION="runs/fh_only_tcn"; else CACHE="data/ipn_yolo_2d"; ACTION="runs/yolo_2d_tcn"; fi
-  "$POSE_PY" extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
+  "$POSE_PY" experiments/legacy_pipeline/extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
     --weights "runs/pose_${stage}/weights/best.pt" --output "$CACHE" --imgsz 640 --batch 32 --device cuda:0
   "$RGB_PY" experiments/landmarks/train_landmarks.py --manifest "$MANIFEST" --cache "$CACHE" \
     --variant temporal --epochs 50 --batch 16 --workers 0 --seed 42 --device cuda:0 --output "$ACTION"

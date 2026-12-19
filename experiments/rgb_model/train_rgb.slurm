@@ -20,6 +20,6 @@ export OMP_NUM_THREADS=4
 export MKL_NUM_THREADS=4
 variants=(frame mean temporal)
 variant="${variants[${SLURM_ARRAY_TASK_ID:?Use job array}]}"
-python train_rgb.py train --manifest data/ipn_rgb_ready/clips.jsonl \
+python experiments/legacy_pipeline/train_rgb.py train --manifest data/ipn_rgb_ready/clips.jsonl \
   --frames data/ipn_frames --variant "$variant" --imgsz 160 --batch 16 \
   --epochs 50 --workers 4 --device cuda:0 --output "runs/rgb/${variant}_seed42"

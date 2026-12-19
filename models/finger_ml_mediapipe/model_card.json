@@ -13,7 +13,7 @@
     "model.json": "training report (holdout round_03 random forest accuracy 99.63%, macro-F1 0.9931)"
   },
   "used_by": [
-    "demo_finger_ml_mouse.py",
-    "serve_finger_ml_preview.py"
+    "experiments/finger_ml/demo_finger_ml_mouse.py",
+    "experiments/finger_ml/serve_finger_ml_preview.py"
   ]
 }

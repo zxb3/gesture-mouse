@@ -1,4 +1,7 @@
 """Segment actual MediaPipe finger motion and fit a session-held-out TCN."""
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[0] / "experiments/legacy_pipeline"))
+
 import argparse
 from collections import Counter
 import json

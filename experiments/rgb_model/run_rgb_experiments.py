@@ -3,6 +3,9 @@
 This launcher starts work now; it is not a recurring or scheduled automation.
 """
 import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2] / "experiments/legacy_pipeline"))
+
+import sys as _sys, pathlib as _pathlib
 _sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[2]))
 
 import argparse
@@ -58,7 +61,7 @@ def main():
     parser.add_argument("--dry-run", action="store_true")
     args = parser.parse_args()
     root = Path(__file__).resolve().parents[2]
-    source_hashes = {name: sha256(root / name) for name in ("train_rgb.py", "rgb_model.py", "ipn_data.py")}
+    source_hashes = {name: sha256(root / name) for name in ("experiments/legacy_pipeline/train_rgb.py", "experiments/legacy_pipeline/rgb_model.py", "experiments/legacy_pipeline/ipn_data.py")}
     args.runs = args.runs.resolve()
     args.manifest = args.manifest.resolve()
     args.frames = args.frames.resolve()
@@ -78,7 +81,7 @@ def main():
                 continue
             if not (output / "last.pt").is_file():
                 raise ValueError(f"Incomplete run has no resumable checkpoint: {output}")
-        command = [sys.executable, "-X", "utf8", str(root / "train_rgb.py"), "train",
+        command = [sys.executable, "-X", "utf8", str(root / "experiments/legacy_pipeline/train_rgb.py"), "train",
                    "--manifest", str(args.manifest), "--frames", str(args.frames), "--variant", variant,
                    "--imgsz", str(args.imgsz), "--epochs", str(args.epochs), "--batch", str(args.batch),
                    "--workers", str(args.workers), "--threads", str(args.threads), "--device", args.device,
@@ -106,7 +109,7 @@ def main():
             if record.get("checkpoint_sha256") != sha256(args.runs / f"{variant}_seed42/best.pt"):
                 raise ValueError(f"Existing test results do not match the checkpoint: {output}")
             continue
-        plans.append((f"{variant}_test", [sys.executable, "-X", "utf8", str(root / "train_rgb.py"), "evaluate",
+        plans.append((f"{variant}_test", [sys.executable, "-X", "utf8", str(root / "experiments/legacy_pipeline/train_rgb.py"), "evaluate",
                                           "--manifest", str(args.manifest), "--frames", str(args.frames),
                                           "--checkpoint", str(args.runs / f"{variant}_seed42/best.pt"),
                                           "--split", "test", "--batch", str(args.batch), "--workers", str(args.workers),

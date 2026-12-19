@@ -1,3 +1,6 @@
+import sys as _sys, pathlib as _pathlib
+_sys.path.insert(0, str(_pathlib.Path(__file__).resolve().parents[1] / "experiments/server"))
+
 from contextlib import redirect_stdout
 from io import StringIO
 import json
@@ -44,7 +47,7 @@ class ExperimentTests(unittest.TestCase):
             metadata = archive.with_suffix(".source.json")
             metadata.write_text(json.dumps({"repo_id": "cj-mills/hagrid-sample-30k-384p",
                                             "revision": "abc123"}))
-            argv = ["fetch_hagrid.py", "--offline", "--download-dir", str(root)]
+            argv = ["experiments/server/fetch_hagrid.py", "--offline", "--download-dir", str(root)]
             with patch.object(sys, "argv", argv), redirect_stdout(StringIO()):
                 fetch_hagrid.main()
             self.assertEqual(len(json.loads(metadata.read_text())["sha256"]), 64)

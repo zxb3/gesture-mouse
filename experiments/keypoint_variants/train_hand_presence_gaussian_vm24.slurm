@@ -14,7 +14,7 @@ export OMP_NUM_THREADS=4 MKL_NUM_THREADS=4 PYTHONUNBUFFERED=1
 
 python="/home/stu/dl/gesture_mouse_vm24/.venv/bin/python"
 "$python" -c 'import torch; print(torch.cuda.get_device_name(0), torch.cuda.is_available(), flush=True)'
-"$python" train_hand_presence_gaussian.py \
+"$python" experiments/keypoint_variants/train_hand_presence_gaussian.py \
   --data data/ipn_pose_expanded_20261201 \
   --negatives data/hand_keypoint_negatives/reviewed.json \
   --output "runs/hand_presence_gaussian_${SLURM_JOB_ID}" \

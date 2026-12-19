@@ -24,7 +24,7 @@ MANIFEST="$BASE/data/ipn_rgb_ready/clips.jsonl"
 "$POSE_PY" experiments/pose/prepare_pose_domain.py --manifest "$MANIFEST" --cache "$PREV/data/ipn_mp_2d" \
   --frames "$BASE/data/ipn_frames" --public-list "$PREV/data/hand_pose/lists/train.txt" --output data/domain
 "$POSE_PY" experiments/pose/finetune_pose_domain.py --data data/domain/hand_pose.yaml --weights "$PREV/runs/pose_hand_seed42/weights/best.pt"
-"$POSE_PY" extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
+"$POSE_PY" experiments/legacy_pipeline/extract_yolo_pose.py --manifest "$MANIFEST" --frames "$BASE/data/ipn_frames" \
   --weights runs/pose_domain/weights/best.pt --output data/ipn_yolo_2d --imgsz 640 --batch 32 --device cuda:0
 "$RGB_PY" experiments/landmarks/train_landmarks.py --manifest "$MANIFEST" --cache data/ipn_yolo_2d \
   --variant temporal --epochs 50 --batch 16 --workers 0 --seed 42 --device cuda:0 --output runs/yolo_2d_tcn

@@ -1,6 +1,6 @@
 # 使用 MediaPipe 辅助构建实际鼠标动作数据
 
-目标：保留“自行训练的骨架模型＋TCN、部署不需要 MediaPipe”的路线，用前置摄像头真实连续视频补充训练数据。采集方法见 [采集快速说明](MOUSE_CAPTURE_QUICKSTART.md)。工具不发送操作系统鼠标输入。
+目标：保留“自行训练的骨架模型＋TCN、部署不需要 MediaPipe”的路线，用前置摄像头真实连续视频补充训练数据。采集方法见 [采集快速说明](experiments/mouse_data/MOUSE_CAPTURE_QUICKSTART.md)。工具不发送操作系统鼠标输入。
 
 ## 数据与动作协议
 
@@ -14,13 +14,13 @@ MediaPipe 0.10.35 在 VIDEO 模式下逐录像重置，输出 21 点。规则使
 
 ## 准备学生模型的训练输入
 
-采集／标注使用 `.capture-venv` 和 `requirements-mouse-data.txt`；训练／推理使用另一个装有 `requirements-yolo-pose.txt` 的环境，防止两个 OpenCV 发行包混装。后者不需要 MediaPipe。
+采集／标注使用 `.capture-venv` 和 `requirements/requirements-mouse-data.txt`；训练／推理使用另一个装有 `requirements/requirements-yolo-pose.txt` 的环境，防止两个 OpenCV 发行包混装。后者不需要 MediaPipe。
 
 所有训练和验证录像完成复核后，在完整仓库运行：
 
 ```powershell
 python experiments/mouse_data/prepare_mouse_dataset.py --sessions data/mouse_sessions --output data/mouse_v1 --split-unit session --export-pose
-python train_mouse.py --data data/mouse_v1 --output runs/mouse_v1 --device cpu
+python experiments/legacy_pipeline/train_mouse.py --data data/mouse_v1 --output runs/mouse_v1 --device cpu
 python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v1/best.pt --camera 0
 ```
 
@@ -28,7 +28,7 @@ python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v1/best.p
 
 动作输入由我们自己的 YOLO-Pose 重新预测，不使用 MediaPipe 坐标直接训练后再切换定位器。每个窗口按真实时间 100 ms 取一次过去最近的观测，16 帧，短开头左填充；不会把不同长度完整动作都归一化成 16 帧。预览采用同样的因果采样，且不输出鼠标事件。当前候选以完成一次动作后的窗口为主；在接 OS 输入前，还需要补充前缀／过渡窗口与连续视频事件检测实验。
 
-`train_mouse.py` 从随机权重训练四类 TCN，默认 50 轮，AdamW lr=0.0003、weight_decay=0.002、Dropout=0.3、类别加权交叉熵和镜像增强。按验证 macro-F1 选型，记录每类 precision/recall/F1 和混淆矩阵。四类指标不能直接与 IPN 14 类 macro-F1 比较。
+`experiments/legacy_pipeline/train_mouse.py` 从随机权重训练四类 TCN，默认 50 轮，AdamW lr=0.0003、weight_decay=0.002、Dropout=0.3、类别加权交叉熵和镜像增强。按验证 macro-F1 选型，记录每类 precision/recall/F1 和混淆矩阵。四类指标不能直接与 IPN 14 类 macro-F1 比较。
 
 ## 使用新数据微调自己的骨架模型
 
@@ -37,7 +37,7 @@ python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v1/best.p
 ```powershell
 python experiments/mouse_data/finetune_mouse_pose.py --data data/mouse_v1 --output runs/mouse_pose_v1 --device cpu
 python experiments/mouse_data/prepare_mouse_dataset.py --sessions data/mouse_sessions --output data/mouse_v2 --split-unit session --pose-weights runs/mouse_pose_v1/weights/best.pt
-python train_mouse.py --data data/mouse_v2 --output runs/mouse_v2 --device cpu
+python experiments/legacy_pipeline/train_mouse.py --data data/mouse_v2 --output runs/mouse_v2 --device cpu
 python experiments/mouse_data/demo_mouse_model.py --weights runs/mouse_v2/best.pt --pose-weights runs/mouse_pose_v1/weights/best.pt --camera 0
 ```
 
