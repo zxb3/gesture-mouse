@@ -9,7 +9,7 @@
 - 关键点模型 `models/hand_keypoint_gesture/presence_xl.pt`：288×288 输入、137.6 万参数，从随机初始化训练，采用标注手框裁剪 + log-uniform 尺度抖动 + 目标域 MediaPipe 教师伪标签蒸馏（8 轮续训）。目标手势留出集（round_03）整帧 PCK@0.2 97.96% / PCK@0.1 95.55% / 指尖 94.67%；IPN 留出整帧 89.96% / 自裁剪 ×2.2 92.70%；FreiHAND 官方 3,960 图 80.56%（接近教师 MediaPipe 81.75%）。完整对照见报告第 5 节及 `models/hand_keypoint_gesture/eval_summary.json`。
 - 动作序列小模型 `models/hand_keypoint_gesture/seq_model.joblib`：最近 16 帧 × 32 维关节几何特征 → 3 层因果 1D 卷积（48 通道，膨胀 1/2/4，约 1.9 万参数，0.93 ms/帧）→ neutral / left_click / right_click / other。右键定义为握拳（四指 PIP 关节角 110°/150° 滞回自动打标，round_04/05 补录），round_05 留出准确率 99.18%、macro-F1 0.9922，right_click F1 1.000。
 - 推理与演示：`demo_gesture_panel.py` 集成摄像头预览与交互面板（1340×800，左/右目标卡片、双色画板：左键绿色线 / 握拳右键橙色线、拖拽滑块；Space 启停鼠标、R 重置、Esc 退出），`demo_selfkeypoint_mouse.py` 仅摄像头窗口，`serve_hand_keypoint_preview.py` 浏览器骨架预览。默认参数：两阶段自裁剪 ×2.2、自适应 EMA（基准 0.4）、presence 0.999、3 帧概率平滑、点击态概率滞回、按下 120 ms / 释放 150 ms；CPU 实测约 17–19 帧/秒。
-- 报告与提交：`report/PB24000230+周鑫博+基于目标检测的手势操控.pdf`（另附同名 `.docx` 与 Markdown 源文件、`report/figures/` 图）。
+- 报告与提交：`report/PB24000230+周鑫博+基于目标检测的手势操控.pdf`（另附同名 `.docx` 与 Markdown 源文件、`report/figures/` 图）；演示视频 `report/PB24000230+周鑫博+基于目标检测的手势操控.mp4`（32.75 s、1340×832@60 fps，由 1920×1080 录屏裁剪到演示窗口并去掉静音音轨：食指弯画绿线、握拳画橙线、左右目标卡片各 3 次点击、滑块 50%→3%→92%→61%、手移出画面暂停）。
 
 ```powershell
 # 环境：D:\Conda\envs\gesture-mouse（或按 requirements-windows.txt 安装）
